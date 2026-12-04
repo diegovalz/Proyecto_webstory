@@ -171,59 +171,213 @@
     if (rp) rp.style.width = (m > 0 ? Math.min(100, Math.max(0, (window.scrollY / m) * 100)) : 0).toFixed(1) + "%";
   }, { passive: true });
 
+
   /* ==========================================================================
-     1. INTERACTIVE CLUB TRANSFER DOSSIER (REPLACING "DOS ARCOS")
+     NEW DATASETS FOR ENTREGA 06:
+     1) PREMIER LEAGUE HISTORICAL POINTS (2005–2025, FROM USER CSV)
+     2) TOTTENHAM HOTSPUR VERIFIED SALES (FROM Transfers_cleaned2.csv)
+     3) CHILEAN LIGA DE PRIMERA PLAYERS (VERIFIED TRANSFERMARKT VALUATIONS)
      ========================================================================== */
-  function renderDossierClub(clubName) {
-    const c = CLUB_DATA.find(function (x) { return x.club === clubName; }) || CLUB_DATA[0];
+  const POINTS_DATA = [
+    { rank: 1,  club: "Man City",       full: "Manchester City",       seasons: 20, pts: 1513, avg: 75.65, titles: 8 },
+    { rank: 2,  club: "Liverpool",      full: "Liverpool",             seasons: 20, pts: 1493, avg: 74.65, titles: 2 },
+    { rank: 3,  club: "Man Utd",        full: "Manchester United",     seasons: 20, pts: 1483, avg: 74.15, titles: 5 },
+    { rank: 4,  club: "Chelsea",        full: "Chelsea",               seasons: 20, pts: 1475, avg: 73.75, titles: 5 },
+    { rank: 5,  club: "Arsenal",        full: "Arsenal",               seasons: 20, pts: 1442, avg: 72.10, titles: 0 },
+    { rank: 6,  club: "Tottenham",      full: "Tottenham Hotspur",     seasons: 20, pts: 1288, avg: 64.40, titles: 0 },
+    { rank: 7,  club: "Everton",        full: "Everton",               seasons: 20, pts: 1071, avg: 53.55, titles: 0 },
+    { rank: 8,  club: "West Ham",       full: "West Ham United",       seasons: 19, pts: 893,  avg: 47.00, titles: 0 },
+    { rank: 9,  club: "Newcastle",      full: "Newcastle United",      seasons: 18, pts: 879,  avg: 48.83, titles: 0 },
+    { rank: 10, club: "Aston Villa",    full: "Aston Villa",           seasons: 17, pts: 828,  avg: 48.71, titles: 0 },
+    { rank: 11, club: "Fulham",         full: "Fulham",                seasons: 14, pts: 605,  avg: 43.21, titles: 0 },
+    { rank: 12, club: "Crystal Palace", full: "Crystal Palace",        seasons: 12, pts: 551,  avg: 45.92, titles: 0 },
+    { rank: 13, club: "Southampton",    full: "Southampton",           seasons: 12, pts: 513,  avg: 42.75, titles: 0 },
+    { rank: 14, club: "Leicester",      full: "Leicester City",        seasons: 10, pts: 504,  avg: 50.40, titles: 1 },
+    { rank: 15, club: "Stoke City",     full: "Stoke City",            seasons: 10, pts: 457,  avg: 45.70, titles: 0 },
+    { rank: 16, club: "Wolves",         full: "Wolverhampton",         seasons: 10, pts: 444,  avg: 44.40, titles: 0 },
+    { rank: 17, club: "West Brom",      full: "West Bromwich Albion",  seasons: 11, pts: 430,  avg: 39.09, titles: 0 },
+    { rank: 18, club: "Sunderland",     full: "Sunderland",            seasons: 11, pts: 404,  avg: 36.73, titles: 0 },
+    { rank: 19, club: "Brighton",       full: "Brighton",              seasons: 8,  pts: 380,  avg: 47.50, titles: 0 },
+    { rank: 20, club: "Bournemouth",    full: "Bournemouth",           seasons: 8,  pts: 354,  avg: 44.25, titles: 0 }
+  ];
+
+  const CLUB_BADGES = {
+    "Chelsea":       { code: "t8",   abbr: "CHE" },
+    "Man Utd":       { code: "t1",   abbr: "MUN" },
+    "Man City":      { code: "t43",  abbr: "MCI" },
+    "Newcastle":     { code: "t4",   abbr: "NEW" },
+    "Liverpool":     { code: "t14",  abbr: "LIV" },
+    "Southampton":   { code: "t20",  abbr: "SOU" },
+    "West Ham":      { code: "t21",  abbr: "WHU" },
+    "Everton":       { code: "t11",  abbr: "EVE" },
+    "Arsenal":       { code: "t3",   abbr: "ARS" },
+    "Aston Villa":   { code: "t7",   abbr: "AVL" },
+    "Wolves":        { code: "t39",  abbr: "WOL" },
+    "Leicester":     { code: "t13",  abbr: "LEI" },
+    "Crystal Palace":{ code: "t31",  abbr: "CRY" },
+    "Sunderland":    { code: "t56",  abbr: "SUN" },
+    "Fulham":        { code: "t54",  abbr: "FUL" },
+    "Middlesbrough": { code: "t25",  abbr: "MID" },
+    "West Brom":     { code: "t35",  abbr: "WBA" },
+    "Stoke City":    { code: "t110", abbr: "STK" },
+    "Blackburn":     { code: "t5",   abbr: "BLB" },
+    "Bolton":        { code: "t30",  abbr: "BOL" },
+    "Tottenham":     { code: "t6",   abbr: "TOT" }
+  };
+
+  const TOTTENHAM_DOSSIER = {
+    club: "Tottenham",
+    title: "Tottenham Hotspur — Contexto en el Big Six (valoración, tabla histórica y ventas auditadas)",
+    summary: 'Valor patrimonial 2005–2025: <strong class="tabular" style="color:var(--data-market);">€104,5M → €672,6M (+543,6%)</strong> · Tabla Premier (20 temp.): <strong class="tabular">6° lugar (1.288 pts · 0 títulos)</strong> · <em>No integró el recorte de 20 clubes compradores, pero figura como vendedor en 8 traspasos donde cobró el «Impuesto Premier» a sus rivales:</em>',
+    deals: [
+      { jugador: "Kyle Walker",     dest: "Man City",       temp: "17/18", paid: 52.7, est: 30.0, overpay: 22.7, def: 76 },
+      { jugador: "Oliver Skipp",    dest: "Leicester",      temp: "24/25", paid: 23.5, est: 15.0, overpay: 8.5,  def: 57 },
+      { jugador: "Andros Townsend", dest: "Newcastle",      temp: "15/16", paid: 15.7, est: 8.0,  overpay: 7.7,  def: 96 }
+    ]
+  };
+
+  const CHILE_PLAYERS = [
+    { id: "cepeda",      name: "Lucas Cepeda",         club: "Colo-Colo",             group: "Colo-Colo",             pos: "Extremo izquierdo",   age: 23, tm: 3.5 },
+    { id: "assadi",      name: "Lucas Assadi",         club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Mediapunta / Extremo",age: 22, tm: 3.0 },
+    { id: "vpizarro",    name: "Vicente Pizarro",      club: "Colo-Colo",             group: "Colo-Colo",             pos: "Mediocentro",         age: 23, tm: 3.0 },
+    { id: "hormazabal",  name: "Fabián Hormazábal",    club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Lateral derecho",     age: 29, tm: 2.5 },
+    { id: "giani",       name: "Justo Giani",          club: "Universidad Católica",  group: "Universidad Católica",  pos: "Mediapunta",          age: 26, tm: 2.5 },
+    { id: "altamirano",  name: "Javier Altamirano",    club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Volante ofensivo",    age: 26, tm: 2.3 },
+    { id: "mromero",     name: "Maximiliano Romero",   club: "Colo-Colo",             group: "Colo-Colo",             pos: "Delantero centro",    age: 27, tm: 2.2 },
+    { id: "dgonzalez",   name: "Daniel González",      club: "Universidad Católica",  group: "Universidad Católica",  pos: "Defensa central",     age: 24, tm: 1.8 },
+    { id: "fcalderon",   name: "Franco Calderón",      club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Defensa central",     age: 27, tm: 1.8 },
+    { id: "mmorales",    name: "Marcelo Morales",      club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Lateral izquierdo",   age: 22, tm: 1.8 },
+    { id: "saldivia",    name: "Alan Saldivia",        club: "Colo-Colo",             group: "Colo-Colo",             pos: "Defensa central",     age: 23, tm: 1.8 },
+    { id: "mguerrero",   name: "Maximiliano Guerrero", club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Extremo derecho",     age: 26, tm: 1.5 },
+    { id: "vmendez",     name: "Víctor Méndez",        club: "Colo-Colo",             group: "Colo-Colo",             pos: "Mediocentro",         age: 26, tm: 1.2 },
+    { id: "cmontes",     name: "Clemente Montes",      club: "Universidad Católica",  group: "Universidad Católica",  pos: "Extremo",             age: 24, tm: 1.2 },
+    { id: "bcabrera",    name: "Bruno Cabrera",        club: "Coquimbo Unido",        group: "Otros",                 pos: "Defensa central",     age: 28, tm: 1.2 },
+    { id: "bchandia",    name: "Benjamín Chandía",     club: "Coquimbo Unido",        group: "Otros",                 pos: "Extremo izquierdo",   age: 23, tm: 1.0 },
+    { id: "jabrigo",     name: "Joe Abrigo",           club: "Palestino",             group: "Otros",                 pos: "Volante ofensivo",    age: 30, tm: 0.9 },
+    { id: "zampedri",    name: "Fernando Zampedri",    club: "Universidad Católica",  group: "Universidad Católica",  pos: "Delantero centro",    age: 38, tm: 0.8 }
+  ];
+
+  const SA_PRECEDENTS = [
+    { jugador: "Aarón Anselmino", orig: "Boca Juniors (ARG)",   buyer: "Chelsea",        temp: "24/25", est: 3.0,  paid: 16.5, def: 450 },
+    { jugador: "Deivid Washington",orig: "Santos (BRA)",        buyer: "Chelsea",        temp: "23/24", est: 4.0,  paid: 16.0, def: 300 },
+    { jugador: "Enso González",   orig: "Libertad (PAR)",       buyer: "Wolves",         temp: "23/24", est: 1.9,  paid: 6.0,  def: 216 },
+    { jugador: "Sebastián Coates",orig: "Nacional (URU)",       buyer: "Liverpool",      temp: "11/12", est: 2.5,  paid: 12.0, def: 380 },
+    { jugador: "Jhon Durán",      orig: "Chicago Fire (MLS)",   buyer: "Aston Villa",    temp: "22/23", est: 6.0,  paid: 29.5, def: 392 },
+    { jugador: "Ben Brereton Díaz",orig:"Nott'm Forest (CHI)",  buyer: "Blackburn",      temp: "18/19", est: 5.0,  paid: 8.3,  def: 66  },
+    { jugador: "Matheus França",  orig: "Flamengo (BRA)",       buyer: "Crystal Palace", temp: "23/24", est: 9.0,  paid: 20.0, def: 122 },
+    { jugador: "Vitor Reis",      orig: "Palmeiras (BRA)",      buyer: "Man City",       temp: "24/25", est: 14.0, paid: 37.0, def: 164 },
+    { jugador: "Claudio Echeverri",orig:"River Plate (ARG)",    buyer: "Man City",       temp: "23/24", est: 12.0, paid: 18.5, def: 54  }
+  ];
+
+  /* ==========================================================================
+     1. INTERACTIVE BIG SIX TRANSFER DOSSIER (CLICKABLE CARDS + 6 BIG SIX CLUBS)
+     ========================================================================== */
+  function renderDossierClub(clubName, fromCard) {
     document.querySelectorAll("[data-dossier-club]").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-dossier-club") === c.club);
+      btn.classList.toggle("active", btn.getAttribute("data-dossier-club") === clubName);
     });
-    if ($("dossierClubTitle")) {
-      $("dossierClubTitle").textContent = c.club + " — Top 3 fichajes con mayor sobreprecio (" + c.count + " operaciones analizadas)";
+
+    if (clubName === "Tottenham") {
+      if ($("dossierClubTitle")) $("dossierClubTitle").textContent = TOTTENHAM_DOSSIER.title;
+      if ($("dossierClubSummary")) $("dossierClubSummary").innerHTML = TOTTENHAM_DOSSIER.summary;
+      if ($("dossierDealsGrid")) {
+        $("dossierDealsGrid").innerHTML = TOTTENHAM_DOSSIER.deals.map(function (d, idx) {
+          const estPct = Math.max(12, Math.min(88, Math.round((d.est / Math.max(1, d.paid)) * 100)));
+          const overPct = 100 - estPct;
+          return '<div class="deal-mini-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">' +
+              '<strong style="font-family:var(--font-serif);font-size:17px;color:var(--ink-primary);">' + (idx + 1) + '. ' + d.jugador + '</strong>' +
+              '<span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--data-overpay);">+' + fmtM(d.overpay) + ' (+' + d.def + '%)</span>' +
+            '</div>' +
+            '<div style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);margin-bottom:8px;">Venta: Tottenham → ' + d.dest + ' · Temp. ' + d.temp + '</div>' +
+            '<div class="price-bar-track" style="height:8px;">' +
+              '<div class="price-bar-est" style="width:' + estPct + '%;"></div>' +
+              '<div class="price-bar-over" style="width:' + overPct + '%;"></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">' +
+              '<span>Tasación: <strong style="color:var(--data-market);">' + fmtM(d.est) + '</strong></span>' +
+              '<span>Pagado: <strong style="color:var(--ink-primary);">' + fmtM(d.paid) + '</strong></span>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+    } else {
+      const c = CLUB_DATA.find(function (x) { return x.club === clubName; }) || CLUB_DATA[0];
+      if ($("dossierClubTitle")) {
+        $("dossierClubTitle").textContent = c.club + " — Top 3 fichajes con mayor sobreprecio (" + c.count + " operaciones auditadas)";
+      }
+      if ($("dossierClubSummary")) {
+        $("dossierClubSummary").innerHTML =
+          'Gasto total: <strong class="tabular">' + fmtM(c.paid) + '</strong> · ' +
+          'Tasación real: <strong class="tabular" style="color:var(--data-market);">' + fmtM(c.est) + '</strong> · ' +
+          'Sobreprecio acumulado: <strong class="tabular" style="color:var(--data-overpay);">+' + fmtM(c.overpay) + '</strong> (' + fmtP(c.avgDef) + ' recargo prom.)';
+      }
+      if ($("dossierDealsGrid")) {
+        $("dossierDealsGrid").innerHTML = c.topDeals.map(function (d, idx) {
+          const estPct = Math.max(12, Math.min(88, Math.round((d.est / Math.max(1, d.paid)) * 100)));
+          const overPct = 100 - estPct;
+          return '<div class="deal-mini-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">' +
+              '<strong style="font-family:var(--font-serif);font-size:17px;color:var(--ink-primary);">' + (idx + 1) + '. ' + d.jugador + '</strong>' +
+              '<span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--data-overpay);">+' + fmtM(d.overpay) + ' (+' + d.def + '%)</span>' +
+            '</div>' +
+            '<div style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);margin-bottom:8px;">Origen: ' + d.orig + ' · Temporada ' + d.temp + '</div>' +
+            '<div class="price-bar-track" style="height:8px;">' +
+              '<div class="price-bar-est" style="width:' + estPct + '%;"></div>' +
+              '<div class="price-bar-over" style="width:' + overPct + '%;"></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">' +
+              '<span>Tasación: <strong style="color:var(--data-market);">' + fmtM(d.est) + '</strong></span>' +
+              '<span>Pagado: <strong style="color:var(--ink-primary);">' + fmtM(d.paid) + '</strong></span>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
     }
-    if ($("dossierClubSummary")) {
-      $("dossierClubSummary").innerHTML =
-        'Gasto total: <strong class="tabular">' + fmtM(c.paid) + '</strong> · ' +
-        'Tasación real: <strong class="tabular" style="color:var(--data-market);">' + fmtM(c.est) + '</strong> · ' +
-        'Sobreprecio acumulado: <strong class="tabular" style="color:var(--data-overpay);">+' + fmtM(c.overpay) + '</strong> (' + fmtP(c.avgDef) + ' recargo prom.)';
-    }
-    if ($("dossierDealsGrid")) {
-      $("dossierDealsGrid").innerHTML = c.topDeals.map(function (d, idx) {
-        const estPct = Math.max(12, Math.min(88, Math.round((d.est / Math.max(1, d.paid)) * 100)));
-        const overPct = 100 - estPct;
-        return '<div class="deal-mini-card">' +
-          '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">' +
-            '<strong style="font-family:var(--font-serif);font-size:17px;color:var(--ink-primary);">' + (idx + 1) + '. ' + d.jugador + '</strong>' +
-            '<span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--data-overpay);">+' + fmtM(d.overpay) + ' (+' + d.def + '%)</span>' +
-          '</div>' +
-          '<div style="font-family:var(--font-sans);font-size:12px;color:var(--ink-muted);margin-bottom:8px;">Origen: ' + d.orig + ' · Temporada ' + d.temp + '</div>' +
-          '<div class="price-bar-track" style="height:8px;">' +
-            '<div class="price-bar-est" style="width:' + estPct + '%;"></div>' +
-            '<div class="price-bar-over" style="width:' + overPct + '%;"></div>' +
-          '</div>' +
-          '<div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">' +
-            '<span>Tasación: <strong style="color:var(--data-market);">' + fmtM(d.est) + '</strong></span>' +
-            '<span>Pagado: <strong style="color:var(--ink-primary);">' + fmtM(d.paid) + '</strong></span>' +
-          '</div>' +
-        '</div>';
-      }).join("");
+
+    if (fromCard && $("clubExplorerBox")) {
+      const box = $("clubExplorerBox");
+      box.classList.remove("flash-highlight");
+      void box.offsetWidth;
+      box.classList.add("flash-highlight");
+      const rect = box.getBoundingClientRect();
+      if (rect.top > window.innerHeight - 120 || rect.bottom < 80) {
+        box.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
     }
   }
 
   document.querySelectorAll("[data-dossier-club]").forEach(function (el) {
     el.addEventListener("click", function () {
-      renderDossierClub(el.getAttribute("data-dossier-club"));
+      const isCard = el.classList.contains("player-dossier-card");
+      renderDossierClub(el.getAttribute("data-dossier-club"), isCard);
     });
   });
-  renderDossierClub("Chelsea");
+  renderDossierClub("Chelsea", false);
 
   /* ==========================================================================
-     2. CHART 01 (DIEGO VALENZUELA — REUTERS GRAPHICS STYLE)
+     TOOLTIP HELPER
      ========================================================================== */
-  let c1Mode = "dumbbell";
+  function bindTips(wrap, items, getTip) {
+    if (!wrap) return;
+    wrap.querySelectorAll("[data-tip]").forEach(function (el) {
+      const idx = Number(el.getAttribute("data-tip"));
+      const fn = function (e) {
+        const t = getTip(items[idx]);
+        if (t) showTip(e, t[0], t[1]);
+      };
+      el.addEventListener("mouseenter", fn);
+      el.addEventListener("mousemove", posTip);
+      el.addEventListener("mouseleave", hideTip);
+      el.addEventListener("click", fn);
+    });
+  }
+
+  /* ==========================================================================
+     2. CAPÍTULO 01 — DIEGO VALENZUELA (5 GRÁFICOS SEPARADOS + PUNTAJES PREMIER)
+     ========================================================================== */
   function updateInsp(c) {
-    if (!c) return;
+    if (!c || !$("inspClubName")) return;
     $("inspClubName").textContent = c.club;
     $("inspClubStats").innerHTML =
       'Tasación real: <strong class="tabular" style="color:var(--data-market);">' + fmtM(c.est) + '</strong> → ' +
@@ -234,265 +388,232 @@
   }
   updateInsp(CLUB_DATA[0]);
 
-  function bindTips(wrap, items, getTip) {
-    wrap.querySelectorAll("[data-tip]").forEach(function (el) {
-      const idx = Number(el.getAttribute("data-tip"));
-      const fn = function (e) {
-        const t = getTip(items[idx]);
-        showTip(e, t[0], t[1]);
-      };
-      el.addEventListener("mouseenter", fn);
-      el.addEventListener("mousemove", posTip);
-      el.addEventListener("mouseleave", hideTip);
-      el.addEventListener("click", fn);
-    });
-  }
-
-  function renderChart01() {
-    const leg = $("chart01Legend");
-    if (c1Mode === "dumbbell") {
-      if (leg) {
-        leg.innerHTML =
-          '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Tasación real previa (Transfermarkt)</span>' +
-          '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Monto efectivo pagado por el club</span>' +
-          '<span class="legend-item"><span class="legend-swatch" style="background:rgba(200,40,41,0.45);height:4px;"></span> Brecha «Impuesto Premier» (+€M)</span>';
-      }
-      const sorted = CLUB_DATA.slice().sort(function (a, b) { return b.overpay - a.overpay; });
-      const nMax = 3500;
-      const W = 900, H = 590, pL = 132, pR = 105, pT = 22, pB = 38, pW = W - pL - pR;
-      const step = (H - pT - pB) / sorted.length;
-      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de brecha: Tasación Real vs Monto Pagado por club">'];
-      for (let t = 0; t <= 7; t++) {
-        const v = 500 * t;
-        const x = pL + (v / nMax) * pW;
-        out.push(
-          '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4" stroke-dasharray="' + (t === 0 ? '0' : '3 3') + '"/>' +
-          '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + v + 'M</text>'
-        );
-      }
-      sorted.forEach(function (c, i) {
-        const y = pT + i * step + step / 2;
-        const xEst = pL + (c.est / nMax) * pW;
-        const xPaid = pL + (c.paid / nMax) * pW;
-        out.push(
-          '<g data-tip="' + i + '" style="cursor:pointer;">' +
-          '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
-          '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#f0ece3"/>' +
-          '<text x="' + (pL - 12) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
-          '<line x1="' + xEst.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + xPaid.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#c82829" stroke-width="4.5" stroke-opacity="0.45" stroke-linecap="round"/>' +
-          '<circle cx="' + xEst.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#1b6b63" stroke="#ffffff" stroke-width="1.2"/>' +
-          '<circle cx="' + xPaid.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.5" fill="#c82829" stroke="#ffffff" stroke-width="1.2"/>' +
-          '<text x="' + (xPaid + 10).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="#c82829" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">+' + fmtM(c.overpay) + '</text>' +
-          '</g>'
-        );
-      });
-      out.push('</svg>');
-      $("chart01Wrap").innerHTML = out.join("");
-      bindTips($("chart01Wrap"), sorted, function (c) {
-        updateInsp(c);
-        return [
-          c.club + " · Brecha de Fichajes",
-          [
-            'Tasación técnica previa: <strong class="tabular" style="color:#78d2c9;">' + fmtM(c.est) + '</strong>',
-            'Desembolso real pagado: <strong class="tabular" style="color:#ffffff;">' + fmtM(c.paid) + '</strong>',
-            'Sobreprecio neto («Impuesto Premier»): <strong class="tabular" style="color:#ff8080;">+' + fmtM(c.overpay) + '</strong>',
-            'Recargo promedio por operación: <strong class="tabular">' + fmtP(c.avgDef) + '</strong> (' + c.count + ' fichajes)'
-          ]
-        ];
-      });
-      return;
-    }
-
-    if (c1Mode === "scatter") {
-      if (leg) {
-        leg.innerHTML =
-          '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Escudo borde rojo: Big Six (Alto presupuesto)</span>' +
-          '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Escudo borde verde: Resto de la liga («Impuesto de supervivencia»)</span>' +
-          '<span class="legend-item" style="color:var(--ink-muted);">Pasa el cursor sobre el escudo de cada club para ver su nombre y métricas</span>';
-      }
-      const CLUB_BADGES = {
-        "Chelsea":       { code: "t8",   abbr: "CHE", bg: "#034694" },
-        "Man Utd":       { code: "t1",   abbr: "MUN", bg: "#DA291C" },
-        "Man City":      { code: "t43",  abbr: "MCI", bg: "#6CABDD" },
-        "Newcastle":     { code: "t4",   abbr: "NEW", bg: "#241F20" },
-        "Liverpool":     { code: "t14",  abbr: "LIV", bg: "#C8102E" },
-        "Southampton":   { code: "t20",  abbr: "SOU", bg: "#D71920" },
-        "West Ham":      { code: "t21",  abbr: "WHU", bg: "#7A263A" },
-        "Everton":       { code: "t11",  abbr: "EVE", bg: "#003399" },
-        "Arsenal":       { code: "t3",   abbr: "ARS", bg: "#EF0107" },
-        "Aston Villa":   { code: "t7",   abbr: "AVL", bg: "#670E36" },
-        "Wolves":        { code: "t39",  abbr: "WOL", bg: "#FDB913" },
-        "Leicester":     { code: "t13",  abbr: "LEI", bg: "#003090" },
-        "Crystal Palace":{ code: "t31",  abbr: "CRY", bg: "#1B458F" },
-        "Sunderland":    { code: "t56",  abbr: "SUN", bg: "#EB172B" },
-        "Fulham":        { code: "t54",  abbr: "FUL", bg: "#111417" },
-        "Middlesbrough": { code: "t25",  abbr: "MID", bg: "#E11B22" },
-        "West Brom":     { code: "t35",  abbr: "WBA", bg: "#122F67" },
-        "Stoke City":    { code: "t110", abbr: "STK", bg: "#E03A3E" },
-        "Blackburn":     { code: "t5",   abbr: "BLB", bg: "#009EE0" },
-        "Bolton":        { code: "t30",  abbr: "BOL", bg: "#263C7E" }
-      };
-      const W = 900, H = 490, pL = 72, pR = 38, pT = 32, pB = 48, pW = W - pL - pR, pH = H - pT - pB;
-      const maxX = 3200, maxY = 300;
-      const xS = function (v) { return pL + (v / maxX) * pW; };
-      const yS = function (v) { return pT + pH - (v / maxY) * pH; };
-      const avgPaid = 992.1, avgRec = 117.4;
-      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Matriz de dispersión con escudos de clubes: Gasto Total vs Recargo Porcentual Promedio">'];
-      for (let gx = 0; gx <= 4; gx++) {
-        const vx = gx * 800, x = xS(vx);
-        out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vx + 'M</text>');
-      }
-      for (let gy = 0; gy <= 5; gy++) {
-        const vy = gy * 60, y = yS(vy);
-        out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/><text x="' + (pL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vy + '%</text>');
-      }
-      const qX = xS(avgPaid), qY = yS(avgRec);
-      out.push(
-        '<line x1="' + qX.toFixed(1) + '" y1="' + pT + '" x2="' + qX.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#878f97" stroke-dasharray="5 4" stroke-width="1.3"/>' +
-        '<line x1="' + pL + '" y1="' + qY.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + qY.toFixed(1) + '" stroke="#878f97" stroke-dasharray="5 4" stroke-width="1.3"/>' +
-        '<text x="' + (W - pR - 8) + '" y="' + (pT + 16) + '" text-anchor="end" fill="#c82829" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">CUADRANTE I · OPULENCIA HIPERINFLADA (MAN UTD / CHELSEA)</text>' +
-        '<text x="' + (pL + 10) + '" y="' + (pT + 16) + '" text-anchor="start" fill="#1b6b63" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">CUADRANTE II · IMPUESTO DE SUPERVIVENCIA (MEDIA TABLA)</text>' +
-        '<text x="' + (W - pR - 8) + '" y="' + (H - pB - 10) + '" text-anchor="end" fill="#5c646c" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">CUADRANTE III · ALTO VOLUMEN CON MENOR RECARGO % (MAN CITY / LIVERPOOL / ARSENAL)</text>'
-      );
-      const bigSix = new Set(["Chelsea", "Man Utd", "Man City", "Liverpool", "Arsenal"]);
-      const nodes = CLUB_DATA.map(function (c, i) {
-        const ox = xS(c.paid), oy = yS(c.avgDef);
-        return { c: c, i: i, ox: ox, oy: oy, x: ox, y: oy, r: 14 };
-      });
-      // Separación suave de escudos muy cercanos para que ningún logo tape a otro
-      for (let iter = 0; iter < 40; iter++) {
-        for (let a = 0; a < nodes.length; a++) {
-          for (let b = a + 1; b < nodes.length; b++) {
-            const na = nodes[a], nb = nodes[b];
-            let dx = nb.x - na.x, dy = nb.y - na.y;
-            let dist = Math.sqrt(dx * dx + dy * dy);
-            const minD = na.r + nb.r + 3;
-            if (dist < minD) {
-              if (dist < 0.1) { dx = (b - a) * 0.5; dy = 0.5; dist = 0.7; }
-              const push = (minD - dist) * 0.5;
-              const ux = dx / dist, uy = dy / dist;
-              na.x = Math.max(pL + na.r, Math.min(W - pR - na.r, na.x - ux * push));
-              na.y = Math.max(pT + na.r, Math.min(H - pB - na.r, na.y - uy * push));
-              nb.x = Math.max(pL + nb.r, Math.min(W - pR - nb.r, nb.x + ux * push));
-              nb.y = Math.max(pT + nb.r, Math.min(H - pB - nb.r, nb.y + uy * push));
-            }
-          }
-        }
-      }
-      nodes.forEach(function (n) {
-        const dShift = Math.sqrt((n.x - n.ox) * (n.x - n.ox) + (n.y - n.oy) * (n.y - n.oy));
-        if (dShift > 4) {
-          out.push(
-            '<line x1="' + n.ox.toFixed(1) + '" y1="' + n.oy.toFixed(1) + '" x2="' + n.x.toFixed(1) + '" y2="' + n.y.toFixed(1) + '" stroke="#878f97" stroke-width="1" stroke-dasharray="2 2"/>' +
-            '<circle cx="' + n.ox.toFixed(1) + '" cy="' + n.oy.toFixed(1) + '" r="2.2" fill="#5c646c"/>'
-          );
-        }
-      });
-      const pillsOut = [];
-      nodes.forEach(function (n) {
-        const c = n.c, i = n.i, cx = n.x, cy = n.y, r = n.r;
-        const col = bigSix.has(c.club) ? "#c82829" : "#1b6b63";
-        const badge = CLUB_BADGES[c.club] || { code: "t8", abbr: c.club.slice(0, 3).toUpperCase(), bg: col };
-        const imgSize = (r * 1.5).toFixed(1);
-        const imgX = (cx - r * 0.75).toFixed(1);
-        const imgY = (cy - r * 0.75).toFixed(1);
-        const badgeUrl = "https://resources.premierleague.com/premierleague/badges/70/" + badge.code + ".png";
-        const lblW = Math.max(66, c.club.length * 7.4 + 16);
-        const lblY = cy - r - 24 < pT ? cy + r + 6 : cy - r - 24;
-        out.push(
-          '<g class="scatter-club-node" data-tip="' + i + '" data-pill-id="scatterPill' + i + '" style="cursor:pointer;">' +
-          '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r + 1.5).toFixed(1) + '" fill="#ffffff" stroke="' + col + '" stroke-width="2.2"/>' +
-          '<image href="' + badgeUrl + '" x="' + imgX + '" y="' + imgY + '" width="' + imgSize + '" height="' + imgSize + '" preserveAspectRatio="xMidYMid meet"/>' +
-          '</g>'
-        );
-        pillsOut.push(
-          '<g id="scatterPill' + i + '" class="scatter-hover-pill" style="display:none;pointer-events:none;">' +
-            '<rect x="' + (cx - lblW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
-            '<text x="' + cx.toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + c.club + '</text>' +
-          '</g>'
-        );
-      });
-      out.push(pillsOut.join(""));
-      out.push('</svg>');
-      $("chart01Wrap").innerHTML = out.join("");
-      function hideAllScatterPills() {
-        $("chart01Wrap").querySelectorAll(".scatter-hover-pill").forEach(function (p) {
-          p.style.display = "none";
-        });
-      }
-      $("chart01Wrap").querySelectorAll(".scatter-club-node").forEach(function (node) {
-        const pillId = node.getAttribute("data-pill-id");
-        node.addEventListener("mouseenter", function () {
-          hideAllScatterPills();
-          const pill = $(pillId);
-          if (pill) pill.style.display = "block";
-        });
-        node.addEventListener("mouseleave", function () {
-          hideAllScatterPills();
-        });
-      });
-      const svgEl = $("chart01Wrap").querySelector("svg");
-      if (svgEl) {
-        svgEl.addEventListener("mouseleave", hideAllScatterPills);
-      }
-      bindTips($("chart01Wrap"), CLUB_DATA, function (c) {
-        updateInsp(c);
-        return [
-          c.club + " · Matriz Gasto vs. Recargo",
-          [
-            'Gasto total desembolsado: <strong class="tabular">' + fmtM(c.paid) + '</strong> (' + c.count + ' operaciones)',
-            'Recargo promedio por operación: <strong class="tabular" style="color:#ff8080;">' + fmtP(c.avgDef) + '</strong>',
-            'Sobreprecio neto acumulado: <strong class="tabular">+' + fmtM(c.overpay) + '</strong>'
-          ]
-        ];
-      });
-      return;
-    }
-
-    const avgVal = c1Mode === "avgDef" ? 117.4 : 227.8;
+  // 1A: Brecha Dumbbell
+  function renderChart01Dumbbell() {
+    const wrap = $("chart01DumbbellWrap");
+    const leg = $("chart01DumbbellLegend");
+    if (!wrap) return;
     if (leg) {
       leg.innerHTML =
-        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobre el promedio de la liga</span>' +
-        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Bajo el promedio de la liga (' + (c1Mode === "avgDef" ? "117,4%" : "€227,8M") + ')</span>';
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Tasación real previa (Transfermarkt)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Monto efectivo pagado por el club</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:rgba(200,40,41,0.45);height:4px;"></span> Brecha «Impuesto Premier» (+€M)</span>';
     }
-    const sorted = CLUB_DATA.slice().sort(function (a, b) { return b[c1Mode] - a[c1Mode]; });
-    const max = sorted[0][c1Mode] || 1;
-    const u = c1Mode === "avgDef" ? 50 : 100;
-    const nMax = Math.ceil(max / u) * u;
-    const W = 900, H = 580, pL = 132, pR = 86, pT = 22, pB = 36, pW = W - pL - pR;
-    const step = (H - pT - pB) / sorted.length, bH = step * 0.68;
-    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sobreprecio acumulado por club">'];
-    for (let t = 0; t <= 5; t++) {
-      const v = (nMax / 5) * t;
+    const sorted = CLUB_DATA.slice().sort(function (a, b) { return b.overpay - a.overpay; });
+    const nMax = 3500;
+    const W = 900, H = 590, pL = 132, pR = 105, pT = 22, pB = 38, pW = W - pL - pR;
+    const step = (H - pT - pB) / sorted.length;
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de brecha: Tasación Real vs Monto Pagado por club">'];
+    for (let t = 0; t <= 7; t++) {
+      const v = 500 * t;
       const x = pL + (v / nMax) * pW;
       out.push(
-        '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/>' +
-        '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' +
-        (c1Mode === "avgDef" ? Math.round(v) + "%" : "€" + Math.round(v) + "M") + '</text>'
+        '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4" stroke-dasharray="' + (t === 0 ? '0' : '3 3') + '"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + v + 'M</text>'
       );
     }
     sorted.forEach(function (c, i) {
-      const val = c[c1Mode];
+      const y = pT + i * step + step / 2;
+      const xEst = pL + (c.est / nMax) * pW;
+      const xPaid = pL + (c.paid / nMax) * pW;
+      out.push(
+        '<g data-tip="' + i + '" style="cursor:pointer;">' +
+        '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
+        '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#f0ece3"/>' +
+        '<text x="' + (pL - 12) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
+        '<line x1="' + xEst.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + xPaid.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#c82829" stroke-width="4.5" stroke-opacity="0.45" stroke-linecap="round"/>' +
+        '<circle cx="' + xEst.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" fill="#1b6b63" stroke="#ffffff" stroke-width="1.2"/>' +
+        '<circle cx="' + xPaid.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5.5" fill="#c82829" stroke="#ffffff" stroke-width="1.2"/>' +
+        '<text x="' + (xPaid + 10).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="#c82829" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">+' + fmtM(c.overpay) + '</text>' +
+        '</g>'
+      );
+    });
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, sorted, function (c) {
+      updateInsp(c);
+      return [
+        c.club + " · Brecha de Fichajes",
+        [
+          'Tasación técnica previa: <strong class="tabular" style="color:#78d2c9;">' + fmtM(c.est) + '</strong>',
+          'Desembolso real pagado: <strong class="tabular" style="color:#ffffff;">' + fmtM(c.paid) + '</strong>',
+          'Sobreprecio neto («Impuesto Premier»): <strong class="tabular" style="color:#ff8080;">+' + fmtM(c.overpay) + '</strong>',
+          'Recargo promedio por operación: <strong class="tabular">' + fmtP(c.avgDef) + '</strong> (' + c.count + ' fichajes)'
+        ]
+      ];
+    });
+  }
+
+  // 1B: Matriz 4 Cuadrantes con Escudos
+  function renderChart01Scatter() {
+    const wrap = $("chart01ScatterWrap");
+    const leg = $("chart01ScatterLegend");
+    if (!wrap) return;
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Borde rojo: Big Six (Alto presupuesto)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Borde verde: Resto de la liga («Impuesto de supervivencia»)</span>' +
+        '<span class="legend-item" style="color:var(--ink-muted);">Pasa el cursor sobre cada escudo para ver el club y sus métricas</span>';
+    }
+    const W = 900, H = 490, pL = 72, pR = 38, pT = 32, pB = 48, pW = W - pL - pR, pH = H - pT - pB;
+    const maxX = 3200, maxY = 300;
+    const xS = function (v) { return pL + (v / maxX) * pW; };
+    const yS = function (v) { return pT + pH - (v / maxY) * pH; };
+    const avgPaid = 992.1, avgRec = 117.4;
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Matriz de dispersión con escudos de clubes: Gasto Total vs Recargo Porcentual Promedio">'];
+    for (let gx = 0; gx <= 4; gx++) {
+      const vx = gx * 800, x = xS(vx);
+      out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vx + 'M</text>');
+    }
+    for (let gy = 0; gy <= 5; gy++) {
+      const vy = gy * 60, y = yS(vy);
+      out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/><text x="' + (pL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vy + '%</text>');
+    }
+    const qX = xS(avgPaid), qY = yS(avgRec);
+    out.push(
+      '<line x1="' + qX.toFixed(1) + '" y1="' + pT + '" x2="' + qX.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#878f97" stroke-dasharray="5 4" stroke-width="1.3"/>' +
+      '<line x1="' + pL + '" y1="' + qY.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + qY.toFixed(1) + '" stroke="#878f97" stroke-dasharray="5 4" stroke-width="1.3"/>' +
+      '<text x="' + (W - pR - 8) + '" y="' + (pT + 16) + '" text-anchor="end" fill="#c82829" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">CUADRANTE I · OPULENCIA HIPERINFLADA (MAN UTD / CHELSEA)</text>' +
+      '<text x="' + (pL + 10) + '" y="' + (pT + 16) + '" text-anchor="start" fill="#1b6b63" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">CUADRANTE II · IMPUESTO DE SUPERVIVENCIA (MEDIA TABLA)</text>' +
+      '<text x="' + (W - pR - 8) + '" y="' + (H - pB - 10) + '" text-anchor="end" fill="#5c646c" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">CUADRANTE III · ALTO VOLUMEN CON MENOR RECARGO % (MAN CITY / LIVERPOOL / ARSENAL)</text>'
+    );
+    const bigSix = new Set(["Chelsea", "Man Utd", "Man City", "Liverpool", "Arsenal", "Tottenham"]);
+    const nodes = CLUB_DATA.map(function (c, i) {
+      const ox = xS(c.paid), oy = yS(c.avgDef);
+      return { c: c, i: i, ox: ox, oy: oy, x: ox, y: oy, r: 14 };
+    });
+    for (let iter = 0; iter < 40; iter++) {
+      for (let a = 0; a < nodes.length; a++) {
+        for (let b = a + 1; b < nodes.length; b++) {
+          const na = nodes[a], nb = nodes[b];
+          let dx = nb.x - na.x, dy = nb.y - na.y;
+          let dist = Math.sqrt(dx * dx + dy * dy);
+          const minD = na.r + nb.r + 3;
+          if (dist < minD) {
+            if (dist < 0.1) { dx = (b - a) * 0.5; dy = 0.5; dist = 0.7; }
+            const push = (minD - dist) * 0.5;
+            const ux = dx / dist, uy = dy / dist;
+            na.x = Math.max(pL + na.r, Math.min(W - pR - na.r, na.x - ux * push));
+            na.y = Math.max(pT + na.r, Math.min(H - pB - na.r, na.y - uy * push));
+            nb.x = Math.max(pL + nb.r, Math.min(W - pR - nb.r, nb.x + ux * push));
+            nb.y = Math.max(pT + nb.r, Math.min(H - pB - nb.r, nb.y + uy * push));
+          }
+        }
+      }
+    }
+    nodes.forEach(function (n) {
+      const dShift = Math.sqrt((n.x - n.ox) * (n.x - n.ox) + (n.y - n.oy) * (n.y - n.oy));
+      if (dShift > 4) {
+        out.push(
+          '<line x1="' + n.ox.toFixed(1) + '" y1="' + n.oy.toFixed(1) + '" x2="' + n.x.toFixed(1) + '" y2="' + n.y.toFixed(1) + '" stroke="#878f97" stroke-width="1" stroke-dasharray="2 2"/>' +
+          '<circle cx="' + n.ox.toFixed(1) + '" cy="' + n.oy.toFixed(1) + '" r="2.2" fill="#5c646c"/>'
+        );
+      }
+    });
+    const pillsOut = [];
+    nodes.forEach(function (n) {
+      const c = n.c, i = n.i, cx = n.x, cy = n.y, r = n.r;
+      const col = bigSix.has(c.club) ? "#c82829" : "#1b6b63";
+      const badge = CLUB_BADGES[c.club] || { code: "t8", abbr: c.club.slice(0, 3).toUpperCase() };
+      const imgSize = (r * 1.5).toFixed(1);
+      const imgX = (cx - r * 0.75).toFixed(1);
+      const imgY = (cy - r * 0.75).toFixed(1);
+      const badgeUrl = "https://resources.premierleague.com/premierleague/badges/70/" + badge.code + ".png";
+      const lblW = Math.max(66, c.club.length * 7.4 + 16);
+      const lblY = cy - r - 24 < pT ? cy + r + 6 : cy - r - 24;
+      out.push(
+        '<g class="scatter-club-node" data-tip="' + i + '" data-pill-id="scatterPill' + i + '" style="cursor:pointer;">' +
+        '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r + 1.5).toFixed(1) + '" fill="#ffffff" stroke="' + col + '" stroke-width="2.2"/>' +
+        '<image href="' + badgeUrl + '" x="' + imgX + '" y="' + imgY + '" width="' + imgSize + '" height="' + imgSize + '" preserveAspectRatio="xMidYMid meet"/>' +
+        '</g>'
+      );
+      pillsOut.push(
+        '<g id="scatterPill' + i + '" class="scatter-hover-pill" style="display:none;pointer-events:none;">' +
+          '<rect x="' + (cx - lblW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
+          '<text x="' + cx.toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + c.club + '</text>' +
+        '</g>'
+      );
+    });
+    out.push(pillsOut.join(""));
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    function hideAllScatterPills() {
+      wrap.querySelectorAll(".scatter-hover-pill").forEach(function (p) { p.style.display = "none"; });
+    }
+    wrap.querySelectorAll(".scatter-club-node").forEach(function (node) {
+      const pillId = node.getAttribute("data-pill-id");
+      node.addEventListener("mouseenter", function () {
+        hideAllScatterPills();
+        const pill = $(pillId);
+        if (pill) pill.style.display = "block";
+      });
+      node.addEventListener("mouseleave", hideAllScatterPills);
+    });
+    const svgEl = wrap.querySelector("svg");
+    if (svgEl) svgEl.addEventListener("mouseleave", hideAllScatterPills);
+    bindTips(wrap, CLUB_DATA, function (c) {
+      updateInsp(c);
+      return [
+        c.club + " · Matriz Gasto vs. Recargo",
+        [
+          'Gasto total desembolsado: <strong class="tabular">' + fmtM(c.paid) + '</strong> (' + c.count + ' operaciones)',
+          'Recargo promedio por operación: <strong class="tabular" style="color:#ff8080;">' + fmtP(c.avgDef) + '</strong>',
+          'Sobreprecio neto acumulado: <strong class="tabular">+' + fmtM(c.overpay) + '</strong>'
+        ]
+      ];
+    });
+  }
+
+  // 1C & 1D: Separate Ranking Bars (Sobreprecio €M & Recargo %)
+  function renderChart01Ranking(metricKey, wrapId, legId) {
+    const wrap = $(wrapId);
+    const leg = $(legId);
+    if (!wrap) return;
+    const isPct = metricKey === "avgDef";
+    const avgVal = isPct ? 117.4 : 227.8;
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobre el promedio</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Bajo el promedio (' + (isPct ? "117,4%" : "€227,8M") + ')</span>';
+    }
+    const sorted = CLUB_DATA.slice().sort(function (a, b) { return b[metricKey] - a[metricKey]; });
+    const max = sorted[0][metricKey] || 1;
+    const u = isPct ? 50 : 100;
+    const nMax = Math.ceil(max / u) * u;
+    const W = 540, H = 560, pL = 114, pR = 72, pT = 24, pB = 34, pW = W - pL - pR;
+    const step = (H - pT - pB) / sorted.length, bH = step * 0.66;
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Ranking por club">'];
+    for (let t = 0; t <= 4; t++) {
+      const v = (nMax / 4) * t;
+      const x = pL + (v / nMax) * pW;
+      out.push(
+        '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5c646c" font-size="10.5" font-family="JetBrains Mono, monospace">' +
+        (isPct ? Math.round(v) + "%" : "€" + Math.round(v) + "M") + '</text>'
+      );
+    }
+    sorted.forEach(function (c, i) {
+      const val = c[metricKey];
       const bw = Math.max(3, (val / nMax) * pW);
       const y = pT + i * step + (step - bH) / 2;
       const col = val >= avgVal ? "#c82829" : "#1b6b63";
       out.push(
         '<g data-tip="' + i + '" style="cursor:pointer;">' +
         '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
-        '<text x="' + (pL - 12) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
+        '<text x="' + (pL - 10) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
         '<rect x="' + pL + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bH.toFixed(1) + '" rx="2" fill="' + col + '"/>' +
-        '<text x="' + (pL + bw + 8).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#262b30" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">' +
-        (c1Mode === "avgDef" ? fmtP(val) : fmtM(val)) + '</text></g>'
+        '<text x="' + (pL + bw + 6).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#262b30" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">' +
+        (isPct ? fmtP(val) : fmtM(val)) + '</text></g>'
       );
     });
     const xAvg = pL + (avgVal / nMax) * pW;
     out.push(
       '<line x1="' + xAvg.toFixed(1) + '" y1="' + pT + '" x2="' + xAvg.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#111417" stroke-dasharray="5 4" stroke-width="1.5"/>' +
-      '<text x="' + (xAvg + 6).toFixed(1) + '" y="' + (pT + 12) + '" fill="#111417" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">PROMEDIO LIGA: ' + (c1Mode === "avgDef" ? "117,4%" : "€227,8M") + '</text>'
+      '<text x="' + (xAvg + 5).toFixed(1) + '" y="' + (pT + 11) + '" fill="#111417" font-size="10" font-weight="700" font-family="Inter, sans-serif">PROM: ' + (isPct ? "117,4%" : "€227,8M") + '</text>'
     );
     out.push('</svg>');
-    $("chart01Wrap").innerHTML = out.join("");
-    bindTips($("chart01Wrap"), sorted, function (c) {
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, sorted, function (c) {
       updateInsp(c);
       return [
         c.club,
@@ -506,136 +627,201 @@
     });
   }
 
-  document.querySelectorAll("[data-c1-mode]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll("[data-c1-mode]").forEach(function (x) { x.classList.remove("active"); });
-      b.classList.add("active");
-      c1Mode = b.getAttribute("data-c1-mode");
-      renderChart01();
-    });
-  });
-  renderChart01();
+  // 1E: NUEVO GRÁFICO PUNTAJES PREMIER (2005–2025) + EFICIENCIA DEPORTIVA
+  let ptsMode = "points";
+  function renderChart01Points() {
+    const wrap = $("chart01PointsWrap");
+    const leg = $("chart01PointsLegend");
+    if (!wrap) return;
+    const bigSix = new Set(["Man City", "Liverpool", "Man Utd", "Chelsea", "Arsenal", "Tottenham"]);
 
-  /* ==========================================================================
-     3. CHART 02 (JUAN TAPIA — REUTERS GRAPHICS STYLE)
-     ========================================================================== */
-  let c2Mode = "rates";
-  function renderChart02() {
-    const W = 900, H = 400, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
-
-    if (c2Mode === "monthly") {
-      $("chart02Legend").innerHTML =
-        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Serie mensual HICP Eurozona (258 meses, 2005–2026)</span>' +
-        '<span class="legend-item"><span class="legend-swatch" style="background:#111417;"></span> Meta de estabilidad BCE (2,0%)</span>' +
-        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Hitos inflacionarios / deflacionarios</span>';
-      const minV = -1, maxV = 11.5, span = maxV - minV;
-      const xM = function (i) { return pL + (i / (HICP_MONTHLY.length - 1)) * pW; };
-      const yM = function (v) { return pT + pH - ((v - minV) / span) * pH; };
-      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Serie mensual completa de 258 meses de inflación HICP en la Eurozona">'];
-      [-1, 0, 2, 4, 6, 8, 10].forEach(function (gv) {
-        const y = yM(gv);
-        out.push(
-          '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="' + (gv === 0 ? '#b8b2a6' : '#e4dfd4') + '"/>' +
-          '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + gv + '%</text>'
-        );
-      });
-      const yZero = yM(0), yBce = yM(2.0);
-      const pts = HICP_MONTHLY.map(function (m, i) { return xM(i).toFixed(1) + "," + yM(m[1]).toFixed(1); }).join(" ");
-      out.push(
-        '<polygon points="' + pL + ',' + yZero.toFixed(1) + ' ' + pts + ' ' + (pL + pW) + ',' + yZero.toFixed(1) + '" fill="rgba(27,107,99,0.14)"/>' +
-        '<polyline points="' + pts + '" fill="none" stroke="#1b6b63" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<line x1="' + pL + '" y1="' + yBce.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + yBce.toFixed(1) + '" stroke="#111417" stroke-dasharray="6 4" stroke-width="1.5"/>' +
-        '<text x="' + (pL + 10) + '" y="' + (yBce - 7).toFixed(1) + '" fill="#111417" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">META HISTÓRICA BCE: 2,0% (PROMEDIO 2005–2026: 2,14%)</text>'
-      );
-      const annotations = [
-        [42, "Jul 2008: 4,1% (Crisis Subprime)"],
-        [120, "Ene 2015: -0,6% (Deflación)"],
-        [213, "Oct 2022: 10,6% (Pico energético)"]
-      ];
-      annotations.forEach(function (an) {
-        const idx = an[0], m = HICP_MONTHLY[idx];
-        if (m) {
-          const ax = xM(idx), ay = yM(m[1]);
-          out.push(
-            '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="4.5" fill="#c82829" stroke="#ffffff" stroke-width="1.5"/>' +
-            '<text x="' + ax.toFixed(1) + '" y="' + (ay - 10).toFixed(1) + '" text-anchor="middle" fill="#111417" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">' + an[1] + '</text>'
-          );
-        }
-      });
-      const stepW = pW / HICP_MONTHLY.length;
-      HICP_MONTHLY.forEach(function (m, i) {
-        const cx = xM(i);
-        if (m[0].endsWith("-01") && (parseInt(m[0].slice(0, 4), 10) % 2 === 1)) {
-          out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + m[0].slice(0, 4) + '</text>');
-        }
-        out.push('<rect data-tip="' + i + '" x="' + (cx - stepW / 2).toFixed(1) + '" y="' + pT + '" width="' + Math.max(2, stepW).toFixed(1) + '" height="' + pH + '" fill="transparent" style="cursor:pointer;"/>');
-      });
-      out.push('</svg>');
-      $("chart02Wrap").innerHTML = out.join("");
-      bindTips($("chart02Wrap"), HICP_MONTHLY, function (m) {
-        const diff = (m[1] - 2.0).toFixed(1);
-        return [
-          "Mes " + m[0],
-          [
-            'Inflación HICP Eurozona (BCE): <strong class="tabular" style="color:#78d2c9;">' + fmtP(m[1]) + '</strong>',
-            'Desviación frente a meta 2,0%: <span class="tabular">' + (diff >= 0 ? "+" : "") + diff + ' pts</span>',
-            'Fuente: Base INFLACION_LIMPIA.csv (258 meses)'
-          ]
-        ];
-      });
-      return;
-    }
-
-    if (c2Mode === "euros") {
-      const yrs = YEAR_DATA;
-      $("chart02Legend").innerHTML =
-        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Tasación real de mercado (€M)</span>' +
-        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobreprecio neto pagado (€M)</span>';
-      const mP = 3200;
-      const bw = (pW / yrs.length) * 0.66;
-      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Pagado versus valor estimado por año">'];
-      for (let g = 0; g <= 4; g++) {
-        const v = (mP / 4) * g;
-        const y = pT + pH - (v / mP) * pH;
-        out.push(
-          '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/>' +
-          '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + Math.round(v) + 'M</text>'
-        );
+    if (ptsMode === "efficiency") {
+      if (leg) {
+        leg.innerHTML =
+          '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Big Six (incluye títulos Premier)</span>' +
+          '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Resto de clubes auditados (más abajo a la derecha = más eficiente)</span>';
       }
-      yrs.forEach(function (yr, i) {
-        const x = pL + (i + 0.5) * (pW / yrs.length) - bw / 2;
-        const eH = (yr.est / mP) * pH;
-        const oH = (Math.max(0, yr.overpay) / mP) * pH;
-        const yE = pT + pH - eH;
+      const joined = [];
+      POINTS_DATA.forEach(function (p) {
+        const cd = CLUB_DATA.find(function (c) { return c.club === p.club; });
+        if (cd) joined.push({ p: p, c: cd });
+      });
+      const W = 900, H = 460, pL = 74, pR = 40, pT = 30, pB = 50, pW = W - pL - pR, pH = H - pT - pB;
+      const maxX = 1650, maxY = 900;
+      const xS = function (v) { return pL + (v / maxX) * pW; };
+      const yS = function (v) { return pT + pH - (v / maxY) * pH; };
+      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Eficiencia deportiva: Puntos acumulados vs Sobreprecio pagado">'];
+      for (let gx = 0; gx <= 4; gx++) {
+        const vx = gx * 400, x = xS(vx);
+        out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vx + ' pts</text>');
+      }
+      for (let gy = 0; gy <= 4; gy++) {
+        const vy = gy * 225, y = yS(vy);
+        out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/><text x="' + (pL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vy + 'M</text>');
+      }
+      out.push(
+        '<text x="' + (W - pR - 6) + '" y="' + (pT + 14) + '" text-anchor="end" fill="#c82829" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">ALTO PUNTAJE PERO SOBREPRECIO EXTREMO (CHELSEA / MAN UTD / MAN CITY)</text>' +
+        '<text x="' + (W - pR - 6) + '" y="' + (H - pB - 10) + '" text-anchor="end" fill="#1b6b63" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">MAYOR EFICIENCIA: PUNTOS DE ÉLITE CON MENOR SOBREPRECIO (LIVERPOOL / ARSENAL)</text>'
+      );
+      const nodes = joined.map(function (it, i) {
+        const ox = xS(it.p.pts), oy = yS(it.c.overpay);
+        return { it: it, i: i, ox: ox, oy: oy, x: ox, y: oy, r: 14 };
+      });
+      for (let iter = 0; iter < 35; iter++) {
+        for (let a = 0; a < nodes.length; a++) {
+          for (let b = a + 1; b < nodes.length; b++) {
+            const na = nodes[a], nb = nodes[b];
+            let dx = nb.x - na.x, dy = nb.y - na.y;
+            let dist = Math.sqrt(dx * dx + dy * dy);
+            const minD = na.r + nb.r + 3;
+            if (dist < minD) {
+              if (dist < 0.1) { dx = 0.5; dy = 0.5; dist = 0.7; }
+              const push = (minD - dist) * 0.5;
+              const ux = dx / dist, uy = dy / dist;
+              na.x = Math.max(pL + na.r, Math.min(W - pR - na.r, na.x - ux * push));
+              na.y = Math.max(pT + na.r, Math.min(H - pB - na.r, na.y - uy * push));
+              nb.x = Math.max(pL + nb.r, Math.min(W - pR - nb.r, nb.x + ux * push));
+              nb.y = Math.max(pT + nb.r, Math.min(H - pB - nb.r, nb.y + uy * push));
+            }
+          }
+        }
+      }
+      const pillsOut = [];
+      nodes.forEach(function (n) {
+        const p = n.it.p, c = n.it.c, i = n.i, cx = n.x, cy = n.y, r = n.r;
+        const col = bigSix.has(p.club) ? "#c82829" : "#1b6b63";
+        const badge = CLUB_BADGES[p.club] || { code: "t8" };
+        const imgSize = (r * 1.5).toFixed(1);
+        const badgeUrl = "https://resources.premierleague.com/premierleague/badges/70/" + badge.code + ".png";
+        const lblW = Math.max(66, p.club.length * 7.4 + 16);
+        const lblY = cy - r - 24 < pT ? cy + r + 6 : cy - r - 24;
         out.push(
-          '<g data-tip="' + i + '" style="cursor:pointer;">' +
-          '<rect x="' + (x - 4).toFixed(1) + '" y="' + pT + '" width="' + (bw + 8).toFixed(1) + '" height="' + pH + '" fill="transparent"/>' +
-          '<rect x="' + x.toFixed(1) + '" y="' + yE.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + eH.toFixed(1) + '" fill="#1b6b63"/>' +
-          '<rect x="' + x.toFixed(1) + '" y="' + (yE - oH).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + oH.toFixed(1) + '" fill="#c82829"/>' +
-          (i % 2 === 0 ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + yr.year + '</text>' : '') +
+          '<g class="pts-eff-node" data-tip="' + i + '" data-pill-id="ptsEffPill' + i + '" style="cursor:pointer;">' +
+          '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (r + 1.5).toFixed(1) + '" fill="#ffffff" stroke="' + col + '" stroke-width="2.2"/>' +
+          '<image href="' + badgeUrl + '" x="' + (cx - r * 0.75).toFixed(1) + '" y="' + (cy - r * 0.75).toFixed(1) + '" width="' + imgSize + '" height="' + imgSize + '" preserveAspectRatio="xMidYMid meet"/>' +
+          '</g>'
+        );
+        pillsOut.push(
+          '<g id="ptsEffPill' + i + '" class="pts-hover-pill" style="display:none;pointer-events:none;">' +
+            '<rect x="' + (cx - lblW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
+            '<text x="' + cx.toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + p.club + '</text>' +
           '</g>'
         );
       });
+      out.push(pillsOut.join(""));
       out.push('</svg>');
-      $("chart02Wrap").innerHTML = out.join("");
-      bindTips($("chart02Wrap"), yrs, function (yr) {
+      wrap.innerHTML = out.join("");
+      function hideEffPills() {
+        wrap.querySelectorAll(".pts-hover-pill").forEach(function (el) { el.style.display = "none"; });
+      }
+      wrap.querySelectorAll(".pts-eff-node").forEach(function (node) {
+        const pid = node.getAttribute("data-pill-id");
+        node.addEventListener("mouseenter", function () {
+          hideEffPills();
+          const pill = $(pid);
+          if (pill) pill.style.display = "block";
+        });
+        node.addEventListener("mouseleave", hideEffPills);
+      });
+      const svgEl = wrap.querySelector("svg");
+      if (svgEl) svgEl.addEventListener("mouseleave", hideEffPills);
+      bindTips(wrap, joined, function (it) {
+        const costPerPt = (it.c.overpay / Math.max(1, it.p.pts)).toFixed(2);
         return [
-          "Año " + yr.year,
+          it.p.full + " · Eficiencia Deportiva",
           [
-            'Tasación técnica estimada: <strong class="tabular" style="color:#78d2c9;">' + fmtM(yr.est) + '</strong>',
-            'Sobreprecio neto pagado: <strong class="tabular" style="color:#ff8080;">+' + fmtM(yr.overpay) + '</strong>',
-            'Total desembolsado: <span class="tabular">' + fmtM(yr.paid) + '</span> (' + yr.count + ' operaciones)'
+            'Puntos acumulados (2005–2025): <strong class="tabular" style="color:#78d2c9;">' + it.p.pts.toLocaleString("es-CL") + ' pts</strong> (' + it.p.seasons + ' temp.)',
+            'Sobreprecio acumulado pagado: <strong class="tabular" style="color:#ff8080;">+' + fmtM(it.c.overpay) + '</strong>',
+            'Sobreprecio por cada punto obtenido: <strong class="tabular">€' + costPerPt + 'M / punto</strong>',
+            'Títulos de Premier League ganados: <strong class="tabular">' + it.p.titles + '</strong>'
           ]
         ];
       });
       return;
     }
 
+    // Default view: Points & Titles Top 20 horizontal bars
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Big Six (incluye Tottenham Hotspur en el 6° lugar)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Resto de la tabla histórica</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c47f17;border-radius:50%;"></span> Títulos Premier League ganados en el período</span>';
+    }
+    const maxPts = 1650;
+    const W = 900, H = 590, pL = 156, pR = 148, pT = 22, pB = 38, pW = W - pL - pR;
+    const step = (H - pT - pB) / POINTS_DATA.length, bH = step * 0.66;
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tabla histórica de puntos acumulados en la Premier League (2005–2025)">'];
+    for (let t = 0; t <= 4; t++) {
+      const v = t * 400;
+      const x = pL + (v / maxPts) * pW;
+      out.push(
+        '<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/>' +
+        '<text x="' + x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + v + ' pts</text>'
+      );
+    }
+    POINTS_DATA.forEach(function (p, i) {
+      const bw = Math.max(4, (p.pts / maxPts) * pW);
+      const y = pT + i * step + (step - bH) / 2;
+      const col = bigSix.has(p.club) ? "#c82829" : "#1b6b63";
+      const trophyText = p.titles > 0 ? '  ★ ' + p.titles + (p.titles === 1 ? ' título' : ' títulos') : '';
+      out.push(
+        '<g data-tip="' + i + '" style="cursor:pointer;">' +
+        '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
+        '<text x="' + (pL - 12) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12" font-weight="' + (bigSix.has(p.club) ? '700' : '500') + '" font-family="Inter, sans-serif">' + p.rank + '. ' + p.full + '</text>' +
+        '<rect x="' + pL + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bH.toFixed(1) + '" rx="2" fill="' + col + '"/>' +
+        '<text x="' + (pL + bw + 8).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#111417" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">' + p.pts.toLocaleString("es-CL") + ' pts</text>' +
+        (trophyText ? '<text x="' + (pL + bw + 72).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#c47f17" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">' + trophyText + '</text>' : '') +
+        '</g>'
+      );
+    });
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, POINTS_DATA, function (p) {
+      const cd = CLUB_DATA.find(function (c) { return c.club === p.club; });
+      const lines = [
+        'Puntos acumulados: <strong class="tabular" style="color:#78d2c9;">' + p.pts.toLocaleString("es-CL") + ' pts</strong> (' + p.seasons + ' temporadas)',
+        'Promedio por temporada: <strong class="tabular">' + p.avg.toFixed(2).replace(".", ",") + ' pts/temp</strong>',
+        'Títulos Premier League: <strong class="tabular" style="color:#ffd166;">' + p.titles + '</strong>'
+      ];
+      if (cd) {
+        lines.push('Sobreprecio pagado en fichajes: <strong class="tabular" style="color:#ff8080;">+' + fmtM(cd.overpay) + '</strong>');
+      } else if (p.club === "Tottenham") {
+        lines.push('Valoración 2025: <strong class="tabular">€672,6M</strong> (6° del Big Six; no figura en la muestra de compras)');
+      }
+      return [p.rank + "° · " + p.full, lines];
+    });
+  }
+
+  document.querySelectorAll("[data-pts-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-pts-mode]").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      ptsMode = b.getAttribute("data-pts-mode");
+      renderChart01Points();
+    });
+  });
+
+  renderChart01Dumbbell();
+  renderChart01Scatter();
+  renderChart01Ranking("overpay", "chart01OverpayWrap", "chart01OverpayLegend");
+  renderChart01Ranking("avgDef", "chart01AvgDefWrap", "chart01AvgDefLegend");
+  renderChart01Points();
+
+  /* ==========================================================================
+     3. CAPÍTULO 02 — JUAN TAPIA (3 GRÁFICOS SEPARADOS EN EL REPORTAJE)
+     ========================================================================== */
+  function renderChart02Rates() {
+    const wrap = $("chart02RatesWrap");
+    const leg = $("chart02RatesLegend");
+    if (!wrap) return;
+    const W = 900, H = 400, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
     const yrs = YEAR_DATA.filter(function (y) { return y.year >= 2007; });
-    $("chart02Legend").innerHTML =
-      '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobrecosto ponderado Premier League (%)</span>' +
-      '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Inflación real europea HICP (%)</span>' +
-      '<span class="legend-item"><span class="legend-swatch" style="background:rgba(200,40,41,0.16);"></span> Brecha especulativa neta (Misma escala 1:1)</span>';
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobrecosto ponderado Premier League (%)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Inflación real europea HICP (%)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:rgba(200,40,41,0.16);"></span> Brecha especulativa neta (Misma escala 1:1)</span>';
+    }
     const maxR = 75;
     const xA = function (i) { return pL + (i / (yrs.length - 1)) * pW; };
     const yA = function (v) { return pT + pH - (v / maxR) * pH; };
@@ -675,8 +861,8 @@
       );
     });
     out.push('</svg>');
-    $("chart02Wrap").innerHTML = out.join("");
-    bindTips($("chart02Wrap"), yrs, function (yr) {
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, yrs, function (yr) {
       const hVal = HICP[yr.year] ?? 2.0;
       const ratio = (yr.weightedPct / Math.max(0.2, hVal)).toFixed(1);
       return [
@@ -691,118 +877,190 @@
     });
   }
 
-  document.querySelectorAll("[data-c2-mode]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      document.querySelectorAll("[data-c2-mode]").forEach(function (x) { x.classList.remove("active"); });
-      b.classList.add("active");
-      c2Mode = b.getAttribute("data-c2-mode");
-      renderChart02();
+  function renderChart02Monthly() {
+    const wrap = $("chart02MonthlyWrap");
+    const leg = $("chart02MonthlyLegend");
+    if (!wrap) return;
+    const W = 900, H = 390, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Serie mensual HICP Eurozona (258 meses, 2005–2026)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#111417;"></span> Meta de estabilidad BCE (2,0%)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Hitos inflacionarios / deflacionarios</span>';
+    }
+    const minV = -1, maxV = 11.5, span = maxV - minV;
+    const xM = function (i) { return pL + (i / (HICP_MONTHLY.length - 1)) * pW; };
+    const yM = function (v) { return pT + pH - ((v - minV) / span) * pH; };
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Serie mensual completa de 258 meses de inflación HICP en la Eurozona">'];
+    [-1, 0, 2, 4, 6, 8, 10].forEach(function (gv) {
+      const y = yM(gv);
+      out.push(
+        '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="' + (gv === 0 ? '#b8b2a6' : '#e4dfd4') + '"/>' +
+        '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + gv + '%</text>'
+      );
     });
-  });
-  renderChart02();
+    const yZero = yM(0), yBce = yM(2.0);
+    const pts = HICP_MONTHLY.map(function (m, i) { return xM(i).toFixed(1) + "," + yM(m[1]).toFixed(1); }).join(" ");
+    out.push(
+      '<polygon points="' + pL + ',' + yZero.toFixed(1) + ' ' + pts + ' ' + (pL + pW) + ',' + yZero.toFixed(1) + '" fill="rgba(27,107,99,0.14)"/>' +
+      '<polyline points="' + pts + '" fill="none" stroke="#1b6b63" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<line x1="' + pL + '" y1="' + yBce.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + yBce.toFixed(1) + '" stroke="#111417" stroke-dasharray="6 4" stroke-width="1.5"/>' +
+      '<text x="' + (pL + 10) + '" y="' + (yBce - 7).toFixed(1) + '" fill="#111417" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">META HISTÓRICA BCE: 2,0% (PROMEDIO 2005–2026: 2,14%)</text>'
+    );
+    [
+      { key: "2008-07", lbl: "Crisis 2008 (4,1%)", dx: 0, dy: -11 },
+      { key: "2009-07", lbl: "Deflación (-0,7%)", dx: 44, dy: 14 },
+      { key: "2015-01", lbl: "Deflación (-0,6%)", dx: 0, dy: 14 },
+      { key: "2022-10", lbl: "Shock energético 2022 (10,6%)", dx: -24, dy: -10 }
+    ].forEach(function (ev) {
+      const idx = HICP_MONTHLY.findIndex(function (m) { return m[0] === ev.key; });
+      if (idx !== -1) {
+        const ex = xM(idx), ey = yM(HICP_MONTHLY[idx][1]);
+        out.push(
+          '<circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="4.5" fill="#c82829" stroke="#ffffff" stroke-width="1.5"/>' +
+          '<text x="' + (ex + ev.dx).toFixed(1) + '" y="' + (ey + ev.dy).toFixed(1) + '" text-anchor="middle" fill="#c82829" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">' + ev.lbl + '</text>'
+        );
+      }
+    });
+    const mW = pW / HICP_MONTHLY.length;
+    HICP_MONTHLY.forEach(function (m, i) {
+      const cx = xM(i);
+      if (m[0].endsWith("-01") && (Number(m[0].slice(0, 4)) % 2 === 1 || m[0] === "2026-01")) {
+        out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + m[0].slice(0, 4) + '</text>');
+      }
+      out.push('<rect data-tip="' + i + '" x="' + (cx - mW / 2).toFixed(1) + '" y="' + pT + '" width="' + Math.max(3, mW).toFixed(1) + '" height="' + pH + '" fill="transparent" style="cursor:pointer;"/>');
+    });
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, HICP_MONTHLY, function (m) {
+      return [
+        "Inflación Eurozona · " + m[0],
+        [
+          'Índice HICP interanual: <strong class="tabular" style="color:#78d2c9;">' + fmtP(m[1]) + '</strong>',
+          'Referencia BCE (meta de estabilidad): <strong class="tabular">2,0%</strong>',
+          'Promedio 2005–2026: <span class="tabular">2,14%</span> (258 observaciones)'
+        ]
+      ];
+    });
+  }
+
+  function renderChart02Euros() {
+    const wrap = $("chart02EurosWrap");
+    const leg = $("chart02EurosLegend");
+    if (!wrap) return;
+    const W = 900, H = 390, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
+    const yrs = YEAR_DATA.filter(function (y) { return y.year >= 2007; });
+    if (leg) {
+      leg.innerHTML =
+        '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Tasación técnica real (€M)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Sobreprecio neto pagado (€M)</span>';
+    }
+    const mP = 3200;
+    const bw = Math.max(12, (pW / yrs.length) * 0.66);
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Volumen anual en millones de euros">'];
+    for (let g = 0; g <= 4; g++) {
+      const v = (mP / 4) * g;
+      const y = pT + pH - (v / mP) * pH;
+      out.push(
+        '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/>' +
+        '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + Math.round(v) + 'M</text>'
+      );
+    }
+    yrs.forEach(function (yr, i) {
+      const x = pL + (i + 0.5) * (pW / yrs.length) - bw / 2;
+      const eH = (yr.est / mP) * pH;
+      const oH = (Math.max(0, yr.overpay) / mP) * pH;
+      const yE = pT + pH - eH;
+      out.push(
+        '<g data-tip="' + i + '" style="cursor:pointer;">' +
+        '<rect x="' + (x - 4).toFixed(1) + '" y="' + pT + '" width="' + (bw + 8).toFixed(1) + '" height="' + pH + '" fill="transparent"/>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + yE.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + eH.toFixed(1) + '" fill="#1b6b63"/>' +
+        '<rect x="' + x.toFixed(1) + '" y="' + (yE - oH).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + oH.toFixed(1) + '" fill="#c82829"/>' +
+        (i % 2 === 0 ? '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + yr.year + '</text>' : '') +
+        '</g>'
+      );
+    });
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, yrs, function (yr) {
+      return [
+        "Año " + yr.year,
+        [
+          'Tasación técnica estimada: <strong class="tabular" style="color:#78d2c9;">' + fmtM(yr.est) + '</strong>',
+          'Sobreprecio neto pagado: <strong class="tabular" style="color:#ff8080;">+' + fmtM(yr.overpay) + '</strong>',
+          'Total desembolsado: <span class="tabular">' + fmtM(yr.paid) + '</span> (' + yr.count + ' operaciones)'
+        ]
+      ];
+    });
+  }
+
+  renderChart02Rates();
+  renderChart02Monthly();
+  renderChart02Euros();
 
   /* ==========================================================================
-     4. CHART 03 (VALERIA TRUJILLO — REUTERS GRAPHICS STYLE)
+     4. CAPÍTULO 03 — VALERIA TRUJILLO (4 GRÁFICOS SEPARADOS + TOTTENHAM INCLUIDO)
      ========================================================================== */
-  let c3Metric = "clubVal";
-  let activeClubs = new Set(["Chelsea", "Arsenal", "Liverpool", "Man City", "Man Utd", "Aston Villa", "Newcastle"]);
+  const VAL_CLUB_ORDER = [
+    "Chelsea", "Arsenal", "Liverpool", "Man City", "Man Utd", "Tottenham",
+    "Aston Villa", "Newcastle", "West Ham", "Everton", "Crystal Palace",
+    "Fulham", "Leicester", "Wolves", "Southampton", "West Brom",
+    "Stoke City", "Sunderland", "Middlesbrough", "Bolton", "Blackburn"
+  ];
+  const VAL_SERIES_LIST = VAL_CLUB_ORDER.map(function (name, idx) {
+    const arr = VAL_SERIES[name] || [];
+    return {
+      club: name,
+      col: COLS[idx % COLS.length],
+      idx: idx,
+      series: arr.map(function (p) { return { y: p[0], val: p[1] }; })
+    };
+  });
 
-  function renderClubToggles() {
-    $("c3ClubToggles").innerHTML = CLUB_DATA.map(function (c, i) {
-      return '<button type="button" class="club-filter-btn ' + (activeClubs.has(c.club) ? "active" : "") + '" data-toggle-club="' + c.club + '">' +
-        '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + COLS[i % COLS.length] + ';margin-right:6px;"></span>' +
-        c.club + '</button>';
+  let activeValClubs = new Set(["Chelsea", "Arsenal", "Liverpool", "Man City", "Man Utd", "Tottenham", "Everton"]);
+  let activeOverClubs = new Set(["Chelsea", "Man Utd", "Man City", "Newcastle", "Liverpool", "Everton", "Arsenal"]);
+  let activePaidClubs = new Set(["Chelsea", "Man City", "Man Utd", "Liverpool", "Arsenal", "Newcastle", "Everton"]);
+
+  function renderValToggles() {
+    const box = $("c3ValToggles");
+    if (!box) return;
+    box.innerHTML = VAL_SERIES_LIST.map(function (it) {
+      return '<button type="button" class="club-filter-btn ' + (activeValClubs.has(it.club) ? "active" : "") + '" data-val-club="' + it.club + '">' +
+        '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + it.col + ';margin-right:6px;"></span>' +
+        it.club + '</button>';
     }).join("");
-    $("c3ClubToggles").querySelectorAll("[data-toggle-club]").forEach(function (b) {
+    box.querySelectorAll("[data-val-club]").forEach(function (b) {
       b.addEventListener("click", function () {
-        const n = b.getAttribute("data-toggle-club");
-        if (activeClubs.has(n)) {
-          if (activeClubs.size > 1) activeClubs.delete(n);
+        const n = b.getAttribute("data-val-club");
+        if (activeValClubs.has(n)) {
+          if (activeValClubs.size > 1) activeValClubs.delete(n);
         } else {
-          activeClubs.add(n);
+          activeValClubs.add(n);
         }
-        renderClubToggles();
-        renderChart03();
+        renderValToggles();
+        renderChart03Val();
+        renderChart03Slope();
       });
     });
   }
 
-  function renderChart03() {
-    const vis = CLUB_SERIES.map(function (cs, idx) {
-      return { cs: cs, col: COLS[idx % COLS.length], idx: idx };
-    }).filter(function (x) { return activeClubs.has(x.cs.club); });
-
-    if (c3Metric === "slope") {
-      const W = 900, H = 430, pL = 190, pR = 240, pT = 34, pB = 34, pH = H - pT - pB;
-      const items = [];
-      vis.forEach(function (it) {
-        const pts = it.cs.series.filter(function (p) { return p.clubVal !== null; });
-        if (pts.length >= 2) {
-          const first = pts[0], last = pts[pts.length - 1];
-          const pct = ((last.clubVal - first.clubVal) / Math.max(1, first.clubVal)) * 100;
-          items.push({ club: it.cs.club, col: it.col, y0: first.y, v0: first.clubVal, y1: last.y, v1: last.clubVal, pct: pct });
-        }
-      });
-      items.sort(function (a, b) { return b.v1 - a.v1; });
-      const maxV = 3400;
-      const yS = function (v) { return pT + pH - (v / maxV) * pH; };
-      const x0 = pL, x1 = W - pR;
-      const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de pendiente 2005 vs 2025: Salto patrimonial por club">'];
-      out.push(
-        '<line x1="' + x0 + '" y1="' + pT + '" x2="' + x0 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
-        '<line x1="' + x1 + '" y1="' + pT + '" x2="' + x1 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
-        '<text x="' + x0 + '" y="' + (pT - 12) + '" text-anchor="middle" fill="#1b6b63" font-size="11" font-weight="700" font-family="Inter, sans-serif">INICIO SERIE (2005)</text>' +
-        '<text x="' + x1 + '" y="' + (pT - 12) + '" text-anchor="middle" fill="#c82829" font-size="11" font-weight="700" font-family="Inter, sans-serif">CIERRE SERIE (2025)</text>'
-      );
-      items.forEach(function (it, i) {
-        const py0 = yS(it.v0), py1 = yS(it.v1);
-        out.push(
-          '<g data-tip="' + i + '" style="cursor:pointer;">' +
-          '<line x1="' + x0 + '" y1="' + py0.toFixed(1) + '" x2="' + x1 + '" y2="' + py1.toFixed(1) + '" stroke="' + it.col + '" stroke-width="2.5"/>' +
-          '<circle cx="' + x0 + '" cy="' + py0.toFixed(1) + '" r="4.5" fill="' + it.col + '"/>' +
-          '<circle cx="' + x1 + '" cy="' + py1.toFixed(1) + '" r="5" fill="' + it.col + '" stroke="#ffffff" stroke-width="1.2"/>' +
-          '<text x="' + (x1 + 12) + '" y="' + (py1 + 4).toFixed(1) + '" fill="#111417" font-size="11.5" font-weight="600" font-family="JetBrains Mono, monospace">' + it.club + ': ' + fmtM(it.v1) + ' (+' + Math.round(it.pct) + '%)</text>' +
-          '</g>'
-        );
-      });
-      out.push('</svg>');
-      $("chart03Wrap").innerHTML = out.join("");
-      bindTips($("chart03Wrap"), items, function (it) {
-        return [
-          it.club + " · Salto Patrimonial",
-          [
-            'Valoración inicial (' + it.y0 + '): <strong class="tabular" style="color:#78d2c9;">' + fmtM(it.v0) + '</strong>',
-            'Valoración reciente (' + it.y1 + '): <strong class="tabular" style="color:#ff8080;">' + fmtM(it.v1) + '</strong>',
-            'Crecimiento patrimonial neto: <strong class="tabular">+' + fmtP(it.pct) + '</strong>'
-          ]
-        ];
-      });
-      return;
-    }
-
-    const maxYearIdx = c3Metric === "clubVal" ? 21 : 22;
-    let max = 50, min = 0;
+  function renderChart03Val() {
+    const wrap = $("chart03ValWrap");
+    if (!wrap) return;
+    const vis = VAL_SERIES_LIST.filter(function (it) { return activeValClubs.has(it.club); });
+    const maxYearIdx = 21; // 2005..2025
+    let max = 100;
     vis.forEach(function (it) {
-      it.cs.series.slice(0, maxYearIdx).forEach(function (p) {
-        const val = p[c3Metric];
-        if (val !== null && val !== undefined) {
-          if (val > max) max = val;
-          if (val < min) min = val;
-        }
-      });
+      it.series.forEach(function (p) { if (p.val !== null && p.val > max) max = p.val; });
     });
     const su = max > 1200 ? 500 : max > 400 ? 200 : 100;
     const nMax = Math.ceil(max / su) * su;
-    const nMin = min < 0 ? Math.floor(min / 50) * 50 : 0;
-    const span = Math.max(1, nMax - nMin);
     const W = 900, H = 410, pL = 74, pR = 32, pT = 24, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
     const xA = function (i) { return pL + (i / (maxYearIdx - 1)) * pW; };
-    const yA = function (v) { return pT + pH - ((v - nMin) / span) * pH; };
-
-    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolución económica por club">'];
+    const yA = function (v) { return pT + pH - (v / nMax) * pH; };
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Evolución del valor neto de los clubes (2005–2025)">'];
     for (let g = 0; g <= 5; g++) {
-      const v = nMin + (span / 5) * g;
-      const y = yA(v);
+      const v = (nMax / 5) * g, y = yA(v);
       out.push(
         '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/>' +
         '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + Math.round(v) + 'M</text>'
@@ -813,21 +1071,15 @@
       '<line x1="' + x2016.toFixed(1) + '" y1="' + pT + '" x2="' + x2016.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#c47f17" stroke-dasharray="5 4" stroke-width="1.5"/>' +
       '<text x="' + (x2016 + 6).toFixed(1) + '" y="' + (pT + 12) + '" fill="#c47f17" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">2016 · Macro-contrato TV (£5.140M)</text>'
     );
-
     vis.forEach(function (it) {
       const validPts = [];
-      it.cs.series.slice(0, maxYearIdx).forEach(function (p, i) {
-        if (p[c3Metric] !== null && p[c3Metric] !== undefined) {
-          validPts.push(xA(i).toFixed(1) + "," + yA(p[c3Metric]).toFixed(1));
-        }
+      it.series.forEach(function (p, i) {
+        if (p.val !== null && p.val !== undefined) validPts.push(xA(i).toFixed(1) + "," + yA(p.val).toFixed(1));
       });
       if (validPts.length > 1) {
-        out.push(
-          '<polyline points="' + validPts.join(" ") + '" fill="none" stroke="' + it.col + '" stroke-width="' + (it.idx < 4 ? 2.6 : 1.9) + '" stroke-linejoin="round"/>'
-        );
+        out.push('<polyline points="' + validPts.join(" ") + '" fill="none" stroke="' + it.col + '" stroke-width="' + (it.idx < 6 ? 2.6 : 1.9) + '" stroke-linejoin="round"/>');
       }
     });
-
     const cW = pW / maxYearIdx;
     const yrsIdx = [];
     for (let yi = 0; yi < maxYearIdx; yi++) {
@@ -838,151 +1090,380 @@
         '<rect x="' + (cx - cW / 2).toFixed(1) + '" y="' + pT + '" width="' + cW.toFixed(1) + '" height="' + pH + '" fill="transparent"/>' +
         (yi % 2 === 0 || yi === maxYearIdx - 1 ? '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + (2005 + yi) + '</text>' : '') +
         vis.map(function (it) {
-          const v = it.cs.series[yi][c3Metric];
-          if (v === null || v === undefined) return '';
-          return '<circle cx="' + cx.toFixed(1) + '" cy="' + yA(v).toFixed(1) + '" r="3" fill="' + it.col + '"/>';
+          const p = it.series[yi];
+          if (!p || p.val === null || p.val === undefined) return '';
+          return '<circle cx="' + cx.toFixed(1) + '" cy="' + yA(p.val).toFixed(1) + '" r="3" fill="' + it.col + '"/>';
         }).join("") +
         '</g>'
       );
     }
     out.push('</svg>');
-    $("chart03Wrap").innerHTML = out.join("");
-
-    const mL = c3Metric === "clubVal"
-      ? "Valoración Patrimonial (Forbes/Deloitte)"
-      : c3Metric === "cumPaid"
-        ? "Gasto acumulado en fichajes"
-        : "Sobreprecio acumulado en fichajes";
-    bindTips($("chart03Wrap"), yrsIdx, function (yi) {
-      const avail = vis.filter(function (it) { return it.cs.series[yi][c3Metric] !== null && it.cs.series[yi][c3Metric] !== undefined; });
-      const top = avail.sort(function (a, b) { return b.cs.series[yi][c3Metric] - a.cs.series[yi][c3Metric]; }).slice(0, 8);
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, yrsIdx, function (yi) {
+      const avail = vis.filter(function (it) { return it.series[yi] && it.series[yi].val !== null; });
+      const top = avail.sort(function (a, b) { return b.series[yi].val - a.series[yi].val; }).slice(0, 9);
       return [
-        mL + " · " + (2005 + yi),
+        "Valoración Patrimonial · " + (2005 + yi),
         top.map(function (it) {
-          return '<span style="color:' + it.col + ';font-weight:700;">■</span> ' + it.cs.club + ': <strong class="tabular">' + fmtM(it.cs.series[yi][c3Metric]) + '</strong>';
+          return '<span style="color:' + it.col + ';font-weight:700;">■</span> ' + it.club + ': <strong class="tabular">' + fmtM(it.series[yi].val) + '</strong>';
         })
       ];
     });
   }
 
-  document.querySelectorAll("[data-c3-metric]").forEach(function (b) {
+  function renderChart03Slope() {
+    const wrap = $("chart03SlopeWrap");
+    if (!wrap) return;
+    const vis = VAL_SERIES_LIST.filter(function (it) { return activeValClubs.has(it.club); });
+    const items = [];
+    vis.forEach(function (it) {
+      const pts = it.series.filter(function (p) { return p.val !== null; });
+      if (pts.length >= 2) {
+        const first = pts[0], last = pts[pts.length - 1];
+        const pct = ((last.val - first.val) / Math.max(1, first.val)) * 100;
+        items.push({ club: it.club, col: it.col, y0: first.y, v0: first.val, y1: last.y, v1: last.val, pct: pct });
+      }
+    });
+    items.sort(function (a, b) { return b.v1 - a.v1; });
+    const W = 900, H = Math.max(430, 80 + items.length * 26), pL = 210, pR = 250, pT = 38, pB = 34, pH = H - pT - pB;
+    const maxV = Math.max(1000, (items[0] ? items[0].v1 : 3200) * 1.06);
+    const yS = function (v) { return pT + pH - (v / maxV) * pH; };
+    const x0 = pL, x1 = W - pR;
+
+    // Anti-collision label y-positions on left & right axes
+    const rPos = items.map(function (it) { return yS(it.v1); });
+    for (let i = 1; i < rPos.length; i++) {
+      if (rPos[i] < rPos[i - 1] + 18) rPos[i] = rPos[i - 1] + 18;
+    }
+    const lSorted = items.map(function (it, i) { return { i: i, y: yS(it.v0) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (let i = 1; i < lSorted.length; i++) {
+      if (lSorted[i].y < lSorted[i - 1].y + 17) lSorted[i].y = lSorted[i - 1].y + 17;
+    }
+    const lPos = {};
+    lSorted.forEach(function (o) { lPos[o.i] = o.y; });
+
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de pendiente 2005 vs 2025: Salto patrimonial por club">'];
+    out.push(
+      '<line x1="' + x0 + '" y1="' + pT + '" x2="' + x0 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
+      '<line x1="' + x1 + '" y1="' + pT + '" x2="' + x1 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
+      '<text x="' + x0 + '" y="' + (pT - 14) + '" text-anchor="middle" fill="#1b6b63" font-size="11" font-weight="700" font-family="Inter, sans-serif">INICIO SERIE (2005)</text>' +
+      '<text x="' + x1 + '" y="' + (pT - 14) + '" text-anchor="middle" fill="#c82829" font-size="11" font-weight="700" font-family="Inter, sans-serif">CIERRE SERIE (2025)</text>'
+    );
+    items.forEach(function (it, i) {
+      const py0 = yS(it.v0), py1 = yS(it.v1);
+      const ly = lPos[i], ry = rPos[i];
+      out.push(
+        '<g data-tip="' + i + '" style="cursor:pointer;">' +
+        '<line x1="' + x0 + '" y1="' + py0.toFixed(1) + '" x2="' + x1 + '" y2="' + py1.toFixed(1) + '" stroke="' + it.col + '" stroke-width="2.6"/>' +
+        '<circle cx="' + x0 + '" cy="' + py0.toFixed(1) + '" r="4.5" fill="' + it.col + '"/>' +
+        '<circle cx="' + x1 + '" cy="' + py1.toFixed(1) + '" r="5" fill="' + it.col + '" stroke="#ffffff" stroke-width="1.2"/>' +
+        '<text x="' + (x0 - 12) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">' + it.club + ' · ' + fmtM(it.v0) + '</text>' +
+        '<text x="' + (x1 + 12) + '" y="' + (ry + 4).toFixed(1) + '" fill="#111417" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">' + it.club + ': ' + fmtM(it.v1) + ' (' + (it.pct >= 0 ? '+' : '') + Math.round(it.pct) + '%)</text>' +
+        '</g>'
+      );
+    });
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    bindTips(wrap, items, function (it) {
+      return [
+        it.club + " · Salto Patrimonial",
+        [
+          'Valoración inicial (' + it.y0 + '): <strong class="tabular" style="color:#78d2c9;">' + fmtM(it.v0) + '</strong>',
+          'Valoración reciente (' + it.y1 + '): <strong class="tabular" style="color:#ff8080;">' + fmtM(it.v1) + '</strong>',
+          'Variación patrimonial neta: <strong class="tabular">' + (it.pct >= 0 ? '+' : '') + fmtP(it.pct) + '</strong>'
+        ]
+      ];
+    });
+  }
+
+  document.querySelectorAll("[data-c3val-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll("[data-c3-metric]").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll("[data-c3val-preset]").forEach(function (x) { x.classList.remove("active"); });
       b.classList.add("active");
-      c3Metric = b.getAttribute("data-c3-metric");
-      renderChart03();
+      const pr = b.getAttribute("data-c3val-preset");
+      activeValClubs = pr === "all"
+        ? new Set(VAL_CLUB_ORDER)
+        : pr === "mid"
+          ? new Set(["Everton", "West Ham", "Newcastle", "Aston Villa", "Fulham", "Crystal Palace", "Leicester"])
+          : new Set(["Chelsea", "Arsenal", "Liverpool", "Man City", "Man Utd", "Tottenham", "Everton"]);
+      renderValToggles();
+      renderChart03Val();
+      renderChart03Slope();
     });
   });
-  document.querySelectorAll("[data-c3-preset]").forEach(function (b) {
+
+  function renderTransferLineChart(metricKey, wrapId, togglesId, activeSet, redrawFn) {
+    const togglesBox = $(togglesId);
+    if (togglesBox) {
+      togglesBox.innerHTML = CLUB_DATA.map(function (c, i) {
+        return '<button type="button" class="club-filter-btn ' + (activeSet.has(c.club) ? "active" : "") + '" data-tclub="' + c.club + '">' +
+          '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:' + COLS[i % COLS.length] + ';margin-right:6px;"></span>' +
+          c.club + '</button>';
+      }).join("");
+      togglesBox.querySelectorAll("[data-tclub]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          const n = b.getAttribute("data-tclub");
+          if (activeSet.has(n)) {
+            if (activeSet.size > 1) activeSet.delete(n);
+          } else {
+            activeSet.add(n);
+          }
+          redrawFn();
+        });
+      });
+    }
+
+    const wrap = $(wrapId);
+    if (!wrap) return;
+    const vis = CLUB_SERIES.map(function (cs, idx) {
+      return { cs: cs, col: COLS[idx % COLS.length], idx: idx };
+    }).filter(function (x) { return activeSet.has(x.cs.club); });
+
+    const maxYearIdx = 22;
+    let max = 50, min = 0;
+    vis.forEach(function (it) {
+      it.cs.series.slice(0, maxYearIdx).forEach(function (p) {
+        const val = p[metricKey];
+        if (val !== null && val !== undefined) {
+          if (val > max) max = val;
+          if (val < min) min = val;
+        }
+      });
+    });
+    const su = max > 1200 ? 500 : max > 400 ? 200 : 100;
+    const nMax = Math.ceil(max / su) * su;
+    const nMin = min < 0 ? Math.floor(min / 50) * 50 : 0;
+    const span = Math.max(1, nMax - nMin);
+    const W = 900, H = 400, pL = 74, pR = 32, pT = 24, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
+    const xA = function (i) { return pL + (i / (maxYearIdx - 1)) * pW; };
+    const yA = function (v) { return pT + pH - ((v - nMin) / span) * pH; };
+
+    const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Curva acumulada por club">'];
+    for (let g = 0; g <= 5; g++) {
+      const v = nMin + (span / 5) * g, y = yA(v);
+      out.push(
+        '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/>' +
+        '<text x="' + (pL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + Math.round(v) + 'M</text>'
+      );
+    }
+    const x2016 = xA(11);
+    out.push(
+      '<line x1="' + x2016.toFixed(1) + '" y1="' + pT + '" x2="' + x2016.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#c47f17" stroke-dasharray="5 4" stroke-width="1.5"/>' +
+      '<text x="' + (x2016 + 6).toFixed(1) + '" y="' + (pT + 12) + '" fill="#c47f17" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">2016 · Macro-contrato TV (£5.140M)</text>'
+    );
+    vis.forEach(function (it) {
+      const pts = it.cs.series.slice(0, maxYearIdx).map(function (p, i) {
+        return xA(i).toFixed(1) + "," + yA(p[metricKey]).toFixed(1);
+      });
+      out.push('<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + it.col + '" stroke-width="' + (it.idx < 5 ? 2.6 : 1.9) + '" stroke-linejoin="round"/>');
+    });
+    const cW = pW / maxYearIdx;
+    const yrsIdx = [];
+    for (let yi = 0; yi < maxYearIdx; yi++) {
+      yrsIdx.push(yi);
+      const cx = xA(yi);
+      out.push(
+        '<g data-tip="' + yi + '" style="cursor:pointer;">' +
+        '<rect x="' + (cx - cW / 2).toFixed(1) + '" y="' + pT + '" width="' + cW.toFixed(1) + '" height="' + pH + '" fill="transparent"/>' +
+        (yi % 2 === 0 || yi === maxYearIdx - 1 ? '<text x="' + cx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + (2005 + yi) + '</text>' : '') +
+        vis.map(function (it) {
+          return '<circle cx="' + cx.toFixed(1) + '" cy="' + yA(it.cs.series[yi][metricKey]).toFixed(1) + '" r="3" fill="' + it.col + '"/>';
+        }).join("") +
+        '</g>'
+      );
+    }
+    out.push('</svg>');
+    wrap.innerHTML = out.join("");
+    const mL = metricKey === "cumPaid" ? "Gasto acumulado en fichajes" : "Sobreprecio acumulado en fichajes";
+    bindTips(wrap, yrsIdx, function (yi) {
+      const top = vis.slice().sort(function (a, b) { return b.cs.series[yi][metricKey] - a.cs.series[yi][metricKey]; }).slice(0, 8);
+      return [
+        mL + " · " + (2005 + yi),
+        top.map(function (it) {
+          return '<span style="color:' + it.col + ';font-weight:700;">■</span> ' + it.cs.club + ': <strong class="tabular">' + fmtM(it.cs.series[yi][metricKey]) + '</strong>';
+        })
+      ];
+    });
+  }
+
+  function redrawOver() { renderTransferLineChart("cumOver", "chart03OverWrap", "c3OverToggles", activeOverClubs, redrawOver); }
+  function redrawPaid() { renderTransferLineChart("cumPaid", "chart03PaidWrap", "c3PaidToggles", activePaidClubs, redrawPaid); }
+
+  document.querySelectorAll("[data-c3over-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
-      document.querySelectorAll("[data-c3-preset]").forEach(function (x) { x.classList.remove("active"); });
+      document.querySelectorAll("[data-c3over-preset]").forEach(function (x) { x.classList.remove("active"); });
       b.classList.add("active");
-      const pr = b.getAttribute("data-c3-preset");
-      activeClubs = pr === "all"
+      const pr = b.getAttribute("data-c3over-preset");
+      activeOverClubs = pr === "all"
         ? new Set(CLUB_DATA.map(function (c) { return c.club; }))
         : pr === "mid"
           ? new Set(["Southampton", "West Ham", "Everton", "Aston Villa", "Wolves", "Leicester", "Crystal Palace"])
-          : new Set(["Chelsea", "Arsenal", "Liverpool", "Man City", "Man Utd", "Aston Villa", "Newcastle"]);
-      renderClubToggles();
-      renderChart03();
+          : new Set(["Chelsea", "Man Utd", "Man City", "Newcastle", "Liverpool", "Everton", "Arsenal"]);
+      redrawOver();
     });
   });
-  renderClubToggles();
-  renderChart03();
+
+  document.querySelectorAll("[data-c3paid-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("[data-c3paid-preset]").forEach(function (x) { x.classList.remove("active"); });
+      b.classList.add("active");
+      const pr = b.getAttribute("data-c3paid-preset");
+      activePaidClubs = pr === "all"
+        ? new Set(CLUB_DATA.map(function (c) { return c.club; }))
+        : pr === "mid"
+          ? new Set(["Southampton", "West Ham", "Everton", "Aston Villa", "Wolves", "Leicester", "Crystal Palace"])
+          : new Set(["Chelsea", "Man City", "Man Utd", "Liverpool", "Arsenal", "Newcastle", "Everton"]);
+      redrawPaid();
+    });
+  });
+
+  renderValToggles();
+  renderChart03Val();
+  renderChart03Slope();
+  redrawOver();
+  redrawPaid();
 
   /* ==========================================================================
-     5. SIMULADOR INTERACTIVO: «¿CUÁNTO COSTARÍAS EN LA PREMIER LEAGUE?»
+     5. NUEVA HERRAMIENTA INTERACTIVA: TASADOR LIGA CHILENA -> PREMIER LEAGUE
      ========================================================================== */
-  const simClubSel = $("simClubSelect");
-  const simPosSel = $("simPosSelect");
-  const simGoalsInput = $("simGoalsInput");
-  const simAssistsInput = $("simAssistsInput");
-  const simBaseRange = $("simBaseRange");
-  if (simClubSel && simBaseRange) {
+  const clSelect = $("chilePlayerSelect");
+  const plBuyerSel = $("premierBuyerSelect");
+  const clCustomWrap = $("chileCustomWrap");
+  const clSelectWrap = $("chileSelectWrap");
+  const clCustomName = $("chileCustomName");
+  const clCustomVal = $("chileCustomVal");
+  let clFilterMode = "Todos";
+
+  if (clSelect && plBuyerSel) {
     CLUB_DATA.forEach(function (c) {
       const opt = document.createElement("option");
       opt.value = c.club;
-      opt.textContent = c.club + " (Recargo club: +" + fmtP(c.weightedPct) + " pond. / +" + fmtP(c.avgDef) + " prom.)";
-      simClubSel.appendChild(opt);
+      opt.textContent = c.club + " (Sobrecosto pond. +" + fmtP(c.weightedPct) + " · Recargo prom. +" + fmtP(c.avgDef) + ")";
+      plBuyerSel.appendChild(opt);
     });
 
-    const POS_PREMIUM = {
-      delantero: { bonusPct: 12.0, label: "Delantero centro (9)" },
-      extremo:   { bonusPct: 8.5,  label: "Extremo / Mediapunta" },
-      volante:   { bonusPct: 4.5,  label: "Volante / Mediocampista" },
-      defensa:   { bonusPct: 0.0,  label: "Defensa central / Lateral" },
-      arquero:   { bonusPct: -3.5, label: "Arquero" }
-    };
+    function populateChilePlayers() {
+      const list = CHILE_PLAYERS.filter(function (p) {
+        if (clFilterMode === "Todos") return true;
+        return p.group === clFilterMode;
+      });
+      clSelect.innerHTML = list.map(function (p) {
+        return '<option value="' + p.id + '">' + p.name + ' (' + p.club + ') — ' + fmtM(p.tm) + '</option>';
+      }).join("");
+    }
 
-    function getPlayerComparison(pos, goals, assists, totalGA, club) {
-      if (goals < 0 || assists < 0) {
-        return '¿Goles o asistencias negativas? Ni siquiera el peor autogol descuenta en la Premier: hasta con números en contra, <strong>' + club.club + '</strong> igual pagaría sobreprecio por tu pase.';
+    function pickBestPrecedent(tmVal, buyerClub) {
+      const sameClub = SA_PRECEDENTS.find(function (pr) { return pr.buyer === buyerClub; });
+      if (sameClub) return sameClub;
+      return SA_PRECEDENTS.slice().sort(function (a, b) {
+        return Math.abs(a.est - tmVal) - Math.abs(b.est - tmVal);
+      })[0];
+    }
+
+    function updateChileScouter() {
+      const isCustom = clFilterMode === "Custom";
+      let playerName, playerClub, playerPos, playerAge, tmVal;
+
+      if (isCustom) {
+        playerName = (clCustomName && clCustomName.value.trim()) ? clCustomName.value.trim() : "Jugador Liga Chilena";
+        playerClub = "Campeonato Nacional (Transfermarkt)";
+        playerPos = "Consulta personalizada";
+        playerAge = "";
+        tmVal = Math.max(0.1, Number(clCustomVal ? clCustomVal.value : 2.5) || 2.5);
+      } else {
+        const p = CHILE_PLAYERS.find(function (x) { return x.id === clSelect.value; }) || CHILE_PLAYERS[0];
+        playerName = p.name;
+        playerClub = p.club;
+        playerPos = p.pos;
+        playerAge = p.age + " años";
+        tmVal = p.tm;
       }
-      if (goals >= 45 || assists >= 45 || totalGA >= 55) {
-        const antonyCount = Math.max(2, Math.round(totalGA / 5));
-        return '🚨 <strong>¡Récord fuera de toda escala humana (' + goals + ' goles y ' + assists + ' asistencias en una sola temporada)!</strong> Esos números escapan por completo de la media del fútbol profesional: <strong>¡es como si jugaras como ' + antonyCount + ' Antony juntos al mismo tiempo en la cancha!</strong> (Considerando que el Manchester United pagó <strong>€95,0M</strong> —con <strong>+€60,0M</strong> de sobreprecio— por un solo Antony tras una temporada de 8 goles y 4 asistencias, por ti los dueños de <strong>' + club.club + '</strong> tendrían que hipotecar el estadio entero).';
+
+      const club = CLUB_DATA.find(function (c) { return c.club === plBuyerSel.value; }) || CLUB_DATA[0];
+      const bcePrice = tmVal * 1.0214;
+      const weightedPrice = tmVal * (1 + club.weightedPct / 100);
+      const weightedOver = weightedPrice - tmVal;
+      const avgDealPrice = tmVal * (1 + club.avgDef / 100);
+      const avgDealOver = avgDealPrice - tmVal;
+
+      if ($("chilePlayerSummary")) {
+        $("chilePlayerSummary").innerHTML =
+          '<div>' +
+            '<div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:#ffffff;">' + playerName + '</div>' +
+            '<div style="font-family:var(--font-sans);font-size:12px;color:#a8b2ba;">' + playerClub + ' · ' + playerPos + (playerAge ? ' · ' + playerAge : '') + '</div>' +
+          '</div>' +
+          '<div style="text-align:right;">' +
+            '<div style="font-family:var(--font-sans);font-size:10px;text-transform:uppercase;color:#a8b2ba;">Tasación Transfermarkt</div>' +
+            '<div class="tabular" style="font-size:18px;font-weight:700;color:#78d2c9;">' + fmtM(tmVal) + '</div>' +
+          '</div>';
       }
-      if (pos === "arquero") {
-        if (totalGA >= 3) {
-          return 'Con <strong>' + goals + ' goles y ' + assists + ' asistencias</strong> siendo arquero (' + totalGA + ' G+A), eres prácticamente un <strong>Ederson o Alisson Becker</strong> lanzando contragolpes (o un Chilavert moderno), pero tasado con la inflación del fichaje récord de <strong>Kepa Arrizabalaga al Chelsea (€80,0M pagados vs. €20,0M en Transfermarkt, +300% de sobreprecio)</strong>.';
+
+      $("clTmVal").textContent = fmtM(tmVal);
+      $("clBceSub").textContent = "Con inflación BCE (+2,14%): " + fmtM(bcePrice);
+      $("clWeightedVal").textContent = fmtM(weightedPrice);
+      $("clWeightedSub").textContent = "+" + fmtM(weightedOver) + " (+" + fmtP(club.weightedPct) + ")";
+      $("clAvgDealVal").textContent = fmtM(avgDealPrice);
+      $("clAvgDealSub").textContent = "+" + fmtM(avgDealOver) + " (+" + fmtP(club.avgDef) + ")";
+
+      const maxBar = Math.max(avgDealPrice, weightedPrice, tmVal * 1.4, 1);
+      const pctTm = Math.max(6, Math.round((tmVal / maxBar) * 100));
+      const pctBce = Math.max(7, Math.round((bcePrice / maxBar) * 100));
+      const pctW = Math.max(10, Math.round((weightedPrice / maxBar) * 100));
+      const pctA = Math.max(12, Math.round((avgDealPrice / maxBar) * 100));
+
+      if ($("chileBarViz")) {
+        $("chileBarViz").innerHTML =
+          '<div style="font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#a8b2ba;margin-bottom:10px;">Comparación visual del traspaso (' + playerName + ' → ' + club.club + ')</div>' +
+          '<div class="chile-bar-row">' +
+            '<div class="chile-bar-label"><span>Tasación actual en Transfermarkt (Chile)</span><strong class="tabular" style="color:#78d2c9;">' + fmtM(tmVal) + '</strong></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctTm + '%;background:#1b6b63;"></div></div>' +
+          '</div>' +
+          '<div class="chile-bar-row">' +
+            '<div class="chile-bar-label"><span>Si solo creciera según inflación BCE (+2,14%)</span><strong class="tabular" style="color:#b8d8d4;">' + fmtM(bcePrice) + '</strong></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctBce + '%;background:#4a9b92;"></div></div>' +
+          '</div>' +
+          '<div class="chile-bar-row">' +
+            '<div class="chile-bar-label"><span>Escenario base · Sobrecosto ponderado ' + club.club + ' (+' + fmtP(club.weightedPct) + ')</span><strong class="tabular" style="color:#ffffff;">' + fmtM(weightedPrice) + '</strong></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctW + '%;background:#c47f17;"></div></div>' +
+          '</div>' +
+          '<div class="chile-bar-row">' +
+            '<div class="chile-bar-label"><span>Escenario promedio operación ' + club.club + ' (+' + fmtP(club.avgDef) + ')</span><strong class="tabular" style="color:#ff8080;">' + fmtM(avgDealPrice) + '</strong></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctA + '%;background:#c82829;"></div></div>' +
+          '</div>';
+      }
+
+      const prec = pickBestPrecedent(tmVal, club.club);
+      const palestinoPct = Math.round((avgDealPrice / 9.1) * 100);
+      const coloPct = Math.round((avgDealPrice / 16.8) * 100);
+      $("chilePrecedentNote").innerHTML =
+        '<strong>Escala fútbol chileno:</strong> Si <strong>' + club.club + '</strong> aplicara su recargo promedio histórico (+' + fmtP(club.avgDef) + ') por <strong>' + playerName + '</strong>, el cheque alcanzaría <strong>' + fmtM(avgDealPrice) + '</strong> —equivalente al <strong>' + palestinoPct + '% del plantel completo de Palestino (€9,1M)</strong> o al <strong>' + coloPct + '% del plantel total de Colo-Colo (€16,8M)</strong>.<br>' +
+        '<span style="display:inline-block;margin-top:6px;color:#a8b2ba;font-size:12.5px;"><strong>Precedente real en nuestra base (997 traspasos):</strong> Cuando el <strong>' + prec.buyer + '</strong> fichó desde América a <strong>' + prec.jugador + '</strong> (' + prec.orig + ', temp. ' + prec.temp + '), su tasación en Transfermarkt era de <strong>' + fmtM(prec.est) + '</strong>, pero terminó pagando <strong>' + fmtM(prec.paid) + '</strong> (<strong class="tabular" style="color:#ff8080;">+' + prec.def + '% de sobreprecio</strong>).</span>';
+    }
+
+    document.querySelectorAll("[data-cl-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("[data-cl-filter]").forEach(function (x) { x.classList.remove("active"); });
+        btn.classList.add("active");
+        clFilterMode = btn.getAttribute("data-cl-filter");
+        if (clFilterMode === "Custom") {
+          if (clSelectWrap) clSelectWrap.style.display = "none";
+          if (clCustomWrap) clCustomWrap.classList.add("visible");
+        } else {
+          if (clSelectWrap) clSelectWrap.style.display = "block";
+          if (clCustomWrap) clCustomWrap.classList.remove("visible");
+          populateChilePlayers();
         }
-        return 'Como arquero titular, tu perfil de mercado equivale al de <strong>Kepa Arrizabalaga</strong> (fichado por el Chelsea en <strong>€80,0M</strong> cuando valía €20,0M) o <strong>André Onana</strong> (Manchester United, <strong>€50,2M</strong> vs. €35,0M): en Inglaterra los porteros con juego de pies pagan peaje de estrella.';
-      }
-      if (pos === "defensa" && totalGA <= 5) {
-        return 'Con <strong>' + goals + ' goles y ' + assists + ' asistencias</strong> desde la última línea (' + totalGA + ' G+A), tu perfil estadístico equivale al de zagueros récord como <strong>Harry Maguire</strong> (Manchester United pagó <strong>€87,0M</strong> vs. €50,0M de valor) o <strong>Wesley Fofana</strong> (Chelsea pagó <strong>€80,4M</strong> vs. €40,0M).';
-      }
-      if (totalGA === 0) {
-        return 'Con <strong>0 goles y 0 asistencias</strong> en la temporada, tu fichaje sería puro «pago por potencial futuro», exactamente como <strong>Roméo Lavia al Chelsea (€62,1M pagados vs. €32,0M en Transfermarkt)</strong> o <strong>Amadou Onana al Aston Villa (€59,4M vs. €50,0M)</strong>.';
-      }
-      if (totalGA <= 6) {
-        return 'Sumando <strong>' + goals + ' goles y ' + assists + ' asistencias (' + totalGA + ' G+A)</strong> en la temporada, tu producción ofensiva es equivalente a la de <strong>Antony</strong> en el Manchester United (por quien pagaron <strong>€95,0M</strong> cuando Transfermarkt lo tasaba en <strong>€35,0M</strong>; +171% de sobrecosto) o <strong>Moisés Caicedo</strong> al llegar al Chelsea (<strong>€116,0M</strong> vs. €75,0M).';
-      }
-      if (totalGA <= 14) {
-        return 'Con <strong>' + goals + ' goles y ' + assists + ' asistencias (' + totalGA + ' G+A)</strong> en la campaña, tienes números idénticos a los que registraban <strong>Enzo Fernández</strong> (Chelsea pagó <strong>€121,0M</strong> vs. €55,0M en Transfermarkt) o <strong>Jack Grealish</strong> al salir del Aston Villa rumbo al Manchester City (<strong>€117,5M</strong> pagados vs. €65,0M).';
-      }
-      if (totalGA <= 24) {
-        return 'Con <strong>' + goals + ' goles y ' + assists + ' asistencias (' + totalGA + ' G+A)</strong>, tu temporada goleadora se compara directamente con la de <strong>Alexander Isak</strong> (tasado en €70,0M por el Newcastle y proyectado en <strong>€145,0M</strong> hacia Liverpool) o <strong>Matheus Cunha</strong> rumbo al Manchester United (<strong>€74,2M</strong> vs. €60,0M).';
-      }
-      return 'Con <strong>' + goals + ' goles y ' + assists + ' asistencias (' + totalGA + ' G+A)</strong>, estás en la élite absoluta de <strong>Erling Haaland, Mohamed Salah o el traspaso récord de Alexander Isak (€145,0M)</strong>: cualquier club del Big Six entraría en guerra de ofertas para duplicar tu valor de Transfermarkt.';
-    }
+        updateChileScouter();
+      });
+    });
 
-    function updateSimulator() {
-      const clubName = simClubSel.value;
-      const posKey = simPosSel ? simPosSel.value : "delantero";
-      const goals = Math.max(0, Number(simGoalsInput ? simGoalsInput.value : 12) || 0);
-      const assists = Math.max(0, Number(simAssistsInput ? simAssistsInput.value : 6) || 0);
-      const totalGA = goals + assists;
-      const baseVal = Number(simBaseRange.value) || 40;
+    clSelect.addEventListener("change", updateChileScouter);
+    plBuyerSel.addEventListener("change", updateChileScouter);
+    if (clCustomName) clCustomName.addEventListener("input", updateChileScouter);
+    if (clCustomVal) clCustomVal.addEventListener("input", updateChileScouter);
 
-      const club = CLUB_DATA.find(function (c) { return c.club === clubName; }) || CLUB_DATA[0];
-      const posInfo = POS_PREMIUM[posKey] || POS_PREMIUM.delantero;
-      $("simBaseLabel").textContent = fmtM(baseVal);
-
-      // Ajuste por posición + rendimiento razonable en la temporada (acotado para no distorsionar la tasa estructural del club)
-      const perfBonusPct = Math.min(18, totalGA * 0.45);
-      const effectivePct = Math.max(5, club.weightedPct + posInfo.bonusPct + perfBonusPct);
-
-      const bceAdjusted = baseVal * 1.0214;
-      const premierPaid = baseVal * (1 + effectivePct / 100);
-      const premierTax = premierPaid - baseVal;
-      const topDeal = club.topDeals[0];
-
-      $("simBceVal").textContent = fmtM(bceAdjusted);
-      $("simPaidVal").textContent = fmtM(premierPaid);
-      $("simTaxVal").textContent = "+" + fmtM(premierTax) + " (+" + fmtP(effectivePct) + ")";
-
-      const comparisonHtml = getPlayerComparison(posKey, goals, assists, totalGA, club);
-      $("simDealNote").innerHTML =
-        comparisonHtml +
-        '<br><span style="display:inline-block;margin-top:6px;color:var(--ink-secondary);font-size:12px;">Referencia histórica en <strong>' + club.club + '</strong>: en el fichaje de <strong>' + topDeal.jugador + '</strong> (' + topDeal.orig + ', temp. ' + topDeal.temp + '), el club pagó <strong>' + fmtM(topDeal.paid) + '</strong> frente a una tasación de <strong>' + fmtM(topDeal.est) + '</strong> (<strong class="tabular" style="color:var(--data-overpay);">+' + fmtM(topDeal.overpay) + ' / +' + topDeal.def + '%</strong>).</span>';
-    }
-
-    simClubSel.addEventListener("change", updateSimulator);
-    if (simPosSel) simPosSel.addEventListener("change", updateSimulator);
-    if (simGoalsInput) simGoalsInput.addEventListener("input", updateSimulator);
-    if (simAssistsInput) simAssistsInput.addEventListener("input", updateSimulator);
-    simBaseRange.addEventListener("input", updateSimulator);
-    updateSimulator();
+    populateChilePlayers();
+    updateChileScouter();
   }
 
   /* ==========================================================================
@@ -990,6 +1471,7 @@
      ========================================================================== */
   let sKey = "overpay", sAsc = false, sTerm = "";
   function renderTable() {
+    if (!$("clubsTableBody")) return;
     $("clubsTableBody").innerHTML = CLUB_DATA.filter(function (c) {
       return c.club.toLowerCase().indexOf(sTerm.toLowerCase()) !== -1;
     }).sort(function (a, b) {

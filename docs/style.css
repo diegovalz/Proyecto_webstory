@@ -332,9 +332,12 @@ button {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(18px, 2.1vw, 22px);
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink-body);
   margin: 0 0 24px;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .byline-block {
@@ -484,9 +487,12 @@ button {
 .section-standfirst {
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-muted);
   margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .prose p {
@@ -495,6 +501,9 @@ button {
   font-size: 18.5px;
   line-height: 1.75;
   color: var(--ink-body);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
 }
 
 .prose p strong {
@@ -524,8 +533,164 @@ button {
   border-bottom: 1px solid var(--rule-light);
   font-family: var(--font-sans);
   font-size: 14.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-body);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Narrative Transition Bridges (Football Editorial Pitch Band) */
+.narrative-bridge {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #10181d 0%, #15252b 100%);
+  color: #f6f4ef;
+  border-top: 3px solid var(--data-overpay);
+  border-bottom: 3px solid var(--ink-primary);
+  padding: 40px 0;
+}
+
+.narrative-bridge.inline-bridge {
+  margin: 34px auto;
+  max-width: var(--max-width-page);
+  padding: 30px 28px;
+  border-left: 4px solid var(--data-overpay);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bridge-pitch-art {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: 220px;
+  pointer-events: none;
+  opacity: 0.1;
+}
+
+.bridge-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.bridge-kicker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.bridge-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff8c8c;
+}
+
+.bridge-badge::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--data-overpay);
+}
+
+.bridge-quote {
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.58;
+  color: #ffffff;
+  margin: 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--data-market);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.bridge-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #78d2c9;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.bridge-jump:hover {
+  color: #ffffff;
+  transform: translateY(1px);
+}
+
+.bigsix-intro-prose {
+  margin: 26px auto 22px;
+  padding: 20px 24px;
+  background: var(--bg-paper);
+  border-top: 2px solid var(--ink-primary);
+  border-left: 1px solid var(--rule-light);
+  border-right: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.bigsix-intro-prose p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17.5px;
+  line-height: 1.7;
+  color: var(--ink-body);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.club-explorer-box.flash-highlight {
+  animation: explorerFlash 0.65s ease;
+}
+
+@keyframes explorerFlash {
+  0% { box-shadow: 0 0 0 0 rgba(200, 40, 41, 0.45); border-color: var(--data-overpay); }
+  50% { box-shadow: 0 0 0 6px rgba(200, 40, 41, 0.15); border-color: var(--data-overpay); }
+  100% { box-shadow: none; border-color: var(--rule-light); }
+}
+
+/* Dual Side-by-Side Rankings Grid */
+.dual-charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin: 28px 0 34px;
+}
+
+@media (min-width: 980px) {
+  .dual-charts-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.dual-charts-grid .chart-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 /* ==========================================================================
@@ -578,7 +743,9 @@ button {
   font-size: 14px;
   color: var(--ink-muted);
   margin: 0;
-  max-width: 65ch;
+  max-width: 68ch;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 /* 4-Card Grid of Iconic Overpriced Player Transfers with Cutout Portraits */
@@ -866,10 +1033,12 @@ button {
 .chart-subtitle {
   font-family: var(--font-sans);
   font-size: 13.5px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink-muted);
   margin: 0;
-  max-width: 68ch;
+  max-width: 72ch;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .chart-controls,
@@ -1130,13 +1299,151 @@ button {
 
 .sim-note {
   margin-top: 14px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   background: var(--bg-pitch-panel);
   border-left: 3px solid var(--data-overpay);
   font-family: var(--font-sans);
   font-size: 13px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: #d0d7dd;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Chilean League -> Premier League Transfermarkt Scouter */
+.chile-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.chile-pill-btn {
+  padding: 5px 11px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cfd6dc;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  transition: all 0.15s ease;
+}
+
+.chile-pill-btn:hover {
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.chile-pill-btn.active {
+  background: var(--data-overpay);
+  border-color: var(--data-overpay);
+  color: #ffffff;
+}
+
+.chile-player-badge-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #78d2c9;
+}
+
+.chile-bar-viz {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: var(--bg-pitch-panel);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.chile-bar-row {
+  margin-bottom: 10px;
+}
+
+.chile-bar-row:last-child {
+  margin-bottom: 0;
+}
+
+.chile-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #cfd6dc;
+  margin-bottom: 4px;
+}
+
+.chile-bar-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.chile-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.25s ease;
+}
+
+.chile-custom-box {
+  display: none;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  gap: 10px;
+}
+
+.chile-custom-box.visible {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.closing-synthesis-section {
+  padding: 56px 0;
+  background: var(--bg-paper);
+  border-bottom: 1px solid var(--rule-medium);
+}
+
+.closing-box {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 36px;
+  background: #ffffff;
+  border-top: 4px solid var(--data-overpay);
+  border-left: 1px solid var(--rule-medium);
+  border-right: 1px solid var(--rule-medium);
+  border-bottom: 1px solid var(--rule-medium);
+}
+
+.closing-box p {
+  font-family: var(--font-serif);
+  font-size: 18.5px;
+  line-height: 1.75;
+  color: var(--ink-body);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  margin: 0 0 18px;
+}
+
+.method-note {
+  margin-top: 22px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-medium);
+  border-left: 4px solid var(--data-market);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .table-toolbar {

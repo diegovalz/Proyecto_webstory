@@ -21,13 +21,13 @@
       </a>
       <nav class="nav-links" aria-label="Navegación principal">
         <a href="#fichajes" class="nav-link">Fichajes Récord</a>
-        <a href="#sobreprecio" class="nav-link">01. Sobreprecio por Club</a>
+        <a href="#sobreprecio" class="nav-link">01. Sobreprecio</a>
         <a href="#inflacion" class="nav-link">02. Inflación BCE</a>
         <a href="#clubes" class="nav-link">03. Valor Patrimonial</a>
-        <a href="#metodologia" class="nav-link">Simulador y Base</a>
+        <a href="#metodologia" class="nav-link">Tasador Chile → Premier</a>
       </nav>
       <div class="header-actions">
-        <a href="#sobreprecio" class="btn-header-action">Explorar gráficos ↓</a>
+        <a href="#metodologia" class="btn-header-action">Tasador Chile → Premier ↓</a>
         <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-label="Abrir menú">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
@@ -37,11 +37,11 @@
     </div>
     <nav class="mobile-drawer" id="mobileDrawer" aria-label="Navegación móvil">
       <a href="#inicio">Inicio</a>
-      <a href="#fichajes">Fichajes bajo la lupa</a>
-      <a href="#sobreprecio">01 · Sobreprecio por club (Diego Valenzuela)</a>
+      <a href="#fichajes">Fichajes bajo la lupa (Big Six)</a>
+      <a href="#sobreprecio">01 · Sobreprecio y puntajes (Diego Valenzuela)</a>
       <a href="#inflacion">02 · Inflación BCE vs. Premier (Juan Tapia)</a>
-      <a href="#clubes">03 · Evolución patrimonial 2005–2025 (Valeria Trujillo)</a>
-      <a href="#metodologia">Simulador y Tabla de los 20 Clubes</a>
+      <a href="#clubes">03 · Crecimiento desigual 2005–2025 (Valeria Trujillo)</a>
+      <a href="#metodologia">Tasador Liga Chilena → Premier y Base de Datos</a>
     </nav>
     <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
   </header>
@@ -112,19 +112,41 @@
       </div>
     </section>
 
-    <!-- 2. EXPEDIENTE DE FICHAJES: JUGADORES RECORTADOS SIN FONDO Y DESGLOSE POR OPERACIÓN -->
+    <!-- 2. EXPEDIENTE DE FICHAJES: LOS ROSTROS DE LA BURBUJA Y EL BIG SIX -->
     <section id="fichajes" class="story-section">
       <div class="container">
         <div class="prose reading-column">
-          <p class="drop-cap">En las direcciones deportivas de Lisboa, Ámsterdam, Bilbao o San Sebastián existe una regla no escrita que todo negociador aplica sin excepción: cuando el club que llama por teléfono compite en la Premier League inglesa, la tasación del futbolista se multiplica automáticamente. Lejos de ser un mito de vestuario, dos décadas de registros contables confirman que casi uno de cada tres euros invertidos por los clubes británicos corresponde a sobreprecio puro.</p>
+          <p class="drop-cap">En el fútbol europeo existe un código no escrito, forjado a base de precedentes que hoy se asumen como una verdad indiscutible: sin importar el club interesado ni el jugador en cuestión, si el comprador proviene de la Premier League, pagará por encima del valor real de mercado. Esta dinámica, reafirmada temporada tras temporada, es conocida y explotada no solo por los equipos vendedores de las otras cuatro grandes ligas (España, Alemania, Francia e Italia), sino por todo el planeta fútbol.</p>
         </div>
 
-        <div class="dossier-wrap" aria-label="Expediente visual de fichajes con mayor sobreprecio">
+        <!-- PUENTE 1: EDITORIAL TACTICAL TRANSITION -->
+        <aside class="narrative-bridge inline-bridge" aria-label="Transición al expediente de mercado">
+          <svg class="bridge-pitch-art" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+            <rect x="8" y="8" width="304" height="204" stroke="#ffffff" stroke-width="2"/>
+            <line x1="160" y1="8" x2="160" y2="212" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="160" cy="110" r="46" stroke="#ffffff" stroke-width="2"/>
+            <circle cx="160" cy="110" r="4" fill="#ffffff"/>
+            <rect x="240" y="54" width="72" height="112" stroke="#ffffff" stroke-width="2"/>
+            <path d="M56 164 Q 150 56 266 96" stroke="#ff8c8c" stroke-width="2.5" stroke-dasharray="6 5"/>
+          </svg>
+          <div class="bridge-inner">
+            <div class="bridge-kicker-row">
+              <span class="bridge-badge">DEL CÓDIGO DE VESTUARIO A LOS NÚMEROS</span>
+              <span class="tabular" style="font-size:11px;color:#a8b2ba;">997 OPERACIONES · 2005–2026</span>
+            </div>
+            <p class="bridge-quote">
+              Para entender cómo opera este peaje invisible, primero hay que medir su magnitud real en el mercado. Cuando se cruza el valor objetivo de cada futbolista con el cheque final firmado en Inglaterra, emerge un patrón que atraviesa toda la tabla de posiciones.
+            </p>
+            <a href="#dossierBigSix" class="bridge-jump">Ver radiografía de los fichajes récord ↓</a>
+          </div>
+        </aside>
+
+        <div class="dossier-wrap" id="dossierBigSix" aria-label="Expediente visual de fichajes con mayor sobreprecio">
           <div class="dossier-header">
             <div>
               <span class="kicker-label">EXPEDIENTE INTERACTIVO · LOS ROSTROS DE LA BURBUJA</span>
               <h2 class="dossier-title">Radiografía a las transferencias más infladas del fútbol inglés</h2>
-              <p class="dossier-sub">Cada ficha desglosa cuánto valía realmente el jugador según Transfermarkt (en verde) y cuántos millones adicionales pagó el club inglés como «Impuesto Premier» (en rojo). Haz clic en cualquier tarjeta o club para inspeccionar sus 3 casos récord.</p>
+              <p class="dossier-sub">Cada ficha desglosa cuánto valía realmente el jugador según Transfermarkt (en verde) y cuántos millones adicionales pagó el club inglés como «Impuesto Premier» (en rojo). Toca cualquiera de las tarjetas o selecciona un equipo del <em>Big Six</em> más abajo para desplegar sus operaciones récord.</p>
             </div>
             <div class="chart-legend-bar" style="margin:0;">
               <span class="legend-item"><span class="legend-swatch" style="background:var(--data-market);"></span> Tasación real (€M)</span>
@@ -259,23 +281,26 @@
             </article>
           </div>
 
-          <!-- Explorador de los 3 Fichajes Más Inflados de Cualquier Club -->
-          <div class="club-explorer-box">
+          <!-- Párrafo puente hacia el Big Six -->
+          <div class="bigsix-intro-prose">
+            <p>Para demostrar este sobreprecio sistemático, tomamos como referencia al clásico <strong><em>Big Six</em></strong> de la Premier League: los seis clubes tradicionalmente reconocidos como los más grandes —y de mayor músculo financiero— de Inglaterra. Más allá de sus momentos de forma o de los éxitos deportivos cosechados en las últimas dos décadas, los datos revelan que pagar de más no es un síntoma coyuntural, sino una característica estructural del ecosistema inglés.</p>
+          </div>
+
+          <!-- Explorador de los 3 Fichajes Más Inflados del Big Six -->
+          <div class="club-explorer-box" id="clubExplorerBox">
             <div class="club-explorer-head">
               <div>
-                <div class="kicker-label" style="margin-bottom:2px;">AUDITORÍA DE OPERACIONES POR INSTITUCIÓN</div>
+                <div class="kicker-label" style="margin-bottom:2px;">AUDITORÍA DEL BIG SIX · OPERACIONES RÉCORD</div>
                 <strong id="dossierClubTitle" style="font-family:var(--font-sans);font-size:16px;color:var(--ink-primary);">Chelsea — Top 3 fichajes con mayor sobreprecio</strong>
                 <div id="dossierClubSummary" style="font-family:var(--font-sans);font-size:13px;color:var(--ink-muted);margin-top:2px;"></div>
               </div>
-              <div class="scale-controls" role="group" aria-label="Inspeccionar fichajes récord por club">
+              <div class="scale-controls" role="group" aria-label="Inspeccionar fichajes récord del Big Six">
                 <button type="button" class="seg-btn active" data-dossier-club="Chelsea">Chelsea</button>
                 <button type="button" class="seg-btn" data-dossier-club="Man Utd">Man Utd</button>
                 <button type="button" class="seg-btn" data-dossier-club="Man City">Man City</button>
-                <button type="button" class="seg-btn" data-dossier-club="Newcastle">Newcastle</button>
                 <button type="button" class="seg-btn" data-dossier-club="Liverpool">Liverpool</button>
                 <button type="button" class="seg-btn" data-dossier-club="Arsenal">Arsenal</button>
-                <button type="button" class="seg-btn" data-dossier-club="Everton">Everton</button>
-                <button type="button" class="seg-btn" data-dossier-club="Southampton">Southampton</button>
+                <button type="button" class="seg-btn" data-dossier-club="Tottenham">Tottenham</button>
               </div>
             </div>
             <div class="deals-strip-grid" id="dossierDealsGrid" aria-live="polite"></div>
@@ -284,37 +309,33 @@
       </div>
     </section>
 
-    <!-- 3. SECCIÓN 01: DIEGO VALENZUELA -->
+    <!-- 3. SECCIÓN 01: DIEGO VALENZUELA (GRÁFICOS SEPARADOS + NUEVO GRÁFICO PUNTAJES PREMIER) -->
     <section id="sobreprecio" class="story-section alt-bg">
       <div class="container">
         <div class="section-header-editorial">
           <span class="kicker-label">CAPÍTULO 01 · POR DIEGO VALENZUELA</span>
           <h2 class="section-title">Quiénes inflan el mercado: el ranking del sobreprecio club por club</h2>
           <p class="section-standfirst">
-            Entre 2005 y 2026, el Chelsea FC acumuló €837,2 millones en sobreprecio neto, mientras el Manchester United pagó un recargo promedio del 272,8% por operación. Pero la presión inflacionaria golpea con igual dureza a la mitad de la tabla.
+            Entre 2005 y 2026, el Chelsea FC acumuló €837,2 millones en sobreprecio neto por encima de la tasación de mercado de Transfermarkt. Lejos de ser una excepción, el conjunto londinense es apenas el mayor exponente de un fenómeno que atraviesa a los 20 clubes de la liga: una regla que no distingue jerarquías ni tamaños institucionales, sino que solo varía en escala.
           </p>
         </div>
 
         <div class="prose reading-column">
           <p>Entre 2005 y 2026, los 20 clubes más estables del fútbol inglés desembolsaron más de <strong>19.800 millones de euros</strong> en 997 operaciones de compra analizadas, según los registros de Transfermarkt. Sin embargo, la tasación técnica estimada de esos mismos jugadores al momento de cerrarse los acuerdos rondaba apenas los <strong>15.280 millones de euros</strong>. La brecha resultante supera los <strong>4.555 millones de euros</strong> pagados íntegramente en calidad de sobreprecio neto: un 29,8% de recargo acumulado que se esfumó en primas de urgencia y cláusulas infladas por la liquidez de los derechos televisivos.</p>
+          <p>Como se observa en el siguiente gráfico, la tasa de sobreprecio es sistemática y funciona como un común denominador entre los clubes consolidados de la Premier League. En contraste, aquellos que registran las cifras más bajas —del Crystal Palace hacia abajo— corresponden a equipos con menor permanencia en la categoría, sujetos a la rotación habitual de ascensos y descensos. Aunque la muestra reúne a los 20 clubes más constantes de las últimas dos décadas, la alta movilidad de la tabla explica que estos últimos siete hayan pasado la mayor parte de ese período fuera de la primera división.</p>
         </div>
 
+        <!-- GRÁFICO 01A: BRECHA (TASACIÓN REAL VS. PAGADO) -->
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <span class="kicker-label">GRÁFICO 01 · RADIOGRAFÍA DE LOS 20 CLUBES (2005–2026)</span>
-              <h3 class="chart-title">El Chelsea lidera el sobrepago absoluto (€837,2M); el United encabeza el recargo porcentual (272,8%)</h3>
-              <p class="chart-subtitle">Alterna entre el gráfico de brecha (Tasación real vs. Monto pagado), la matriz de 4 cuadrantes (Gasto total vs. % de recargo) y los rankings con la media de la liga. Pasa el cursor o toca cada club para ver el detalle.</p>
-            </div>
-            <div class="chart-controls" role="group" aria-label="Representación del gráfico 01">
-              <button type="button" class="seg-btn active" data-c1-mode="dumbbell">Brecha (Tasación vs. Pagado)</button>
-              <button type="button" class="seg-btn" data-c1-mode="scatter">Matriz 4 Cuadrantes</button>
-              <button type="button" class="seg-btn" data-c1-mode="overpay">Ranking Sobreprecio (€M)</button>
-              <button type="button" class="seg-btn" data-c1-mode="avgDef">Ranking Recargo (%)</button>
+              <span class="kicker-label">GRÁFICO 01A · BRECHA DE MERCADO POR CLUB (2005–2026)</span>
+              <h3 class="chart-title">Tasación real de Transfermarkt vs. monto efectivo pagado en la Premier League</h3>
+              <p class="chart-subtitle">Cada línea roja mide el sobreprecio neto acumulado en millones de euros. Pasa el cursor o toca cualquier institución para inspeccionar su fichaje más inflado.</p>
             </div>
           </div>
-          <div class="chart-legend-bar" id="chart01Legend"></div>
-          <div class="svg-chart-wrap" id="chart01Wrap"></div>
+          <div class="chart-legend-bar" id="chart01DumbbellLegend"></div>
+          <div class="svg-chart-wrap" id="chart01DumbbellWrap"></div>
           <div class="club-inspector">
             <div>
               <strong id="inspClubName" style="color:var(--ink-primary);font-family:var(--font-serif);font-size:21px;">Chelsea</strong>
@@ -324,189 +345,456 @@
           </div>
           <div class="chart-source">
             <span>Fuente: Elaboración propia con datos de Transfermarkt (temporadas 2005/06 a 2025/26).</span>
-            <span>Muestra: 997 transferencias · 20 clubes de la Premier League</span>
+            <span>Muestra: 997 transferencias · 20 clubes auditados</span>
           </div>
         </div>
 
         <div class="prose reading-column">
-          <p>En la cúspide del gasto desmedido se erige el <strong>Chelsea FC</strong>. Con una política de contrataciones compulsiva que se aceleró exponencialmente en el último lustro, el club londinense acumula en solitario un sobreprecio de <strong>837,2 millones de euros</strong> a lo largo de 93 traspasos. Pagaron más de 3.002 millones de euros por un lote de futbolistas tasado objetivamente en poco más de 2.165 millones: un encarecimiento promedio por operación del 182,2%.</p>
-          <p>Apenas un peldaño más abajo aparece el <strong>Manchester United</strong>, cuyo patrón de gasto confirma cómo el exceso de capital no garantiza acierto deportivo. Aunque ocupan el segundo lugar en sobreprecio acumulado absoluto (€516 millones adicionales), su recargo porcentual promedio es el más alto entre las grandes potencias de la liga: un estratosférico <strong>272,8%</strong>. Desde apuestas juveniles hiperinfladas como Anthony Martial (+650%) hasta fichajes cerrados sobre la hora como Antony (+€60M), los <em>Red Devils</em> han pagado casi el triple de la tasación objetiva de mercado.</p>
-          <p>Pero la anomalía no pertenece en exclusiva al autodenominado <em>Big Six</em>. La matriz de cuadrantes expone una verdad aún más reveladora para la mitad de la tabla: clubes como <strong>Newcastle United</strong> (€416,8M de sobreprecio acumulado tras la inyección saudí), <strong>Southampton</strong> (€260,2M) o <strong>Everton</strong> (€256,4M con un recargo promedio de 182,2%) registran desviaciones porcentuales tanto o más severas que las de los candidatos al título. Para estas escuadras, el sobrepago no es una demostración de opulencia, sino un impuesto de supervivencia para evitar el descenso.</p>
+          <p>Aquí es donde la diferencia de escala se vuelve evidente: aunque todos los clubes pagan esta «cuota de supervivencia» mediante el sobrecargo, el fenómeno se dispara en el <em>Big Six</em>. Gracias a su poderío económico, estas seis potencias actúan como verdaderos valores atípicos (<em>outliers</em>), elevando de forma drástica tanto el volumen total del gasto como el porcentaje de sobreprecio pagado en cada operación.</p>
+        </div>
+
+        <!-- GRÁFICO 01B: MATRIZ DE 4 CUADRANTES CON ESCUDOS -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 01B · MATRIZ DE 4 CUADRANTES (GASTO TOTAL VS. RECARGO %)</span>
+              <h3 class="chart-title">El mapa de los <em>outliers</em>: opulencia hiperinflada frente al impuesto de supervivencia</h3>
+              <p class="chart-subtitle">Eje horizontal: gasto total acumulado en fichajes (€M). Eje vertical: recargo porcentual promedio por transferencia (%). Pasa el cursor sobre cualquier escudo para ver su nombre y métricas.</p>
+            </div>
+          </div>
+          <div class="chart-legend-bar" id="chart01ScatterLegend"></div>
+          <div class="svg-chart-wrap" id="chart01ScatterWrap"></div>
+          <div class="chart-source">
+            <span>Fuente: Elaboración propia con datos de Transfermarkt (2005–2026).</span>
+            <span>Líneas punteadas: promedios de la muestra (€992,1M de gasto · 117,4% de recargo)</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>Aunque el flujo de dinero se mantiene constante, surge una pregunta clave: ¿qué tanto logran comprar realmente los clubes con ese capital? Si bien el Chelsea es por lejos el que más gastó en términos absolutos, no es el que peor invierte. El Manchester United es quien paga el mayor sobrecargo promedio por operación; la diferencia radica en que el conjunto londinense realiza un volumen mucho mayor de fichajes. Al cruzar estos rankings, es posible determinar quién ha aprovechado mejor sus recursos dentro de las denominadas «malas compras» al incorporar más piezas a su plantilla y contrastar esa eficiencia con sus resultados deportivos durante el período analizado.</p>
+        </div>
+
+        <!-- GRÁFICOS 01C Y 01D: RANKING SOBREPRECIO (€M) Y RANKING RECARGO (%) POR SEPARADO -->
+        <div class="dual-charts-grid">
+          <div class="chart-card">
+            <div>
+              <div class="chart-header" style="margin-bottom:12px;padding-bottom:12px;">
+                <div>
+                  <span class="kicker-label">GRÁFICO 01C · VOLUMEN ABSOLUTO</span>
+                  <h3 class="chart-title" style="font-size:18px;">Ranking de sobreprecio neto acumulado (€M)</h3>
+                  <p class="chart-subtitle">El Chelsea encabeza el volumen total (€837,2M) tras 93 contrataciones auditadas.</p>
+                </div>
+              </div>
+              <div class="chart-legend-bar" id="chart01OverpayLegend"></div>
+              <div class="svg-chart-wrap" id="chart01OverpayWrap"></div>
+            </div>
+            <div class="chart-source">
+              <span>Promedio muestra: €227,8M</span>
+              <span>Transfermarkt (2005–2026)</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div>
+              <div class="chart-header" style="margin-bottom:12px;padding-bottom:12px;">
+                <div>
+                  <span class="kicker-label">GRÁFICO 01D · INTENSIDAD POR FICHAJE</span>
+                  <h3 class="chart-title" style="font-size:18px;">Ranking de recargo porcentual promedio (%)</h3>
+                  <p class="chart-subtitle">El Manchester United paga el mayor sobrecargo medio por operación (272,8%).</p>
+                </div>
+              </div>
+              <div class="chart-legend-bar" id="chart01AvgDefLegend"></div>
+              <div class="svg-chart-wrap" id="chart01AvgDefWrap"></div>
+            </div>
+            <div class="chart-source">
+              <span>Promedio muestra: 117,4%</span>
+              <span>Transfermarkt (2005–2026)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- NUEVO GRÁFICO 01E: PUNTAJES HISTÓRICOS PREMIER LEAGUE (2005–2025) Y EFICIENCIA DEPORTIVA -->
+        <div class="chart-card" id="puntajesPremier">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 01E · EFICIENCIA EN LA CANCHA (2005–2025)</span>
+              <h3 class="chart-title">Puntajes acumulados, títulos y retorno deportivo frente al sobreprecio</h3>
+              <p class="chart-subtitle">Contrasta la tabla histórica de puntos acumulados y campeonatos ganados en 20 temporadas (incluyendo al Tottenham Hotspur en el 6° puesto) con el sobreprecio que cada club pagó para sostener ese rendimiento.</p>
+            </div>
+            <div class="chart-controls" role="group" aria-label="Vista del gráfico de puntajes Premier">
+              <button type="button" class="seg-btn active" data-pts-mode="points">Puntos y Títulos (Top 20)</button>
+              <button type="button" class="seg-btn" data-pts-mode="efficiency">Sobreprecio vs. Puntos</button>
+            </div>
+          </div>
+          <div class="chart-legend-bar" id="chart01PointsLegend"></div>
+          <div class="svg-chart-wrap" id="chart01PointsWrap"></div>
+          <div class="chart-source">
+            <span>Fuente: Tabla histórica acumulada Premier League (20 temporadas, 2005/06–2024/25) y base Transfermarkt.</span>
+            <span>Nota: El Tottenham suma 1.288 puntos (6° histórico) y 0 títulos en el período</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>En la cúspide del gasto desmedido se erige el <strong>Chelsea FC</strong>. Impulsado por una política de contrataciones compulsiva que se aceleró exponencialmente en el último lustro, el club londinense acumula en solitario un sobreprecio de <strong>837,2 millones de euros</strong> a lo largo de 93 traspasos. En total, desembolsó más de 3.002 millones de euros por un lote de futbolistas valorado por el mercado en poco más de 2.165 millones, lo que se traduce en un encarecimiento promedio del <strong>182,2%</strong> por cada operación.</p>
+          <p>Apenas un peldaño más abajo aparece el <strong>Manchester United</strong>, cuyo historial reciente confirma que el exceso de capital no garantiza el éxito deportivo. Aunque los <em>Red Devils</em> ocupan el segundo lugar en sobreprecio acumulado absoluto (€516 millones adicionales), ostentan el recargo porcentual promedio más alto entre las grandes potencias de la liga: un estratosférico <strong>272,8%</strong>. Desde apuestas juveniles hiperinfladas como Anthony Martial (+650%) hasta fichajes cerrados sobre la hora como Antony (+€60M), en Old Trafford se ha llegado a pagar casi el triple de la cotización real del jugador.</p>
+          <p>Pero esta distorsión no pertenece en exclusiva al autodenominado <em>Big Six</em>. Al observar el panorama completo de la tabla, la evidencia expone una realidad aún más reveladora para los equipos de medianía: instituciones como el <strong>Newcastle United</strong> (€416,8M de sobreprecio acumulado, disparado tras la inyección de capital saudí), el <strong>Southampton</strong> (€260,2M) o el <strong>Everton</strong> (€256,4M) registran desviaciones porcentuales tan severas como las de los candidatos al título. Para estas escuadras, el sobrepago deja de ser una demostración de opulencia y se convierte en una cuota obligatoria para no perder la categoría.</p>
+          <p>Cuando se cruzan todos estos indicadores en perspectiva histórica, emerge la verdadera conclusión del análisis: el sobreprecio en Inglaterra no es una burbuja pasajera ni una serie de errores aislados de gestión, sino un fenómeno sistemático, continuado y en constante expansión. Temporada tras temporada, sin importar los cambios de ciclo ni las crisis financieras globales, la curva de inflación en los fichajes británicos no se detiene porque está alimentada por una maquinaria comercial —encabezada por los derechos televisivos— que multiplica el poder adquisitivo de toda la liga.</p>
+          <p>De este modo, el denominado «Impuesto Premier» ha terminado por asentarse en el inconsciente colectivo de la industria del fútbol como una regla irrefutable. Los clubes vendedores del resto de Europa ya descuentan este recargo de antemano apenas reciben una llamada desde Inglaterra, y los propios equipos británicos han asumido que pagar de más es el precio inevitable para competir en la élite. Lo que comenzó como una ventaja financiera de unos pocos hoy es un peaje estructural: en la Premier League actual, el sobreprecio no es una anomalía del mercado, sino la condición mínima para existir dentro de él.</p>
         </div>
       </div>
     </section>
 
-    <!-- 4. SECCIÓN 02: JUAN TAPIA -->
+    <!-- PUENTE CAPÍTULO 1 AL 2 -->
+    <aside class="narrative-bridge" aria-label="Transición del Capítulo 1 al Capítulo 2">
+      <svg class="bridge-pitch-art" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="304" height="204" stroke="#ffffff" stroke-width="2"/>
+        <line x1="160" y1="8" x2="160" y2="212" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="160" cy="110" r="46" stroke="#ffffff" stroke-width="2"/>
+        <path d="M28 175 C 110 170, 145 70, 285 40" stroke="#78d2c9" stroke-width="2.5" stroke-dasharray="6 5"/>
+      </svg>
+      <div class="container">
+        <div class="bridge-inner">
+          <div class="bridge-kicker-row">
+            <span class="bridge-badge">DEL SOBREPRECIO A LA EXCUSA MACROECONÓMICA</span>
+            <span class="tabular" style="font-size:11px;color:#a8b2ba;">CAPÍTULO 01 → CAPÍTULO 02</span>
+          </div>
+          <p class="bridge-quote">
+            Si el sobreprecio es una regla transversal que ni los gigantes ni los clubes de medianía pueden esquivar, surge una pregunta inevitable: ¿de dónde sale esta escalada de precios? Durante años, los directivos del fútbol inglés han apuntado hacia afuera, culpando a la economía global. Pero al contrastar sus cifras con los registros oficiales de Europa, el discurso se desmorona.
+          </p>
+          <a href="#inflacion" class="bridge-jump">Contrastar con el Banco Central Europeo ↓</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 4. SECCIÓN 02: JUAN TAPIA (REPORTAJE NARRATIVO CON GRÁFICOS SEPARADOS) -->
     <section id="inflacion" class="story-section">
       <div class="container">
         <div class="section-header-editorial">
           <span class="kicker-label">CAPÍTULO 02 · POR JUAN TAPIA</span>
-          <h2 class="section-title">El doble discurso de la inflación: qué dice realmente el Banco Central Europeo</h2>
+          <h2 class="section-title">La coartada de la inflación: por qué el costo de la vida en Europa no explica el «Impuesto Premier»</h2>
           <p class="section-standfirst">
-            Los clubes ingleses suelen justificar los fichajes de €80 millones y el alza de las entradas culpando a la inflación global. Pero el Índice Armonizado de Precios de Consumo (HICP) de la Eurozona promedió apenas un 2,14% anual durante veinte años.
+            Cada vez que un club inglés firma un cheque desproporcionado o sube el valor de las entradas en sus estadios, la palabra «inflación» aparece como escudo en las conferencias de prensa. Sin embargo, veinte años de mediciones del Banco Central Europeo prueban que la burbuja de los fichajes no llegó desde la economía real: se fabricó dentro de la propia Premier League.
           </p>
         </div>
 
         <div class="prose reading-column">
-          <p class="drop-cap">En el discurso de la Premier League, la palabra «inflación» funciona como un comodín. Los clubes la usan en dos frentes distintos para armar un relato que los libre de responsabilidad y normalice que todo cueste cada vez más, sea en los fichajes o en lo que cobran a sus hinchas por entradas, camisetas o abonos de temporada.</p>
-          <p>Por un lado, cuando los directivos tienen que justificar el pago de 80 millones de euros por un jugador de mediana edad, hablan de un «mercado inflado». En el fondo saben que no se refieren a la economía real, sino a la dinámica de su propio negocio por la llegada de capitales extranjeros y la lluvia de millones que dejan los derechos de televisión. Pero, por otro lado, cuando esos mismos clubes anuncian que subirán el precio de las entradas o las camisetas, el discurso cambia: ahí sí se escudan en la economía mundial, culpando a las presiones inflacionarias globales y al aumento de los costos para mantener los estadios.</p>
+          <p class="drop-cap">En las oficinas de la Premier League, la palabra «inflación» cumple un doble oficio. Cuando un club debe explicar ante sus accionistas por qué pagó ochenta millones de euros por un futbolista tasado en la mitad, sus directivos hablan con resignación de «un mercado inflado», como si el precio respondiera a una tormenta externa que escapa a su control. Días más tarde, cuando esa misma institución anuncia un alza en los abonos anuales o en el valor de la camiseta oficial, el libreto vuelve a recurrir al mismo término, esta vez culpando al encarecimiento global de la energía, el mantenimiento de los estadios y el costo de la vida en Europa.</p>
+          <p>El problema de esa coartada es que confunde deliberadamente dos mundos que casi no se tocan. Para comprobar si el «Impuesto Premier» responde efectivamente a las presiones inflacionarias del continente —o si, por el contrario, los clubes ingleses construyeron su propia economía paralela—, basta someter las 997 transferencias auditadas a un grupo de control macroeconómico: el <strong>Índice Armonizado de Precios de Consumo (HICP)</strong> publicado mensualmente por el Banco Central Europeo entre enero de 2005 y junio de 2026.</p>
+          <p>Al colocar ambas curvas sobre exactamente la misma escala vertical, sin trucos visuales ni ejes recortados, la distancia deja de ser una discusión semántica y se vuelve una fractura evidente. Mientras los precios de la economía europea permanecieron anclados cerca de la meta del 2% anual, el recargo pagado por los clubes ingleses despegó en vertical tras la entrada en vigor del macro-contrato televisivo de la temporada 2016/17, disparándose hasta un <strong>68,1% en 2017</strong>: más de cuarenta veces la inflación europea de ese mismo año (1,5%).</p>
         </div>
 
-        <div class="editorial-callout">
-          <strong>El grupo de control macroeconómico:</strong> Para verificar si el encarecimiento del fútbol responde al costo de la vida, contrastamos los 997 fichajes de la Premier League con las <strong>258 mediciones mensuales</strong> del Índice Armonizado de Precios de Consumo (HICP) del Banco Central Europeo entre enero de 2005 y junio de 2026.
-        </div>
-
+        <!-- GRÁFICO 02A: CONTRASTE EN ESCALA REAL 1:1 -->
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <span class="kicker-label">GRÁFICO 02 · CONTRASTE MACROECONÓMICO EN ESCALA 1:1 (2005–2026)</span>
-              <h3 class="chart-title">La falsa excusa: mientras la inflación europea rondó la meta del 2% del BCE, el sobrecosto Premier escaló hasta el 68%</h3>
-              <p class="chart-subtitle">En la vista principal ambas tasas se grafican en la misma escala vertical (0% a 75%) para mostrar la verdadera dimensión de la brecha. También puedes explorar la serie mensual completa del BCE (258 meses) o el volumen anual en millones de euros.</p>
-            </div>
-            <div class="chart-controls" role="group" aria-label="Vistas del gráfico 02">
-              <button type="button" class="seg-btn active" data-c2-mode="rates">Escala Real 1:1 (Brecha %)</button>
-              <button type="button" class="seg-btn" data-c2-mode="monthly">Serie Mensual BCE (258 meses)</button>
-              <button type="button" class="seg-btn" data-c2-mode="euros">Volumen Anual (€M)</button>
+              <span class="kicker-label">GRÁFICO 02A · CONTRASTE EN ESCALA REAL 1:1 (2007–2026)</span>
+              <h3 class="chart-title">Dos velocidades incompatibles: inflación real europea (BCE) vs. sobrecosto ponderado de la Premier</h3>
+              <p class="chart-subtitle">Ambas series comparten el mismo eje vertical (0% a 75%) para dimensionar la brecha especulativa sin distorsiones de escala. Pasa el cursor sobre cualquier año para ver el multiplicador exacto.</p>
             </div>
           </div>
-          <div class="chart-legend-bar" id="chart02Legend"></div>
-          <div class="svg-chart-wrap" id="chart02Wrap"></div>
+          <div class="chart-legend-bar" id="chart02RatesLegend"></div>
+          <div class="svg-chart-wrap" id="chart02RatesWrap"></div>
           <div class="chart-source">
-            <span>Fuente: Portal de Estadísticas del Banco Central Europeo (Eurostat HICP) y Transfermarkt (2005–2026).</span>
+            <span>Fuente: Banco Central Europeo (Eurostat HICP) y Transfermarkt (2007–2026).</span>
             <span>Línea punteada: Meta histórica de estabilidad del BCE (2,0% anual)</span>
           </div>
         </div>
 
         <div class="prose reading-column">
-          <p>Los datos desmienten la coartada dirigencial. El Índice Armonizado de Precios de Consumo (HICP) del Banco Central Europeo demuestra que, durante casi veinte años, la inflación real de la Eurozona fue prácticamente plana, con un promedio de apenas <strong>2,14%</strong>. Incluso en la década de 2010 —cuando Europa rozó la deflación con tasas de entre 0,2% y 1,5% anual—, el sobrecosto ponderado de la Premier League se disparó por encima del 60% tras la entrada en vigor del macro-contrato televisivo de 2016/17, alcanzando un pico del <strong>68,1% en 2017</strong>.</p>
-          <p>La economía europea no justifica los números del fútbol inglés. El mercado de fichajes no sube por el costo de la vida, sino por una distorsión generada por los propios clubes, que al tener más dinero que nunca terminan compitiendo de forma desesperada por los mismos jugadores. No es que el mundo haya encarecido el fútbol: es que la Premier League, encerrada en su propia burbuja, decidió encarecerse a sí misma.</p>
+          <p>El contraste resulta todavía más revelador cuando se observa con lupa el pulso mes a mes de la economía real europea. Durante casi toda la década de 2010 —exactamente los años en que el «Impuesto Premier» se consolidó como norma de negociación en todo el continente—, la Eurozona no vivía una fiebre de precios, sino el temor opuesto: la deflación. Entre 2014 y 2016, las 258 mediciones mensuales del HICP registraron tasas cercanas a cero e incluso negativas (<strong>-0,6% en enero de 2015</strong>), y durante la pandemia de 2020 volvieron a caer a territorio negativo (-0,3%).</p>
+          <p>Incluso cuando la guerra en Ucrania y la crisis energética empujaron la inflación europea a un pico excepcional del <strong>10,6% en octubre de 2022</strong>, aquel sacudón apenas duró unos trimestres antes de replegarse hacia el 2%. En cambio, el promedio de dos décadas del HICP se mantuvo en un sobrio <strong>2,14%</strong>. La moneda europea no se descontroló durante veinte años; lo que sí se descontroló fue la puja interna de la liga inglesa.</p>
+        </div>
+
+        <!-- GRÁFICO 02B: SERIE MENSUAL COMPLETA BCE (258 MESES) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 02B · EL TERMÓMETRO REAL DE EUROPA (258 MEDICIONES MENSUALES)</span>
+              <h3 class="chart-title">Veinte años del índice HICP del Banco Central Europeo: estabilidad salvo el shock energético de 2022</h3>
+              <p class="chart-subtitle">Serie mensual completa de la inflación interanual en la Eurozona entre enero de 2005 y junio de 2026. Recorre la curva para consultar cada hito económico.</p>
+            </div>
+          </div>
+          <div class="chart-legend-bar" id="chart02MonthlyLegend"></div>
+          <div class="svg-chart-wrap" id="chart02MonthlyWrap"></div>
+          <div class="chart-source">
+            <span>Fuente: Portal de Estadísticas del Banco Central Europeo (Eurostat HICP, 258 meses).</span>
+            <span>Promedio 2005–2026: 2,14% · Mínimo: -0,7% (jul. 2009) · Máximo: 10,6% (oct. 2022)</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>Al traducir esos porcentajes a billetes concretos año por año, la mecánica del mercado inglés termina de quedar expuesta. A comienzos de la década de 2010, el gasto anual auditado rondaba los 200 millones de euros y el sobreprecio era todavía un margen acotado. Desde 2014 en adelante, cada renovación de los derechos de transmisión internacional inyectó una liquidez inédita que multiplicó el volumen total hasta superar los <strong>2.695 millones de euros en 2023</strong> y rozar los <strong>3.006 millones en 2025</strong> —año en que más de <strong>619 millones de euros</strong> se fueron únicamente en sobreprecio por encima de Transfermarkt.</p>
+        </div>
+
+        <!-- GRÁFICO 02C: VOLUMEN ANUAL EN EUROS (€M) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 02C · DINERO REAL EN JUEGO POR TEMPORADA (2007–2026)</span>
+              <h3 class="chart-title">Cuánto paga la Premier por talento y cuánto se evapora cada año en sobreprecio</h3>
+              <p class="chart-subtitle">Desglose anual del desembolso efectivo entre la tasación técnica estimada en Transfermarkt (verde) y el sobreprecio neto pagado en exceso (rojo).</p>
+            </div>
+          </div>
+          <div class="chart-legend-bar" id="chart02EurosLegend"></div>
+          <div class="svg-chart-wrap" id="chart02EurosWrap"></div>
+          <div class="chart-source">
+            <span>Fuente: Elaboración propia con registros de Transfermarkt (997 operaciones, 2007–2026).</span>
+            <span>Pasa el cursor sobre cada columna para inspeccionar el desglose anual</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>Así, el argumento macroeconómico queda sin sustento frente al foco de esta investigación. El «Impuesto Premier» no nació en los bancos centrales ni en el encarecimiento del consumo europeo, sino en un ecosistema cerrado donde veinte instituciones con las arcas repletas compiten de manera desesperada por un puñado limitado de futbolistas. El mundo no volvió impagable al fútbol inglés: fue la propia Premier League la que, al multiplicar sus ingresos por televisión, infló sus propios precios y convirtió ese sobrecosto en una factura permanente que luego intenta justificar mirando hacia afuera.</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. SECCIÓN 03: VALERIA TRUJILLO -->
+    <!-- PUENTE CAPÍTULO 2 AL 3 -->
+    <aside class="narrative-bridge" aria-label="Transición del Capítulo 2 al Capítulo 3">
+      <svg class="bridge-pitch-art" viewBox="0 0 320 220" fill="none" aria-hidden="true">
+        <rect x="8" y="8" width="304" height="204" stroke="#ffffff" stroke-width="2"/>
+        <line x1="160" y1="8" x2="160" y2="212" stroke="#ffffff" stroke-width="2"/>
+        <circle cx="160" cy="110" r="46" stroke="#ffffff" stroke-width="2"/>
+        <path d="M32 182 L 130 132 L 210 148 L 288 32" stroke="#ff8c8c" stroke-width="2.5" stroke-dasharray="6 5"/>
+      </svg>
+      <div class="container">
+        <div class="bridge-inner">
+          <div class="bridge-kicker-row">
+            <span class="bridge-badge">DE LA BURBUJA INTERNA AL PATRIMONIO DE LOS CLUBES</span>
+            <span class="tabular" style="font-size:11px;color:#a8b2ba;">CAPÍTULO 02 → CAPÍTULO 03</span>
+          </div>
+          <p class="bridge-quote">
+            Desmentida la coartada de la inflación mundial, queda al descubierto que la Premier League creó su propia burbuja financiera. Sin embargo, ese torrente de dinero no se repartió ni capitalizó por igual: detrás del pago de sobreprecios millonarios se esconde una carrera silenciosa que transformó el patrimonio de los clubes en las últimas dos décadas.
+          </p>
+          <a href="#clubes" class="bridge-jump">Explorar el crecimiento desigual de los clubes ↓</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 5. SECCIÓN 03: VALERIA TRUJILLO (4 GRÁFICOS SEPARADOS + TOTTENHAM INCLUIDO) -->
     <section id="clubes" class="story-section alt-bg">
       <div class="container">
         <div class="section-header-editorial">
           <span class="kicker-label">CAPÍTULO 03 · POR VALERIA TRUJILLO</span>
-          <h2 class="section-title">Veinte años de crecimiento desigual en la Premier League: La evolución del poder adquisitivo en el fútbol inglés</h2>
+          <h2 class="section-title">La economía detrás del “Impuesto Premier”: veinte años de crecimiento desigual en el fútbol inglés</h2>
           <p class="section-standfirst">
-            Entre 2005 y 2025, el valor neto de los principales clubes de la liga inglesa experimentó un crecimiento significativo, aunque desigual. Mientras el Chelsea y el Arsenal multiplicaron su valor por más de diez, otros equipos registraron un crecimiento considerablemente menor, evidenciando las diferencias económicas con las que compiten en el mercado.
+            Entre 2005 y 2025, la valoración económica de los principales clubes ingleses experimentó un crecimiento significativo, aunque desigual. Mientras instituciones como el Chelsea y el Arsenal multiplicaron su valor por más de diez, otras registraron una expansión considerablemente menor. Una brecha que permite contextualizar las distintas condiciones económicas con las que los equipos enfrentan el sobreprecio en el mercado de fichajes.
           </p>
         </div>
 
         <div class="prose reading-column">
-          <p class="drop-cap">La competencia en la Premier League no comienza con el pitido inicial del arbitro, sino mucho antes, en el mercado de fichajes. Durante las últimas dos décadas, el crecimiento económico de los clubes ingleses ha sido dispar, consolidando una brecha entre las instituciones con mayor valor neto y aquellas que cuentan con una posición económica menos favorable.</p>
-          <p>En 2005, el Chelsea, el Manchester United y el Arsenal encabezaban la base de datos con valores netos relativamente similares. Veinte años después, el panorama es distinto. Mientras el Chelsea alcanzó los 3.200 millones de euros y el Arsenal los 2.600 millones, el Manchester United llegó a los 793,1 millones. De esta manera, el Chelsea multiplicó su valor por 12,8, mientras que el conjunto de Manchester lo hizo por poco más de tres.</p>
+          <p class="drop-cap">Si la inflación de la economía europea no basta para explicar el encarecimiento de los fichajes en la Premier League, parte de la explicación podría encontrarse en la evolución económica de sus propios clubes. Durante las últimas dos décadas, la expansión comercial del fútbol inglés, acompañada por el crecimiento de los ingresos televisivos y la llegada de capitales extranjeros, ha coincidido con un aumento en la valoración de sus instituciones. Sin embargo, participar de una misma maquinaria financiera no significa beneficiarse de ella en la misma proporción.</p>
+          <p>Como se observa en el gráfico, la valoración económica de los clubes ingleses no ha seguido una trayectoria homogénea. Mientras algunas instituciones experimentaron un crecimiento acelerado, otras registraron una expansión más moderada. La evolución de estas curvas permite identificar cómo se han ampliado las brechas económicas dentro de la Premier League a lo largo de las últimas dos décadas.</p>
         </div>
 
+        <!-- GRÁFICO 03A: VALORACIÓN DE LOS CLUBES (2005–2025, INCLUYENDO TOTTENHAM) -->
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <span class="kicker-label">GRÁFICO 03 · EVOLUCIÓN PATRIMONIAL Y GASTO ACUMULADO (2005–2026)</span>
-              <h3 class="chart-title">Veinte años de expansión desigual: del despegue televisivo de 2016 a la liga de dos velocidades</h3>
-              <p class="chart-subtitle">Explora la valoración patrimonial anual de los clubes (2005–2025), compara el salto neto entre 2005 y 2025 (Slope Chart) o revisa las curvas de sobreprecio y gasto acumulado en fichajes.</p>
+              <span class="kicker-label">GRÁFICO 03A · VALORACIÓN DE LOS CLUBES (2005–2025)</span>
+              <h3 class="chart-title">Evolución del valor neto institucional: del despegue de 2016 a la liga de dos velocidades</h3>
+              <p class="chart-subtitle">Curvas anuales de valoración económica de los clubes ingleses (incluyendo al Tottenham Hotspur, que escaló de €104,5M a €672,6M). Filtra por grupo o activa clubes individuales para compararlos.</p>
             </div>
-            <div class="chart-controls" role="group" aria-label="Métrica del gráfico 03">
-              <button type="button" class="seg-btn active" data-c3-metric="clubVal">Valoración Club (€M)</button>
-              <button type="button" class="seg-btn" data-c3-metric="slope">Salto 2005 vs. 2025 (Slope)</button>
-              <button type="button" class="seg-btn" data-c3-metric="cumOver">Sobreprecio Acum. (€M)</button>
-              <button type="button" class="seg-btn" data-c3-metric="cumPaid">Gasto Acum. (€M)</button>
+            <div class="chart-controls" role="group" aria-label="Grupos de clubes en valoración">
+              <button type="button" class="seg-btn active" data-c3val-preset="big6">Big Six + Everton</button>
+              <button type="button" class="seg-btn" data-c3val-preset="all">Todos (21 clubes)</button>
+              <button type="button" class="seg-btn" data-c3val-preset="mid">Media tabla</button>
             </div>
           </div>
-          <div class="chart-controls" style="margin-bottom:14px;" role="group" aria-label="Grupos de clubes">
-            <button type="button" class="seg-btn active" data-c3-preset="top6">Clubes líderes</button>
-            <button type="button" class="seg-btn" data-c3-preset="all">Los 20 clubes</button>
-            <button type="button" class="seg-btn" data-c3-preset="mid">Clubes de media tabla</button>
-          </div>
-          <div class="svg-chart-wrap" id="chart03Wrap"></div>
-          <div class="club-selector-pills" id="c3ClubToggles" aria-label="Activar o desactivar clubes individuales"></div>
+          <div class="svg-chart-wrap" id="chart03ValWrap"></div>
+          <div class="club-selector-pills" id="c3ValToggles" aria-label="Activar o desactivar clubes en valoración"></div>
           <div class="chart-source">
-            <span>Fuente: Valoraciones históricas Forbes / Deloitte Football Money League (2005–2025) y Transfermarkt.</span>
-            <span>Haz clic en los botones inferiores para aislar o comparar instituciones</span>
+            <span>Fuente: Valoraciones históricas Forbes / Deloitte Football Money League (2005–2025).</span>
+            <span>Incluye los 21 clubes con registro patrimonial (Big Six completo con Tottenham Hotspur)</span>
           </div>
         </div>
 
         <div class="prose reading-column">
-          <p>Otro caso destacado es el Manchester City, cuyo valor neto pasó de 90,1 millones de euros en 2005 a 829,3 millones en 2025, lo que representa un crecimiento del 820%. El club logró superar económicamente al Manchester United según este indicador, pese a comenzar el periodo con un valor considerablemente inferior.</p>
-          <p>En contraste, equipos como el Everton registraron un crecimiento más moderado. En 2025, su valor neto alcanzó los 240 millones de euros, una cifra más de trece veces inferior a la del Chelsea. Estas diferencias reflejan las condiciones económicas desiguales bajo las cuales los clubes enfrentan el mercado de transferencias y la posibilidad de reforzar sus plantillas.</p>
-          <p>Aunque el crecimiento del valor neto no garantiza mejores resultados deportivos ni se traduce necesariamente en un mayor presupuesto para fichajes, las diferencias económicas plantean interrogantes sobre la competitividad de una liga en la que los equipos disputan el mismo campeonato, pero no cuentan con los mismos recursos.</p>
+          <p>Al contrastar la valoración de los clubes al inicio y al término del período analizado, la diferencia de escala se vuelve más evidente. Cuanto mayor es la pendiente de cada línea, mayor es el crecimiento experimentado en términos absolutos. Instituciones que hace veinte años partían desde posiciones relativamente similares hoy se encuentran separadas por miles de millones de euros.</p>
+        </div>
+
+        <!-- GRÁFICO 03B: SALTO ECONÓMICO ENTRE 2005 Y 2025 (SLOPE CHART) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 03B · SALTO ECONÓMICO 2005 VS. 2025 (SLOPE CHART)</span>
+              <h3 class="chart-title">Quién multiplicó su tamaño y quién quedó rezagado en veinte años</h3>
+              <p class="chart-subtitle">Pendiente neta entre la primera valoración registrada y el cierre en 2025. Pasa el cursor sobre cualquier club para revisar su porcentaje exacto de expansión patrimonial.</p>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="chart03SlopeWrap"></div>
+          <div class="chart-source">
+            <span>Fuente: Valoraciones históricas Forbes / Deloitte (2005–2025).</span>
+            <span>Chelsea (+1.180%) y Arsenal (+983%) lideran la expansión absoluta; Man City creció +820%</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>Al trasladar el análisis al mercado de fichajes, reaparece el fenómeno identificado en el primer capítulo: el sobreprecio como característica transversal del fútbol inglés. Si bien el Chelsea encabeza el ranking, clubes de media tabla también acumulan cientos de millones de euros en sobrepagos. El recargo, por tanto, no es exclusivo de las instituciones que protagonizaron los mayores saltos económicos.</p>
+        </div>
+
+        <!-- GRÁFICO 03C: SOBREPRECIO ACUMULADO EN FICHAJES (2005–2026) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 03C · SOBREPRECIO ACUMULADO EN FICHAJES (2005–2026)</span>
+              <h3 class="chart-title">La factura acumulada del «Impuesto Premier» año tras año</h3>
+              <p class="chart-subtitle">Evolución del dinero adicional desembolsado por encima del valor de mercado estimado en Transfermarkt. Selecciona clubes para contrastar al Big Six con equipos de mitad de tabla.</p>
+            </div>
+            <div class="chart-controls" role="group" aria-label="Grupos en sobreprecio acumulado">
+              <button type="button" class="seg-btn active" data-c3over-preset="top">Líderes + Everton</button>
+              <button type="button" class="seg-btn" data-c3over-preset="mid">Media tabla</button>
+              <button type="button" class="seg-btn" data-c3over-preset="all">Los 20 clubes</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="chart03OverWrap"></div>
+          <div class="club-selector-pills" id="c3OverToggles" aria-label="Activar o desactivar clubes en sobreprecio acumulado"></div>
+          <div class="chart-source">
+            <span>Fuente: Elaboración propia con datos de Transfermarkt (997 operaciones, 2005–2026).</span>
+            <span>Pasa el cursor sobre cualquier año para ver el ranking acumulado</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>La evolución del gasto acumulado permite dimensionar las distintas escalas en las que operan los clubes ingleses. Al contrastar esta visualización con la anterior, es posible distinguir entre el volumen total de inversión en fichajes y el dinero adicional desembolsado por encima de la tasación de mercado. De esta manera, gastar más no implica necesariamente pagar un mayor recargo proporcional por cada contratación.</p>
+        </div>
+
+        <!-- GRÁFICO 03D: GASTO ACUMULADO EN FICHAJES (2005–2026) -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <span class="kicker-label">GRÁFICO 03D · GASTO ACUMULADO EN FICHAJES (2005–2026)</span>
+              <h3 class="chart-title">Volumen total invertido en transferencias: escala de chequeras a lo largo de dos décadas</h3>
+              <p class="chart-subtitle">Suma acumulada del desembolso bruto en compras de futbolistas entre 2005 y 2026. Compara el volumen total de inversión frente al gráfico anterior de sobreprecio neto.</p>
+            </div>
+            <div class="chart-controls" role="group" aria-label="Grupos en gasto acumulado">
+              <button type="button" class="seg-btn active" data-c3paid-preset="top">Líderes + Everton</button>
+              <button type="button" class="seg-btn" data-c3paid-preset="mid">Media tabla</button>
+              <button type="button" class="seg-btn" data-c3paid-preset="all">Los 20 clubes</button>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" id="chart03PaidWrap"></div>
+          <div class="club-selector-pills" id="c3PaidToggles" aria-label="Activar o desactivar clubes en gasto acumulado"></div>
+          <div class="chart-source">
+            <span>Fuente: Elaboración propia con datos de Transfermarkt (2005–2026).</span>
+            <span>Haz clic en los clubes inferiores para comparar trayectorias individuales</span>
+          </div>
+        </div>
+
+        <div class="prose reading-column">
+          <p>En la cúspide de esta expansión económica se erige nuevamente el <strong>Chelsea FC</strong>. Si en 2005 su valoración alcanzaba los 250 millones de euros, veinte años después ascendió a los 3.200 millones, multiplicando su valor por 12,8. Una trayectoria que contrasta con la del <strong>Manchester United</strong>, que, pese a partir desde una posición relativamente similar, cerró 2025 con una valoración de 793,1 millones de euros.</p>
+          <p>Otro caso revelador es el <strong>Manchester City</strong>, cuya valoración pasó de 90,1 a 829,3 millones de euros en veinte años, experimentando un crecimiento del 820%. Su trayectoria coincide con la irrupción de capitales extranjeros que han contribuido a reconfigurar las jerarquías económicas y deportivas del fútbol inglés.</p>
+          <p>Pero es al abandonar la órbita del <em>Big Six</em> cuando la diferencia de escala adquiere otra dimensión. El <strong>Everton</strong>, valorado en 240 millones de euros en 2025, acumula 256,4 millones de euros en sobreprecio durante el período estudiado. Si bien ambas cifras corresponden a indicadores distintos, su contraste permite dimensionar la magnitud del recargo frente al tamaño económico de la institución.</p>
+          <p>Al cruzar estos indicadores con los resultados de los capítulos anteriores, emerge una paradoja: la expansión comercial que consolidó a la Premier League como una potencia del fútbol mundial no eliminó las desigualdades económicas entre sus integrantes. Aunque la valoración de un club no equivale necesariamente a su presupuesto disponible para fichajes, estas diferencias permiten contextualizar las condiciones bajo las cuales cada institución enfrenta el sobreprecio.</p>
+          <p>El «Impuesto Premier», por tanto, no solo plantea un problema de encarecimiento del mercado de transferencias, sino también de competitividad interna. Mientras el sobreprecio se ha convertido en un común denominador del fútbol inglés, el respaldo económico para afrontarlo dista de serlo.</p>
         </div>
       </div>
     </section>
 
-    <!-- 6. SIMULADOR Y TABLA METODOLÓGICA DE LOS 20 CLUBES -->
-    <section id="metodologia" class="story-section">
+    <!-- CIERRE POST CAPÍTULO 3 (SÍNTESIS PERIODÍSTICA SIN USAR LA PALABRA CONCLUSIÓN) -->
+    <section id="cierre" class="closing-synthesis-section" aria-label="Síntesis final del reportaje">
+      <div class="container">
+        <div class="closing-box">
+          <span class="kicker-label">RADIOGRAFÍA FINAL · EL VEREDICTO DE DOS DÉCADAS</span>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(26px, 3vw, 34px);line-height:1.18;margin:6px 0 18px;color:var(--ink-primary);">Resistir la propia burbuja</h2>
+          <p>Al unir todas las piezas, la radiografía de dos décadas de mercado deja una verdad incómoda para el fútbol europeo. El «Impuesto Premier» no es una simple anécdota de chequeras abultadas ni el reflejo de la inflación mundial: es un mecanismo estructural que obliga a todos los clubes ingleses a pagar de más para competir, pero con consecuencias opuestas. Mientras el <em>Big Six</em> absorbe el sobrecosto dentro de una maquinaria que multiplica su valor institucional (aun cuando malgaste cientos de millones sin traducirlos en títulos), el resto de la liga paga ese mismo peaje apenas para sobrevivir. En Inglaterra, el mercado ya no premia necesariamente al que mejor ficha, sino a quien tiene el respaldo financiero para resistir su propia burbuja.</p>
+          <div class="share-row" aria-label="Compartir este reportaje">
+            <a id="shareWhatsapp" class="share-btn primary" target="_blank" rel="noopener noreferrer" href="#">Compartir en WhatsApp</a>
+            <a id="shareX" class="share-btn" target="_blank" rel="noopener noreferrer" href="#">Compartir en X</a>
+            <button type="button" id="copyLinkBtn" class="share-btn"><span id="copyLinkLabel">Copiar enlace</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. HERRAMIENTA INTERACTIVA: TASADOR LIGA CHILENA -> PREMIER LEAGUE Y BASE COMPLETA -->
+    <section id="metodologia" class="story-section alt-bg">
       <div class="container">
         <div class="section-header-editorial">
-          <span class="kicker-label">HERRAMIENTA DE DATOS Y NOTA METODOLÓGICA</span>
-          <h2 class="section-title">Simulador del «Impuesto Premier» y base completa de los 20 clubes</h2>
+          <span class="kicker-label">APLICACIÓN INTERACTIVA CON DATOS DE TRANSFERMARKT</span>
+          <h2 class="section-title">Del Campeonato Nacional a la Premier League: ¿cuánto costaría un jugador de la liga chilena?</h2>
           <p class="section-standfirst">
-            Para cada una de las 997 operaciones se calculó el sobreprecio neto (Valor pagado − Valor estimado en Transfermarkt), el recargo porcentual individual y el sobrecosto ponderado agregado por institución.
+            ¿Qué ocurre cuando el «Impuesto Premier» cruza el Atlántico? Selecciona a un futbolista real de la Primera División de Chile —con su valor vigente en Transfermarkt— y el club inglés interesado para estimar cuánto se dispararía su traspaso según los recargos históricos registrados en nuestra auditoría de 997 fichajes.
           </p>
         </div>
 
-        <!-- Simulador Interactivo: ¿Cuánto costarías en la Premier League? -->
-        <div class="simulator-card" aria-label="Simulador interactivo: ¿Cuánto costarías en la Premier League?">
-          <span class="kicker-label" style="color:#ff8080;">SIMULADOR INTERACTIVO · ¿CUÁNTO COSTARÍAS EN LA PREMIER LEAGUE?</span>
-          <h3 style="font-family:var(--font-serif);font-size:28px;margin:6px 0 8px;color:#ffffff;">¿Cuánto pagarían por ti en el mercado inglés?</h3>
-          <p style="font-family:var(--font-sans);font-size:14px;color:#cfd6dc;margin:0;max-width:74ch;">
-            Elige el club por el que quieres fichar, tu posición en la cancha, cuántos goles y asistencias hiciste en la temporada y cuánto vales en Transfermarkt. Calcularemos tu tasación con el «Impuesto Premier» de ese club y te diremos a qué fichaje real te pareces.
+        <!-- Tasador Interactivo Liga Chilena -> Premier League -->
+        <div class="simulator-card" aria-label="Tasador interactivo de jugadores de la Liga Chilena a la Premier League">
+          <span class="kicker-label" style="color:#ff8080;">TASADOR DE MERCADO · TRANSFERMARKT CHILE × BASE PREMIER LEAGUE</span>
+          <h3 style="font-family:var(--font-serif);font-size:28px;margin:6px 0 8px;color:#ffffff;">Proyección de traspaso desde la Liga de Primera de Chile a Inglaterra</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:#cfd6dc;margin:0;max-width:78ch;text-align:justify;">
+            Filtra por club chileno o elige directamente una figura del torneo local (también puedes ingresar cualquier otro jugador consultado en Transfermarkt). Cruzamos su tasación real con las dos métricas empíricas del club comprador: su <strong>sobrecosto ponderado</strong> y su <strong>recargo promedio por fichaje</strong> en los últimos veinte años.
           </p>
+
           <div class="simulator-grid">
             <div class="sim-controls">
-              <div class="sim-row-2col">
-                <div>
-                  <label for="simClubSelect" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">1. Equipo que te ficha</label>
-                  <select id="simClubSelect" class="sim-select"></select>
-                </div>
-                <div>
-                  <label for="simPosSelect" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">2. Tu posición</label>
-                  <select id="simPosSelect" class="sim-select">
-                    <option value="delantero">Delantero Centro (9)</option>
-                    <option value="extremo" selected>Extremo / Mediapunta</option>
-                    <option value="volante">Mediocampista / Pivote</option>
-                    <option value="defensa">Defensa Central / Lateral</option>
-                    <option value="arquero">Arquero</option>
-                  </select>
-                </div>
-              </div>
-              <div class="sim-row-2col">
-                <div>
-                  <label for="simGoalsInput" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">3. Goles en la temporada</label>
-                  <input type="number" id="simGoalsInput" class="sim-number-input tabular" min="0" max="99999" value="8" placeholder="Ej: 8 (o prueba 200)" />
-                </div>
-                <div>
-                  <label for="simAssistsInput" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">4. Asistencias</label>
-                  <input type="number" id="simAssistsInput" class="sim-number-input tabular" min="0" max="99999" value="4" placeholder="Ej: 4" />
-                </div>
-              </div>
               <div>
-                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-                  <label for="simBaseRange" style="font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;">5. Tu valor actual en Transfermarkt</label>
-                  <strong id="simBaseLabel" class="tabular" style="color:#78d2c9;font-size:17px;">€35,0M</strong>
+                <span style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:8px;">1. Filtra por equipo del Campeonato Nacional</span>
+                <div class="chile-filter-pills" id="chileClubFilters" role="group" aria-label="Filtrar jugadores por club chileno">
+                  <button type="button" class="chile-pill-btn active" data-cl-filter="Todos">Todos</button>
+                  <button type="button" class="chile-pill-btn" data-cl-filter="Colo-Colo">Colo-Colo</button>
+                  <button type="button" class="chile-pill-btn" data-cl-filter="Universidad de Chile">U. de Chile</button>
+                  <button type="button" class="chile-pill-btn" data-cl-filter="Universidad Católica">U. Católica</button>
+                  <button type="button" class="chile-pill-btn" data-cl-filter="Otros">Otros clubes</button>
+                  <button type="button" class="chile-pill-btn" data-cl-filter="Custom">+ Otro jugador</button>
                 </div>
-                <input type="range" id="simBaseRange" class="sim-range" min="1" max="150" step="1" value="35" />
+              </div>
+
+              <div id="chileSelectWrap">
+                <label for="chilePlayerSelect" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">2. Jugador de la Liga Chilena (tasación Transfermarkt)</label>
+                <select id="chilePlayerSelect" class="sim-select"></select>
+              </div>
+
+              <div id="chileCustomWrap" class="chile-custom-box">
+                <div>
+                  <label for="chileCustomName" style="display:block;font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#cfd6dc;margin-bottom:4px;">Nombre y club en Chile</label>
+                  <input type="text" id="chileCustomName" class="sim-number-input" value="Jugador Liga Chilena" placeholder="Ej: Darío Osorio / Club" />
+                </div>
+                <div>
+                  <label for="chileCustomVal" style="display:block;font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#cfd6dc;margin-bottom:4px;">Valor Transfermarkt (€M)</label>
+                  <input type="number" id="chileCustomVal" class="sim-number-input tabular" min="0.1" max="50" step="0.1" value="2.5" />
+                </div>
+              </div>
+
+              <div class="chile-player-badge-card" id="chilePlayerSummary"></div>
+
+              <div>
+                <label for="premierBuyerSelect" style="display:block;font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#cfd6dc;margin-bottom:6px;">3. Club comprador en la Premier League</label>
+                <select id="premierBuyerSelect" class="sim-select"></select>
               </div>
             </div>
+
             <div>
               <div class="sim-readouts">
                 <div class="sim-stat-box">
-                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Valor con Inflación BCE (+2,14%)</span>
-                  <div class="sim-stat-val tabular" id="simBceVal" style="color:#78d2c9;">€35,7M</div>
+                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Valor Real Transfermarkt</span>
+                  <div class="sim-stat-val tabular" id="clTmVal" style="color:#78d2c9;">€3,5M</div>
+                  <div style="font-family:var(--font-sans);font-size:11px;color:#9aa5ae;margin-top:4px;" id="clBceSub">Con inflación BCE (+2,14%): €3,6M</div>
                 </div>
                 <div class="sim-stat-box">
-                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Lo que pagarían por ti en Premier</span>
-                  <div class="sim-stat-val tabular" id="simPaidVal">€51,3M</div>
+                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Escenario Base (Pond. Club)</span>
+                  <div class="sim-stat-val tabular" id="clWeightedVal">€4,9M</div>
+                  <div style="font-family:var(--font-sans);font-size:11px;color:#ffadad;margin-top:4px;" id="clWeightedSub">+€1,4M de sobreprecio</div>
                 </div>
                 <div class="sim-stat-box">
-                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Tu «Impuesto Premier» Neto</span>
-                  <div class="sim-stat-val tabular" id="simTaxVal" style="color:#ff8080;">+€16,3M</div>
+                  <span style="font-family:var(--font-sans);font-size:10.5px;font-weight:700;text-transform:uppercase;color:#a8b2ba;">Escenario Promedio Operación</span>
+                  <div class="sim-stat-val tabular" id="clAvgDealVal" style="color:#ff8080;">€9,9M</div>
+                  <div style="font-family:var(--font-sans);font-size:11px;color:#ffadad;margin-top:4px;" id="clAvgDealSub">+182,2% recargo prom.</div>
                 </div>
               </div>
-              <div class="sim-note" id="simDealNote" aria-live="polite"></div>
+
+              <div class="chile-bar-viz" id="chileBarViz"></div>
+              <div class="sim-note" id="chilePrecedentNote" aria-live="polite"></div>
             </div>
           </div>
+        </div>
+
+        <div class="section-header-editorial" style="margin-top:48px;">
+          <span class="kicker-label">BASE COMPLETA DE DATOS Y NOTA METODOLÓGICA</span>
+          <h3 class="section-title" style="font-size:clamp(22px, 2.8vw, 30px);">Tabla auditada de los 20 clubes compradores (2005–2026)</h3>
+          <p class="section-standfirst">
+            Para cada una de las 997 operaciones de compra se calculó el sobreprecio neto (Valor pagado − Valor estimado en Transfermarkt), el recargo porcentual individual y el sobrecosto ponderado agregado por institución.
+          </p>
         </div>
 
         <div class="table-toolbar">
@@ -531,18 +819,8 @@
           </table>
         </div>
 
-        <!-- Conclusión Editorial -->
-        <div class="conclusion-box" id="cierre">
-          <span class="kicker-label">CONCLUSIÓN DE LA INVESTIGACIÓN</span>
-          <h3 style="font-family:var(--font-serif);font-size:28px;margin:6px 0 12px;color:var(--ink-primary);">El impuesto de la supervivencia</h3>
-          <p style="font-family:var(--font-serif);font-size:18px;line-height:1.68;color:var(--ink-body);margin:0;">
-            El fútbol inglés no solo compra talento: financia, con su propio superávit televisivo, la inflación de todo el mercado europeo. Tanto las potencias del <em>Big Six</em> como los clubes de mitad de tabla asumen una prima estructural cercana al 30% por encima del valor real de mercado para sostener su competitividad o evitar el abismo económico del descenso.
-          </p>
-          <div class="share-row" aria-label="Compartir este reportaje">
-            <a id="shareWhatsapp" class="share-btn primary" target="_blank" rel="noopener noreferrer" href="#">Compartir en WhatsApp</a>
-            <a id="shareX" class="share-btn" target="_blank" rel="noopener noreferrer" href="#">Compartir en X</a>
-            <button type="button" id="copyLinkBtn" class="share-btn"><span id="copyLinkLabel">Copiar enlace</span></button>
-          </div>
+        <div class="method-note">
+          <strong>Nota metodológica sobre el <em>Big Six</em> y Tottenham Hotspur:</strong> Esta investigación integra cuatro bases de datos independientes: (1) la auditoría de 997 traspasos de compra de Transfermarkt (<code>Transfers_cleaned2.csv</code>, 20 clubes compradores), (2) las 258 mediciones mensuales de inflación HICP del Banco Central Europeo, (3) la serie de valoración patrimonial de Forbes/Deloitte (2005–2025, 21 clubes) y (4) la tabla histórica de puntajes de la Premier League (2005–2025, 44 clubes). <strong>Tottenham Hotspur</strong> figura íntegramente en la evolución patrimonial (pasando de €104,5M en 2005 a €672,6M en 2025), en el ranking histórico de puntajes (6° lugar con 1.288 puntos en 20 temporadas y 0 títulos) y como club vendedor en 8 operaciones de la base de transferencias; sin embargo, no integró el recorte original de 20 clubes compradores de <code>Transfers_cleaned2.csv</code>, por lo que sus compras no se imputan ni estiman artificialmente en la tabla superior.
         </div>
       </div>
     </section>
