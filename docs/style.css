@@ -1341,6 +1341,40 @@ button {
   color: #ffffff;
 }
 
+.chile-pill-btn.gold {
+  border-color: rgba(212, 162, 54, 0.55);
+  color: #f4d27a;
+}
+
+.chile-pill-btn.gold:hover {
+  border-color: #f4d27a;
+  color: #ffffff;
+}
+
+.chile-pill-btn.gold.active {
+  background: #b88418;
+  border-color: #f4d27a;
+  color: #ffffff;
+}
+
+.chile-peak-alert {
+  display: none;
+  padding: 10px 13px;
+  background: rgba(196, 127, 23, 0.16);
+  border: 1px solid rgba(244, 210, 122, 0.45);
+  border-left: 3px solid #f4d27a;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #f8e4a8;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.chile-peak-alert.visible {
+  display: block;
+}
+
 .chile-player-badge-card {
   display: flex;
   flex-wrap: wrap;
@@ -1351,6 +1385,14 @@ button {
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-left: 3px solid #78d2c9;
+}
+
+.chile-player-badge-card.is-peak {
+  border-left-color: #f4d27a;
+}
+
+.svg-chart-wrap g[data-tip]:hover .row-hover-bg {
+  fill: rgba(17, 20, 23, 0.045);
 }
 
 .chile-bar-viz {
@@ -1401,7 +1443,23 @@ button {
 
 .chile-custom-box.visible {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 520px) {
+  .chile-custom-box.visible {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.prose p,
+.hero-deck,
+.section-standfirst,
+.bridge-quote,
+.closing-box p,
+.bigsix-intro-prose p {
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .closing-synthesis-section {

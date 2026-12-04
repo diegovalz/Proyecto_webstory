@@ -237,24 +237,38 @@
   };
 
   const CHILE_PLAYERS = [
-    { id: "cepeda",      name: "Lucas Cepeda",         club: "Colo-Colo",             group: "Colo-Colo",             pos: "Extremo izquierdo",   age: 23, tm: 3.5 },
-    { id: "assadi",      name: "Lucas Assadi",         club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Mediapunta / Extremo",age: 22, tm: 3.0 },
-    { id: "vpizarro",    name: "Vicente Pizarro",      club: "Colo-Colo",             group: "Colo-Colo",             pos: "Mediocentro",         age: 23, tm: 3.0 },
-    { id: "hormazabal",  name: "Fabián Hormazábal",    club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Lateral derecho",     age: 29, tm: 2.5 },
-    { id: "giani",       name: "Justo Giani",          club: "Universidad Católica",  group: "Universidad Católica",  pos: "Mediapunta",          age: 26, tm: 2.5 },
-    { id: "altamirano",  name: "Javier Altamirano",    club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Volante ofensivo",    age: 26, tm: 2.3 },
-    { id: "mromero",     name: "Maximiliano Romero",   club: "Colo-Colo",             group: "Colo-Colo",             pos: "Delantero centro",    age: 27, tm: 2.2 },
-    { id: "dgonzalez",   name: "Daniel González",      club: "Universidad Católica",  group: "Universidad Católica",  pos: "Defensa central",     age: 24, tm: 1.8 },
-    { id: "fcalderon",   name: "Franco Calderón",      club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Defensa central",     age: 27, tm: 1.8 },
-    { id: "mmorales",    name: "Marcelo Morales",      club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Lateral izquierdo",   age: 22, tm: 1.8 },
-    { id: "saldivia",    name: "Alan Saldivia",        club: "Colo-Colo",             group: "Colo-Colo",             pos: "Defensa central",     age: 23, tm: 1.8 },
-    { id: "mguerrero",   name: "Maximiliano Guerrero", club: "Universidad de Chile",  group: "Universidad de Chile",  pos: "Extremo derecho",     age: 26, tm: 1.5 },
-    { id: "vmendez",     name: "Víctor Méndez",        club: "Colo-Colo",             group: "Colo-Colo",             pos: "Mediocentro",         age: 26, tm: 1.2 },
-    { id: "cmontes",     name: "Clemente Montes",      club: "Universidad Católica",  group: "Universidad Católica",  pos: "Extremo",             age: 24, tm: 1.2 },
-    { id: "bcabrera",    name: "Bruno Cabrera",        club: "Coquimbo Unido",        group: "Otros",                 pos: "Defensa central",     age: 28, tm: 1.2 },
-    { id: "bchandia",    name: "Benjamín Chandía",     club: "Coquimbo Unido",        group: "Otros",                 pos: "Extremo izquierdo",   age: 23, tm: 1.0 },
-    { id: "jabrigo",     name: "Joe Abrigo",           club: "Palestino",             group: "Otros",                 pos: "Volante ofensivo",    age: 30, tm: 0.9 },
-    { id: "zampedri",    name: "Fernando Zampedri",    club: "Universidad Católica",  group: "Universidad Católica",  pos: "Delantero centro",    age: 38, tm: 0.8 }
+    // ★ GENERACIÓN DORADA DE CHILE (PEAK HISTÓRICO TRANSFERMARKT — NO VALOR ACTUAL)
+    { id: "alexis_peak",    name: "Alexis Sánchez",       club: "Arsenal / Man Utd (Peak 2018)",      group: "Generación Dorada",     pos: "Delantero / Extremo", age: 29, tm: 70.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (mayo 2018)" },
+    { id: "vidal_peak",     name: "Arturo Vidal",         club: "Juventus / Bayern (Peak 2014–16)",   group: "Generación Dorada",     pos: "Mediocentro",         age: 27, tm: 45.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2014–2016)" },
+    { id: "aranguiz_peak",  name: "Charles Aránguiz",     club: "Bayer Leverkusen (Peak 2019)",       group: "Generación Dorada",     pos: "Mediocentro",         age: 30, tm: 15.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2019)" },
+    { id: "bravo_peak",     name: "Claudio Bravo",        club: "FC Barcelona (Peak 2015)",           group: "Generación Dorada",     pos: "Arquero",             age: 32, tm: 15.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2015)" },
+    { id: "medel_peak",     name: "Gary Medel",           club: "Cardiff / Inter (Peak 2014)",        group: "Generación Dorada",     pos: "Defensa / Pivote",    age: 27, tm: 14.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2014)" },
+    { id: "isla_peak",      name: "Mauricio Isla",        club: "Udinese / Juventus (Peak 2012)",     group: "Generación Dorada",     pos: "Lateral derecho",     age: 24, tm: 14.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2012)" },
+    { id: "vargas_peak",    name: "Eduardo Vargas",       club: "Napoli / Valencia (Peak 2014)",      group: "Generación Dorada",     pos: "Delantero centro",    age: 24, tm: 12.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2014)" },
+    { id: "matias_peak",    name: "Matías Fernández",     club: "Villarreal CF (Peak 2008)",          group: "Generación Dorada",     pos: "Mediapunta",          age: 22, tm: 11.0, isPeak: true, peakNote: "Peak histórico Transfermarkt (2008)" },
+    { id: "valdivia_peak",  name: "Jorge Valdivia",       club: "Palmeiras (Peak 2010)",              group: "Generación Dorada",     pos: "Mediapunta",          age: 26, tm: 6.0,  isPeak: true, peakNote: "Peak histórico Transfermarkt (2010)" },
+    { id: "mdiaz_peak",     name: "Marcelo Díaz",         club: "Hamburgo / Celta (Peak 2015)",       group: "Generación Dorada",     pos: "Pivote",              age: 28, tm: 4.5,  isPeak: true, peakNote: "Peak histórico Transfermarkt (2015)" },
+    { id: "bose_peak",      name: "Jean Beausejour",      club: "Wigan Athletic (Peak 2012)",         group: "Generación Dorada",     pos: "Lateral izquierdo",   age: 28, tm: 4.0,  isPeak: true, peakNote: "Peak histórico Transfermarkt (2012)" },
+
+    // LIGA DE PRIMERA DE CHILE (TASACIÓN VIGENTE TRANSFERMARKT)
+    { id: "cepeda",         name: "Lucas Cepeda",         club: "Colo-Colo",                          group: "Colo-Colo",             pos: "Extremo izquierdo",   age: 23, tm: 3.5 },
+    { id: "assadi",         name: "Lucas Assadi",         club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Mediapunta / Extremo",age: 22, tm: 3.0 },
+    { id: "vpizarro",       name: "Vicente Pizarro",      club: "Colo-Colo",                          group: "Colo-Colo",             pos: "Mediocentro",         age: 23, tm: 3.0 },
+    { id: "hormazabal",     name: "Fabián Hormazábal",    club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Lateral derecho",     age: 29, tm: 2.5 },
+    { id: "giani",          name: "Justo Giani",          club: "Universidad Católica",               group: "Universidad Católica",  pos: "Mediapunta",          age: 26, tm: 2.5 },
+    { id: "altamirano",     name: "Javier Altamirano",    club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Volante ofensivo",    age: 26, tm: 2.3 },
+    { id: "mromero",        name: "Maximiliano Romero",   club: "Colo-Colo",                          group: "Colo-Colo",             pos: "Delantero centro",    age: 27, tm: 2.2 },
+    { id: "dgonzalez",      name: "Daniel González",      club: "Universidad Católica",               group: "Universidad Católica",  pos: "Defensa central",     age: 24, tm: 1.8 },
+    { id: "fcalderon",      name: "Franco Calderón",      club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Defensa central",     age: 27, tm: 1.8 },
+    { id: "mmorales",       name: "Marcelo Morales",      club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Lateral izquierdo",   age: 22, tm: 1.8 },
+    { id: "saldivia",       name: "Alan Saldivia",        club: "Colo-Colo",                          group: "Colo-Colo",             pos: "Defensa central",     age: 23, tm: 1.8 },
+    { id: "mguerrero",      name: "Maximiliano Guerrero", club: "Universidad de Chile",               group: "Universidad de Chile",  pos: "Extremo derecho",     age: 26, tm: 1.5 },
+    { id: "vmendez",        name: "Víctor Méndez",        club: "Colo-Colo",                          group: "Colo-Colo",             pos: "Mediocentro",         age: 26, tm: 1.2 },
+    { id: "cmontes",        name: "Clemente Montes",      club: "Universidad Católica",               group: "Universidad Católica",  pos: "Extremo",             age: 24, tm: 1.2 },
+    { id: "bcabrera",       name: "Bruno Cabrera",        club: "Coquimbo Unido",                     group: "Otros",                 pos: "Defensa central",     age: 28, tm: 1.2 },
+    { id: "bchandia",       name: "Benjamín Chandía",     club: "Coquimbo Unido",                     group: "Otros",                 pos: "Extremo izquierdo",   age: 23, tm: 1.0 },
+    { id: "jabrigo",        name: "Joe Abrigo",           club: "Palestino",                          group: "Otros",                 pos: "Volante ofensivo",    age: 30, tm: 0.9 },
+    { id: "zampedri",       name: "Fernando Zampedri",    club: "Universidad Católica",               group: "Universidad Católica",  pos: "Delantero centro",    age: 38, tm: 0.8 }
   ];
 
   const SA_PRECEDENTS = [
@@ -418,7 +432,7 @@
       const xPaid = pL + (c.paid / nMax) * pW;
       out.push(
         '<g data-tip="' + i + '" style="cursor:pointer;">' +
-        '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
+        '<rect class="row-hover-bg" x="0" y="' + (pT + i * step) + '" width="' + W + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
         '<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#f0ece3"/>' +
         '<text x="' + (pL - 12) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
         '<line x1="' + xEst.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + xPaid.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#c82829" stroke-width="4.5" stroke-opacity="0.45" stroke-linecap="round"/>' +
@@ -455,20 +469,24 @@
         '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;border-radius:50%;"></span> Borde verde: Resto de la liga («Impuesto de supervivencia»)</span>' +
         '<span class="legend-item" style="color:var(--ink-muted);">Pasa el cursor sobre cada escudo para ver el club y sus métricas</span>';
     }
-    const W = 900, H = 490, pL = 72, pR = 38, pT = 32, pB = 48, pW = W - pL - pR, pH = H - pT - pB;
-    const maxX = 3200, maxY = 300;
+    const W = 900, H = 505, pL = 76, pR = 38, pT = 36, pB = 58, pW = W - pL - pR, pH = H - pT - pB;
+    const maxX = 3200, maxY = 315;
     const xS = function (v) { return pL + (v / maxX) * pW; };
     const yS = function (v) { return pT + pH - (v / maxY) * pH; };
     const avgPaid = 992.1, avgRec = 117.4;
     const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Matriz de dispersión con escudos de clubes: Gasto Total vs Recargo Porcentual Promedio">'];
     for (let gx = 0; gx <= 4; gx++) {
       const vx = gx * 800, x = xS(vx);
-      out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vx + 'M</text>');
+      out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 26) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vx + 'M</text>');
     }
     for (let gy = 0; gy <= 5; gy++) {
       const vy = gy * 60, y = yS(vy);
       out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/><text x="' + (pL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vy + '%</text>');
     }
+    out.push(
+      '<text x="' + (pL + pW / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#5c646c" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">GASTO TOTAL DESEMBOLSADO EN FICHAJES (€M) →</text>' +
+      '<text x="16" y="' + (pT + pH / 2).toFixed(1) + '" text-anchor="middle" fill="#5c646c" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" transform="rotate(-90 16 ' + (pT + pH / 2).toFixed(1) + ')">RECARGO PROMEDIO POR OPERACIÓN (%) →</text>'
+    );
     const qX = xS(avgPaid), qY = yS(avgRec);
     out.push(
       '<line x1="' + qX.toFixed(1) + '" y1="' + pT + '" x2="' + qX.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#878f97" stroke-dasharray="5 4" stroke-width="1.3"/>' +
@@ -520,6 +538,7 @@
       const imgY = (cy - r * 0.75).toFixed(1);
       const badgeUrl = "https://resources.premierleague.com/premierleague/badges/70/" + badge.code + ".png";
       const lblW = Math.max(66, c.club.length * 7.4 + 16);
+      const pillX = Math.max(pL, Math.min(W - pR - lblW, cx - lblW / 2));
       const lblY = cy - r - 24 < pT ? cy + r + 6 : cy - r - 24;
       out.push(
         '<g class="scatter-club-node" data-tip="' + i + '" data-pill-id="scatterPill' + i + '" style="cursor:pointer;">' +
@@ -529,8 +548,8 @@
       );
       pillsOut.push(
         '<g id="scatterPill' + i + '" class="scatter-hover-pill" style="display:none;pointer-events:none;">' +
-          '<rect x="' + (cx - lblW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
-          '<text x="' + cx.toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + c.club + '</text>' +
+          '<rect x="' + pillX.toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
+          '<text x="' + (pillX + lblW / 2).toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + c.club + '</text>' +
         '</g>'
       );
     });
@@ -599,7 +618,7 @@
       const col = val >= avgVal ? "#c82829" : "#1b6b63";
       out.push(
         '<g data-tip="' + i + '" style="cursor:pointer;">' +
-        '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
+        '<rect class="row-hover-bg" x="0" y="' + (pT + i * step) + '" width="' + W + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
         '<text x="' + (pL - 10) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">' + c.club + '</text>' +
         '<rect x="' + pL + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bH.toFixed(1) + '" rx="2" fill="' + col + '"/>' +
         '<text x="' + (pL + bw + 6).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#262b30" font-size="10.5" font-weight="600" font-family="JetBrains Mono, monospace">' +
@@ -646,19 +665,23 @@
         const cd = CLUB_DATA.find(function (c) { return c.club === p.club; });
         if (cd) joined.push({ p: p, c: cd });
       });
-      const W = 900, H = 460, pL = 74, pR = 40, pT = 30, pB = 50, pW = W - pL - pR, pH = H - pT - pB;
+      const W = 900, H = 475, pL = 78, pR = 40, pT = 32, pB = 60, pW = W - pL - pR, pH = H - pT - pB;
       const maxX = 1650, maxY = 900;
       const xS = function (v) { return pL + (v / maxX) * pW; };
       const yS = function (v) { return pT + pH - (v / maxY) * pH; };
       const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Eficiencia deportiva: Puntos acumulados vs Sobreprecio pagado">'];
       for (let gx = 0; gx <= 4; gx++) {
         const vx = gx * 400, x = xS(vx);
-        out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 16) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vx + ' pts</text>');
+        out.push('<line x1="' + x.toFixed(1) + '" y1="' + pT + '" x2="' + x.toFixed(1) + '" y2="' + (H - pB) + '" stroke="#e4dfd4"/><text x="' + x.toFixed(1) + '" y="' + (H - 28) + '" text-anchor="middle" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">' + vx + ' pts</text>');
       }
       for (let gy = 0; gy <= 4; gy++) {
         const vy = gy * 225, y = yS(vy);
         out.push('<line x1="' + pL + '" y1="' + y.toFixed(1) + '" x2="' + (W - pR) + '" y2="' + y.toFixed(1) + '" stroke="#e4dfd4"/><text x="' + (pL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-family="JetBrains Mono, monospace">€' + vy + 'M</text>');
       }
+      out.push(
+        '<text x="' + (pL + pW / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" fill="#5c646c" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">PUNTOS ACUMULADOS EN PREMIER LEAGUE (2005–2025) →</text>' +
+        '<text x="16" y="' + (pT + pH / 2).toFixed(1) + '" text-anchor="middle" fill="#5c646c" font-size="10.5" font-weight="700" font-family="Inter, sans-serif" transform="rotate(-90 16 ' + (pT + pH / 2).toFixed(1) + ')">SOBREPRECIO ACUMULADO (€M) →</text>'
+      );
       out.push(
         '<text x="' + (W - pR - 6) + '" y="' + (pT + 14) + '" text-anchor="end" fill="#c82829" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">ALTO PUNTAJE PERO SOBREPRECIO EXTREMO (CHELSEA / MAN UTD / MAN CITY)</text>' +
         '<text x="' + (W - pR - 6) + '" y="' + (H - pB - 10) + '" text-anchor="end" fill="#1b6b63" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">MAYOR EFICIENCIA: PUNTOS DE ÉLITE CON MENOR SOBREPRECIO (LIVERPOOL / ARSENAL)</text>'
@@ -694,6 +717,7 @@
         const imgSize = (r * 1.5).toFixed(1);
         const badgeUrl = "https://resources.premierleague.com/premierleague/badges/70/" + badge.code + ".png";
         const lblW = Math.max(66, p.club.length * 7.4 + 16);
+        const pillX = Math.max(pL, Math.min(W - pR - lblW, cx - lblW / 2));
         const lblY = cy - r - 24 < pT ? cy + r + 6 : cy - r - 24;
         out.push(
           '<g class="pts-eff-node" data-tip="' + i + '" data-pill-id="ptsEffPill' + i + '" style="cursor:pointer;">' +
@@ -703,8 +727,8 @@
         );
         pillsOut.push(
           '<g id="ptsEffPill' + i + '" class="pts-hover-pill" style="display:none;pointer-events:none;">' +
-            '<rect x="' + (cx - lblW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
-            '<text x="' + cx.toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + p.club + '</text>' +
+            '<rect x="' + pillX.toFixed(1) + '" y="' + lblY.toFixed(1) + '" width="' + lblW.toFixed(1) + '" height="19" rx="4" fill="#111417" stroke="' + col + '" stroke-width="1.2"/>' +
+            '<text x="' + (pillX + lblW / 2).toFixed(1) + '" y="' + (lblY + 13).toFixed(1) + '" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="Inter, sans-serif">' + p.club + '</text>' +
           '</g>'
         );
       });
@@ -743,12 +767,12 @@
     // Default view: Points & Titles Top 20 horizontal bars
     if (leg) {
       leg.innerHTML =
-        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Big Six (incluye Tottenham Hotspur en el 6° lugar)</span>' +
+        '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;"></span> Big Six</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Resto de la tabla histórica</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:#c47f17;border-radius:50%;"></span> Títulos Premier League ganados en el período</span>';
     }
     const maxPts = 1650;
-    const W = 900, H = 590, pL = 156, pR = 148, pT = 22, pB = 38, pW = W - pL - pR;
+    const W = 900, H = 590, pL = 156, pR = 160, pT = 22, pB = 38, pW = W - pL - pR;
     const step = (H - pT - pB) / POINTS_DATA.length, bH = step * 0.66;
     const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Tabla histórica de puntos acumulados en la Premier League (2005–2025)">'];
     for (let t = 0; t <= 4; t++) {
@@ -763,14 +787,13 @@
       const bw = Math.max(4, (p.pts / maxPts) * pW);
       const y = pT + i * step + (step - bH) / 2;
       const col = bigSix.has(p.club) ? "#c82829" : "#1b6b63";
-      const trophyText = p.titles > 0 ? '  ★ ' + p.titles + (p.titles === 1 ? ' título' : ' títulos') : '';
+      const trophySpan = p.titles > 0 ? '<tspan fill="#c47f17" font-family="Inter, sans-serif" font-size="10.5">  ·  ★ ' + p.titles + (p.titles === 1 ? ' título' : ' títulos') + '</tspan>' : '';
       out.push(
         '<g data-tip="' + i + '" style="cursor:pointer;">' +
-        '<rect x="' + pL + '" y="' + (pT + i * step) + '" width="' + (pW + pR) + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
+        '<rect class="row-hover-bg" x="0" y="' + (pT + i * step) + '" width="' + W + '" height="' + step.toFixed(1) + '" fill="transparent"/>' +
         '<text x="' + (pL - 12) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" text-anchor="end" fill="#111417" font-size="12" font-weight="' + (bigSix.has(p.club) ? '700' : '500') + '" font-family="Inter, sans-serif">' + p.rank + '. ' + p.full + '</text>' +
         '<rect x="' + pL + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bH.toFixed(1) + '" rx="2" fill="' + col + '"/>' +
-        '<text x="' + (pL + bw + 8).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#111417" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">' + p.pts.toLocaleString("es-CL") + ' pts</text>' +
-        (trophyText ? '<text x="' + (pL + bw + 72).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#c47f17" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">' + trophyText + '</text>' : '') +
+        '<text x="' + (pL + bw + 8).toFixed(1) + '" y="' + (y + bH / 2 + 4).toFixed(1) + '" fill="#111417" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">' + p.pts.toLocaleString("es-CL") + ' pts' + trophySpan + '</text>' +
         '</g>'
       );
     });
@@ -1125,27 +1148,33 @@
       }
     });
     items.sort(function (a, b) { return b.v1 - a.v1; });
-    const W = 900, H = Math.max(430, 80 + items.length * 26), pL = 210, pR = 250, pT = 38, pB = 34, pH = H - pT - pB;
+    const W = 900, baseH = Math.max(430, 80 + items.length * 24), pL = 220, pR = 260, pT = 38, pB = 34, pH = baseH - pT - pB;
     const maxV = Math.max(1000, (items[0] ? items[0].v1 : 3200) * 1.06);
     const yS = function (v) { return pT + pH - (v / maxV) * pH; };
     const x0 = pL, x1 = W - pR;
 
-    // Anti-collision label y-positions on left & right axes
+    // Anti-collision label y-positions on left & right axes + dynamic SVG height to avoid clipping
     const rPos = items.map(function (it) { return yS(it.v1); });
     for (let i = 1; i < rPos.length; i++) {
       if (rPos[i] < rPos[i - 1] + 18) rPos[i] = rPos[i - 1] + 18;
     }
     const lSorted = items.map(function (it, i) { return { i: i, y: yS(it.v0) }; }).sort(function (a, b) { return a.y - b.y; });
     for (let i = 1; i < lSorted.length; i++) {
-      if (lSorted[i].y < lSorted[i - 1].y + 17) lSorted[i].y = lSorted[i - 1].y + 17;
+      if (lSorted[i].y < lSorted[i - 1].y + 18) lSorted[i].y = lSorted[i - 1].y + 18;
     }
     const lPos = {};
-    lSorted.forEach(function (o) { lPos[o.i] = o.y; });
+    let maxLblY = baseH - pB;
+    lSorted.forEach(function (o) {
+      lPos[o.i] = o.y;
+      if (o.y > maxLblY) maxLblY = o.y;
+    });
+    rPos.forEach(function (ry) { if (ry > maxLblY) maxLblY = ry; });
+    const H = Math.max(baseH, Math.ceil(maxLblY + 28));
 
     const out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de pendiente 2005 vs 2025: Salto patrimonial por club">'];
     out.push(
-      '<line x1="' + x0 + '" y1="' + pT + '" x2="' + x0 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
-      '<line x1="' + x1 + '" y1="' + pT + '" x2="' + x1 + '" y2="' + (H - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
+      '<line x1="' + x0 + '" y1="' + pT + '" x2="' + x0 + '" y2="' + (baseH - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
+      '<line x1="' + x1 + '" y1="' + pT + '" x2="' + x1 + '" y2="' + (baseH - pB) + '" stroke="#b8b2a6" stroke-width="1.5"/>' +
       '<text x="' + x0 + '" y="' + (pT - 14) + '" text-anchor="middle" fill="#1b6b63" font-size="11" font-weight="700" font-family="Inter, sans-serif">INICIO SERIE (2005)</text>' +
       '<text x="' + x1 + '" y="' + (pT - 14) + '" text-anchor="middle" fill="#c82829" font-size="11" font-weight="700" font-family="Inter, sans-serif">CIERRE SERIE (2025)</text>'
     );
@@ -1155,10 +1184,12 @@
       out.push(
         '<g data-tip="' + i + '" style="cursor:pointer;">' +
         '<line x1="' + x0 + '" y1="' + py0.toFixed(1) + '" x2="' + x1 + '" y2="' + py1.toFixed(1) + '" stroke="' + it.col + '" stroke-width="2.6"/>' +
+        (Math.abs(ly - py0) > 4 ? '<line x1="' + (x0 - 4) + '" y1="' + py0.toFixed(1) + '" x2="' + (x0 - 10) + '" y2="' + ly.toFixed(1) + '" stroke="' + it.col + '" stroke-opacity="0.45" stroke-width="1"/>' : '') +
+        (Math.abs(ry - py1) > 4 ? '<line x1="' + (x1 + 4) + '" y1="' + py1.toFixed(1) + '" x2="' + (x1 + 10) + '" y2="' + ry.toFixed(1) + '" stroke="' + it.col + '" stroke-opacity="0.45" stroke-width="1"/>' : '') +
         '<circle cx="' + x0 + '" cy="' + py0.toFixed(1) + '" r="4.5" fill="' + it.col + '"/>' +
         '<circle cx="' + x1 + '" cy="' + py1.toFixed(1) + '" r="5" fill="' + it.col + '" stroke="#ffffff" stroke-width="1.2"/>' +
-        '<text x="' + (x0 - 12) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">' + it.club + ' · ' + fmtM(it.v0) + '</text>' +
-        '<text x="' + (x1 + 12) + '" y="' + (ry + 4).toFixed(1) + '" fill="#111417" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">' + it.club + ': ' + fmtM(it.v1) + ' (' + (it.pct >= 0 ? '+' : '') + Math.round(it.pct) + '%)</text>' +
+        '<text x="' + (x0 - 13) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="end" fill="#5c646c" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">' + it.club + ' · ' + fmtM(it.v0) + '</text>' +
+        '<text x="' + (x1 + 13) + '" y="' + (ry + 4).toFixed(1) + '" fill="#111417" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">' + it.club + ': ' + fmtM(it.v1) + ' (' + (it.pct >= 0 ? '+' : '') + Math.round(it.pct) + '%)</text>' +
         '</g>'
       );
     });
@@ -1348,13 +1379,14 @@
         return p.group === clFilterMode;
       });
       clSelect.innerHTML = list.map(function (p) {
-        return '<option value="' + p.id + '">' + p.name + ' (' + p.club + ') — ' + fmtM(p.tm) + '</option>';
+        const tag = p.isPeak ? "★ " : "";
+        return '<option value="' + p.id + '">' + tag + p.name + ' (' + p.club + ') — ' + fmtM(p.tm) + '</option>';
       }).join("");
     }
 
     function pickBestPrecedent(tmVal, buyerClub) {
       const sameClub = SA_PRECEDENTS.find(function (pr) { return pr.buyer === buyerClub; });
-      if (sameClub) return sameClub;
+      if (sameClub && Math.abs(sameClub.est - tmVal) <= 15) return sameClub;
       return SA_PRECEDENTS.slice().sort(function (a, b) {
         return Math.abs(a.est - tmVal) - Math.abs(b.est - tmVal);
       })[0];
@@ -1362,7 +1394,7 @@
 
     function updateChileScouter() {
       const isCustom = clFilterMode === "Custom";
-      let playerName, playerClub, playerPos, playerAge, tmVal;
+      let playerName, playerClub, playerPos, playerAge, tmVal, isPeak = false, peakNote = "";
 
       if (isCustom) {
         playerName = (clCustomName && clCustomName.value.trim()) ? clCustomName.value.trim() : "Jugador Liga Chilena";
@@ -1375,8 +1407,14 @@
         playerName = p.name;
         playerClub = p.club;
         playerPos = p.pos;
-        playerAge = p.age + " años";
+        playerAge = p.isPeak ? (p.age + " años en su peak") : (p.age + " años");
         tmVal = p.tm;
+        isPeak = Boolean(p.isPeak);
+        peakNote = p.peakNote || "";
+      }
+
+      if ($("chilePeakAlert")) {
+        $("chilePeakAlert").classList.toggle("visible", isPeak || clFilterMode === "Generación Dorada");
       }
 
       const club = CLUB_DATA.find(function (c) { return c.club === plBuyerSel.value; }) || CLUB_DATA[0];
@@ -1387,18 +1425,24 @@
       const avgDealOver = avgDealPrice - tmVal;
 
       if ($("chilePlayerSummary")) {
+        $("chilePlayerSummary").classList.toggle("is-peak", isPeak);
         $("chilePlayerSummary").innerHTML =
           '<div>' +
-            '<div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:#ffffff;">' + playerName + '</div>' +
+            '<div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:#ffffff;">' + (isPeak ? '★ ' : '') + playerName + '</div>' +
             '<div style="font-family:var(--font-sans);font-size:12px;color:#a8b2ba;">' + playerClub + ' · ' + playerPos + (playerAge ? ' · ' + playerAge : '') + '</div>' +
+            (isPeak ? '<div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:#f4d27a;margin-top:3px;">' + peakNote + ' (no valor actual)</div>' : '') +
           '</div>' +
           '<div style="text-align:right;">' +
-            '<div style="font-family:var(--font-sans);font-size:10px;text-transform:uppercase;color:#a8b2ba;">Tasación Transfermarkt</div>' +
-            '<div class="tabular" style="font-size:18px;font-weight:700;color:#78d2c9;">' + fmtM(tmVal) + '</div>' +
+            '<div style="font-family:var(--font-sans);font-size:10px;text-transform:uppercase;color:' + (isPeak ? '#f4d27a' : '#a8b2ba') + ';">' + (isPeak ? 'Peak Histórico TM' : 'Tasación Transfermarkt') + '</div>' +
+            '<div class="tabular" style="font-size:18px;font-weight:700;color:' + (isPeak ? '#f4d27a' : '#78d2c9') + ';">' + fmtM(tmVal) + '</div>' +
           '</div>';
       }
 
+      if ($("clTmLabel")) {
+        $("clTmLabel").textContent = isPeak ? "Peak Histórico Transfermarkt" : "Valor Real Transfermarkt";
+      }
       $("clTmVal").textContent = fmtM(tmVal);
+      $("clTmVal").style.color = isPeak ? "#f4d27a" : "#78d2c9";
       $("clBceSub").textContent = "Con inflación BCE (+2,14%): " + fmtM(bcePrice);
       $("clWeightedVal").textContent = fmtM(weightedPrice);
       $("clWeightedSub").textContent = "+" + fmtM(weightedOver) + " (+" + fmtP(club.weightedPct) + ")";
@@ -1412,11 +1456,12 @@
       const pctA = Math.max(12, Math.round((avgDealPrice / maxBar) * 100));
 
       if ($("chileBarViz")) {
+        const tmBarLabel = isPeak ? "Mejor valor histórico en Transfermarkt (Peak Generación Dorada)" : "Tasación actual en Transfermarkt (Chile)";
         $("chileBarViz").innerHTML =
           '<div style="font-family:var(--font-sans);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#a8b2ba;margin-bottom:10px;">Comparación visual del traspaso (' + playerName + ' → ' + club.club + ')</div>' +
           '<div class="chile-bar-row">' +
-            '<div class="chile-bar-label"><span>Tasación actual en Transfermarkt (Chile)</span><strong class="tabular" style="color:#78d2c9;">' + fmtM(tmVal) + '</strong></div>' +
-            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctTm + '%;background:#1b6b63;"></div></div>' +
+            '<div class="chile-bar-label"><span>' + tmBarLabel + '</span><strong class="tabular" style="color:' + (isPeak ? '#f4d27a' : '#78d2c9') + ';">' + fmtM(tmVal) + '</strong></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctTm + '%;background:' + (isPeak ? '#c47f17' : '#1b6b63') + ';"></div></div>' +
           '</div>' +
           '<div class="chile-bar-row">' +
             '<div class="chile-bar-label"><span>Si solo creciera según inflación BCE (+2,14%)</span><strong class="tabular" style="color:#b8d8d4;">' + fmtM(bcePrice) + '</strong></div>' +
@@ -1424,7 +1469,7 @@
           '</div>' +
           '<div class="chile-bar-row">' +
             '<div class="chile-bar-label"><span>Escenario base · Sobrecosto ponderado ' + club.club + ' (+' + fmtP(club.weightedPct) + ')</span><strong class="tabular" style="color:#ffffff;">' + fmtM(weightedPrice) + '</strong></div>' +
-            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctW + '%;background:#c47f17;"></div></div>' +
+            '<div class="chile-bar-track"><div class="chile-bar-fill" style="width:' + pctW + '%;background:#d97706;"></div></div>' +
           '</div>' +
           '<div class="chile-bar-row">' +
             '<div class="chile-bar-label"><span>Escenario promedio operación ' + club.club + ' (+' + fmtP(club.avgDef) + ')</span><strong class="tabular" style="color:#ff8080;">' + fmtM(avgDealPrice) + '</strong></div>' +
@@ -1433,10 +1478,15 @@
       }
 
       const prec = pickBestPrecedent(tmVal, club.club);
+      const coloMulti = (avgDealPrice / 16.8).toFixed(1).replace(".", ",");
       const palestinoPct = Math.round((avgDealPrice / 9.1) * 100);
-      const coloPct = Math.round((avgDealPrice / 16.8) * 100);
+      const scaleText = avgDealPrice >= 20
+        ? 'equivalente a <strong>' + coloMulti + ' planteles completos de Colo-Colo (€16,8M)</strong>.'
+        : 'equivalente al <strong>' + palestinoPct + '% del plantel completo de Palestino (€9,1M)</strong> o al <strong>' + Math.round((avgDealPrice / 16.8) * 100) + '% del plantel total de Colo-Colo (€16,8M)</strong>.';
+      const peakCaveat = isPeak ? ' <em>(Cálculo basado en su mejor cotización histórica en Transfermarkt, no en su valor vigente)</em>.' : '';
+
       $("chilePrecedentNote").innerHTML =
-        '<strong>Escala fútbol chileno:</strong> Si <strong>' + club.club + '</strong> aplicara su recargo promedio histórico (+' + fmtP(club.avgDef) + ') por <strong>' + playerName + '</strong>, el cheque alcanzaría <strong>' + fmtM(avgDealPrice) + '</strong> —equivalente al <strong>' + palestinoPct + '% del plantel completo de Palestino (€9,1M)</strong> o al <strong>' + coloPct + '% del plantel total de Colo-Colo (€16,8M)</strong>.<br>' +
+        '<strong>Escala fútbol chileno:</strong> Si <strong>' + club.club + '</strong> aplicara su recargo promedio histórico (+' + fmtP(club.avgDef) + ') por <strong>' + playerName + '</strong>, el cheque alcanzaría <strong>' + fmtM(avgDealPrice) + '</strong> —' + scaleText + peakCaveat + '<br>' +
         '<span style="display:inline-block;margin-top:6px;color:#a8b2ba;font-size:12.5px;"><strong>Precedente real en nuestra base (997 traspasos):</strong> Cuando el <strong>' + prec.buyer + '</strong> fichó desde América a <strong>' + prec.jugador + '</strong> (' + prec.orig + ', temp. ' + prec.temp + '), su tasación en Transfermarkt era de <strong>' + fmtM(prec.est) + '</strong>, pero terminó pagando <strong>' + fmtM(prec.paid) + '</strong> (<strong class="tabular" style="color:#ff8080;">+' + prec.def + '% de sobreprecio</strong>).</span>';
     }
 
