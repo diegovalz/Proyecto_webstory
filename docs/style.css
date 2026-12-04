@@ -1395,6 +1395,45 @@ button {
   fill: rgba(17, 20, 23, 0.045);
 }
 
+/* Altair / Vega-Lite Editorial Styling */
+.altair-chart-wrap {
+  width: 100%;
+  min-height: 360px;
+}
+
+.altair-chart-wrap .vega-embed {
+  width: 100%;
+  display: block;
+}
+
+.altair-chart-wrap svg.marks {
+  width: 100% !important;
+  height: auto !important;
+}
+
+#vg-tooltip-element.vg-tooltip {
+  background: rgba(17, 20, 23, 0.96) !important;
+  color: #f6f4ef !important;
+  border: none !important;
+  border-top: 3px solid var(--data-overpay) !important;
+  border-radius: 2px !important;
+  padding: 10px 13px !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25) !important;
+}
+
+#vg-tooltip-element.vg-tooltip table td.key {
+  color: #a8b2ba !important;
+  padding-right: 10px !important;
+}
+
+#vg-tooltip-element.vg-tooltip table td.value {
+  color: #ffffff !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+}
+
 .chile-bar-viz {
   margin-top: 14px;
   padding: 14px 16px;

@@ -904,13 +904,215 @@
     const wrap = $("chart02MonthlyWrap");
     const leg = $("chart02MonthlyLegend");
     if (!wrap) return;
-    const W = 900, H = 390, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
     if (leg) {
       leg.innerHTML =
         '<span class="legend-item"><span class="legend-swatch" style="background:#1b6b63;"></span> Serie mensual HICP Eurozona (258 meses, 2005–2026)</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:#111417;"></span> Meta de estabilidad BCE (2,0%)</span>' +
         '<span class="legend-item"><span class="legend-swatch" style="background:#c82829;border-radius:50%;"></span> Hitos inflacionarios / deflacionarios</span>';
     }
+
+    // Especificación nativa Altair / Vega-Lite 5.20.1 (equivalente a codigo_vis_01_inflacion_tapia.ipynb)
+    if (typeof window.vegaEmbed === "function") {
+      const hicpRows = HICP_MONTHLY.map(function (m) {
+        return {
+          fecha: m[0] + "-15",
+          periodo: m[0],
+          tasa_inflacion: m[1],
+          meta: 2.0
+        };
+      });
+
+      const peaksAbove = [
+        { fecha: "2008-07-15", tasa_inflacion: 4.1, label: "Crisis 2008 (4,1%)" },
+        { fecha: "2022-10-15", tasa_inflacion: 10.6, label: "Shock energético 2022 (10,6%)" }
+      ];
+      const troughsBelow = [
+        { fecha: "2009-07-15", tasa_inflacion: -0.7, label: "Deflación (-0,7%)" },
+        { fecha: "2015-01-15", tasa_inflacion: -0.6, label: "Deflación (-0,6%)" }
+      ];
+      const allMilestones = peaksAbove.concat(troughsBelow);
+
+      const altairSpec = {
+        $schema: "https://vega.github.io/schema/vega-lite/v5.20.1.json",
+        width: "container",
+        height: 360,
+        background: "#ffffff",
+        padding: { left: 6, right: 16, top: 14, bottom: 6 },
+        config: {
+          view: { stroke: null },
+          axis: {
+            labelFont: "JetBrains Mono, monospace",
+            labelFontSize: 11,
+            labelColor: "#5c646c",
+            titleFont: "Inter, sans-serif",
+            titleFontSize: 11,
+            titleFontWeight: 700,
+            titleColor: "#5c646c",
+            domain: false,
+            tickColor: "#c9c3b6"
+          }
+        },
+        data: { values: hicpRows },
+        layer: [
+          {
+            mark: { type: "area", color: "#1b6b63", opacity: 0.14, interpolate: "monotone" },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "tasa_inflacion", type: "quantitative", scale: { domain: [-1.4, 11.6] } },
+              y2: { datum: 0 }
+            }
+          },
+          {
+            mark: { type: "rule", color: "#b8b2a6", strokeWidth: 1 },
+            encoding: { y: { datum: 0 } }
+          },
+          {
+            mark: { type: "rule", color: "#111417", strokeDash: [6, 4], strokeWidth: 1.5 },
+            encoding: { y: { datum: 2.0 } }
+          },
+          {
+            data: { values: [{ fecha: "2005-05-15", y: 2.0, label: "META HISTÓRICA BCE: 2,0% (PROMEDIO 2005–2026: 2,14%)" }] },
+            mark: {
+              type: "text",
+              align: "left",
+              baseline: "bottom",
+              dx: 4,
+              dy: -6,
+              font: "Inter, sans-serif",
+              fontSize: 10.5,
+              fontWeight: 700,
+              color: "#111417"
+            },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "y", type: "quantitative" },
+              text: { field: "label", type: "nominal" }
+            }
+          },
+          {
+            mark: { type: "line", color: "#1b6b63", strokeWidth: 2.3, interpolate: "monotone" },
+            encoding: {
+              x: {
+                field: "fecha",
+                type: "temporal",
+                title: null,
+                axis: { grid: false, format: "%Y", tickCount: 10 }
+              },
+              y: {
+                field: "tasa_inflacion",
+                type: "quantitative",
+                title: "Inflación interanual Eurozona (HICP %)",
+                scale: { domain: [-1.4, 11.6] },
+                axis: {
+                  gridColor: "#e4dfd4",
+                  values: [-1, 0, 2, 4, 6, 8, 10],
+                  labelExpr: "datum.value + '%'"
+                }
+              }
+            }
+          },
+          {
+            data: { values: allMilestones },
+            mark: { type: "point", filled: true, size: 64, color: "#c82829", stroke: "#ffffff", strokeWidth: 1.5 },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "tasa_inflacion", type: "quantitative" }
+            }
+          },
+          {
+            data: { values: peaksAbove },
+            mark: {
+              type: "text",
+              align: "center",
+              baseline: "bottom",
+              dy: -9,
+              dx: -10,
+              font: "Inter, sans-serif",
+              fontSize: 10.5,
+              fontWeight: 700,
+              color: "#c82829"
+            },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "tasa_inflacion", type: "quantitative" },
+              text: { field: "label", type: "nominal" }
+            }
+          },
+          {
+            data: { values: troughsBelow },
+            mark: {
+              type: "text",
+              align: "left",
+              baseline: "top",
+              dy: 7,
+              dx: 4,
+              font: "Inter, sans-serif",
+              fontSize: 10.5,
+              fontWeight: 700,
+              color: "#c82829"
+            },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "tasa_inflacion", type: "quantitative" },
+              text: { field: "label", type: "nominal" }
+            }
+          },
+          {
+            mark: { type: "point", filled: true, size: 80, color: "#1b6b63", stroke: "#ffffff", strokeWidth: 2 },
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              y: { field: "tasa_inflacion", type: "quantitative" },
+              opacity: {
+                condition: { param: "hover_hicp", empty: false, value: 1 },
+                value: 0
+              }
+            }
+          },
+          {
+            mark: { type: "rule", color: "#111417", strokeDash: [3, 3], strokeWidth: 1.2 },
+            params: [
+              {
+                name: "hover_hicp",
+                select: {
+                  type: "point",
+                  fields: ["fecha"],
+                  nearest: true,
+                  on: "pointerover",
+                  clear: "pointerout"
+                }
+              }
+            ],
+            encoding: {
+              x: { field: "fecha", type: "temporal" },
+              opacity: {
+                condition: { param: "hover_hicp", empty: false, value: 0.5 },
+                value: 0
+              },
+              tooltip: [
+                { field: "periodo", type: "nominal", title: "Mes (Eurozona)" },
+                { field: "tasa_inflacion", type: "quantitative", title: "Inflación HICP (%)", format: ".1f" },
+                { field: "meta", type: "quantitative", title: "Meta BCE (%)", format: ".1f" }
+              ]
+            }
+          }
+        ]
+      };
+
+      window.vegaEmbed("#chart02MonthlyWrap", altairSpec, {
+        mode: "vega-lite",
+        renderer: "svg",
+        actions: false
+      }).catch(function () {
+        renderChart02MonthlyFallback(wrap);
+      });
+      return;
+    }
+
+    renderChart02MonthlyFallback(wrap);
+  }
+
+  function renderChart02MonthlyFallback(wrap) {
+    const W = 900, H = 390, pL = 68, pR = 42, pT = 26, pB = 42, pW = W - pL - pR, pH = H - pT - pB;
     const minV = -1, maxV = 11.5, span = maxV - minV;
     const xM = function (i) { return pL + (i / (HICP_MONTHLY.length - 1)) * pW; };
     const yM = function (v) { return pT + pH - ((v - minV) / span) * pH; };

@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
 </head>
 <body>
   <div id="chartTooltip" class="chart-tooltip" role="tooltip" aria-hidden="true"></div>
@@ -505,19 +508,19 @@
           <p>Incluso cuando la guerra en Ucrania y la crisis energética empujaron la inflación europea a un pico excepcional del <strong>10,6% en octubre de 2022</strong>, aquel sacudón apenas duró unos trimestres antes de replegarse hacia el 2%. En cambio, el promedio de dos décadas del HICP se mantuvo en un sobrio <strong>2,14%</strong>. La moneda europea no se descontroló durante veinte años; lo que sí se descontroló fue la puja interna de la liga inglesa.</p>
         </div>
 
-        <!-- GRÁFICO 02B: SERIE MENSUAL COMPLETA BCE (258 MESES) -->
+        <!-- GRÁFICO 02B: SERIE MENSUAL COMPLETA BCE (ALTAIR / VEGA-LITE · 258 MESES) -->
         <div class="chart-card">
           <div class="chart-header">
             <div>
-              <span class="kicker-label">GRÁFICO 02B · EL TERMÓMETRO REAL DE EUROPA (258 MEDICIONES MENSUALES)</span>
+              <span class="kicker-label">GRÁFICO 02B · VISUALIZACIÓN ALTAIR (258 MEDICIONES MENSUALES)</span>
               <h3 class="chart-title">Veinte años del índice HICP del Banco Central Europeo: estabilidad salvo el shock energético de 2022</h3>
-              <p class="chart-subtitle">Serie mensual completa de la inflación interanual en la Eurozona entre enero de 2005 y junio de 2026. Recorre la curva para consultar cada hito económico.</p>
+              <p class="chart-subtitle">Serie mensual completa de la inflación interanual en la Eurozona entre enero de 2005 y junio de 2026, renderizada con Altair / Vega-Lite. Recorre la curva para consultar cada mes y hito económico.</p>
             </div>
           </div>
           <div class="chart-legend-bar" id="chart02MonthlyLegend"></div>
-          <div class="svg-chart-wrap" id="chart02MonthlyWrap"></div>
+          <div class="svg-chart-wrap altair-chart-wrap" id="chart02MonthlyWrap"></div>
           <div class="chart-source">
-            <span>Fuente: Portal de Estadísticas del Banco Central Europeo (Eurostat HICP, 258 meses).</span>
+            <span>Fuente: Portal de Estadísticas del Banco Central Europeo (Eurostat HICP, 258 meses) · Renderizado en Altair / Vega-Lite 5.</span>
             <span>Promedio 2005–2026: 2,14% · Mínimo: -0,7% (jul. 2009) · Máximo: 10,6% (oct. 2022)</span>
           </div>
         </div>
